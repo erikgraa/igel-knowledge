@@ -2,9 +2,11 @@
 
 [IGEL Knowledge](https://igel.graa.dev/) helps admins find what changed in an IGEL release, which builds document a problem, and what to check before upgrading. It draws on official notes for IGEL OS 12, Universal Management Suite (UMS) 12 and Cloud Gateway.
 
-| [Release highlights](https://igel.graa.dev/) | [Issue search](https://igel.graa.dev/issues.html) |
+| [Latest releases](https://igel.graa.dev/) | [Issue search](https://igel.graa.dev/issues.html) |
 | --- | --- |
-| [![Latest OS, OS LTS and UMS builds above the featured release picker](docs/highlights.webp)](https://igel.graa.dev/) | [![Issue search filtered to Citrix, with documented builds and matching fixes](docs/issue-search.webp)](https://igel.graa.dev/issues.html?query=Citrix) |
+| [![Home page with search, the latest OS, OS LTS and UMS builds, and shortcuts to the main questions](docs/highlights.webp)](https://igel.graa.dev/) | [![Issue search filtered to Citrix, with documented fixes and the builds that list them](docs/issue-search.webp)](https://igel.graa.dev/issues.html?query=Citrix) |
+| [**Release timeline**](https://igel.graa.dev/timeline.html) | [**Should I update?**](https://igel.graa.dev/upgrades.html) |
+| [![Timeline chart of OS and UMS builds with the release panel for IGEL OS 12.11.0 open, showing its update rating, fixes, CVEs and highlights](docs/timeline.webp)](https://igel.graa.dev/timeline.html) | [![Upgrade check from IGEL OS 12.10.1: an "Update now" verdict with the reason, newer builds, fixes, CVEs and days behind](docs/upgrades.webp)](https://igel.graa.dev/upgrades.html) |
 
 ## Find an answer
 
