@@ -1067,3 +1067,4 @@ html,body{overflow-x:clip}
 .keylabel{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 .keynote{color:var(--muted);font-size:13.5px}
 .howto pre.cmd{margin:0;padding:8px 12px;border-radius:8px;background:var(--bg2);font:13px var(--mono);overflow:auto}
+.notice-none{color:var(--muted)}

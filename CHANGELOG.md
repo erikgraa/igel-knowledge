@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Advisories: a track with no named fix (such as OS LTS) now gets the same bold "Track · No fix named:" row as tracks with a fix, and app updates get a bold label too.
+
 ## [0.8.0] - 2026-12-06
 
 ### Changed
