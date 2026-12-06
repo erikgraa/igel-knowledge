@@ -9,8 +9,15 @@ from issues import Article, ROOT, get
 BASE = "https://kb.igel.com/en/security-safety/current"
 OUTPUT = ROOT / "site" / "api" / "advisories.json"
 VERSION = re.compile(r"\b(12\.\d+\.\d+)(?!\d|\.\d)(?:\s+(LTS))?(?:\s+PR\s*(\d+))?", re.I)
-SUBJECT = r"(?:(?:IGEL )?(?:OS (?:11|12)|UMS)\b|CVE-\d{4}-\d+\b)"
+SUBJECT = r"(?:(?:IGEL )?(?:OS (?:11|12)|UMS|(?:Cloud Gateway|ICG))\b|CVE-\d{4}-\d+\b)"
 CVE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
+# Products with no fix-version train of their own: tag the notice, don't synthesize a target.
+EXTRA_PRODUCTS = {
+    "imh": re.compile(r"\bIMH\b|Managed Hypervisor", re.I),
+    "imc": re.compile(r"\bIMC\b|Managed Containers", re.I),
+    "dualboot": re.compile(r"\bDual[ -]?Boot\b", re.I),
+    "bcdr": re.compile(r"\bBC&DR\b|Business Continuity(?: (?:and|&) Disaster Recovery)?", re.I),
+}
 
 
 def rce_cves(block, notice_ids):
@@ -85,6 +92,8 @@ def parse(url, raw):
             scope = re.search(r"\baffects the following (UMS(?: and ICG)?|(?:IGEL )?OS) versions\b(.*):$", s, re.I)
             if scope:
                 affected_group = {"scope": scope[1] + scope[2], "versions": []}
+                if re.search(r"\bICG\b", scope[1], re.I):
+                    products.add("icg")
             elif affected_group is not None and tag == "li":
                 if re.fullmatch(r"\d+(?:\.\d+){2}(?:\s+and (?:below|lower|older|earlier))?", s, re.I):
                     if not affected_group["versions"]:
@@ -108,6 +117,9 @@ def parse(url, raw):
             ums_list = bool(re.search(r"following UMS versions", s, re.I))
             list_announced = ums_list and "when available" in s.lower()
             target_text, track = s, "ums"
+        elif re.search(r"\b(?:update|upgrade)\b.*?\b(?:ICG|Cloud Gateway)\b", s, re.I):
+            tracks.add("icg"); products.add("icg")
+            target_text, track = s, "icg"
         elif ums_list and VERSION.fullmatch(s):
             target_text, track = s, "ums"
         else:
@@ -121,6 +133,16 @@ def parse(url, raw):
                       "announced": bool(ums_list and list_announced or re.search(r"\bwhen available\b|\bas soon as\b", s, re.I))}
             if target not in targets:
                 targets.append(target)
+    # ICG ships on the same version train as UMS; mirror named UMS fixes when IGEL calls out ICG too.
+    if "icg" in products and not any(t["track"] == "icg" for t in targets):
+        tracks.add("icg")
+        for t in [t for t in targets if t["track"] == "ums"]:
+            icg_target = {**t, "track": "icg", "build": "icg-" + t["build"].split("-", 1)[1]}
+            if icg_target not in targets:
+                targets.append(icg_target)
+    for key, pattern in EXTRA_PRODUCTS.items():
+        if pattern.search(text):
+            products.add(key)
     excerpt = " ".join(summary[:24]) + ("…" if len(summary) > 24 else "")
     return {"id": isn[1], "title": isn[2], "url": url, "published": published, "updated": modified[1],
             "summaryExcerpt": excerpt,

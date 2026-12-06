@@ -33,9 +33,7 @@
     const badge = document.createElement('span'), icon = document.createElement('span');
     badge.className = 'trivia-topic';
     icon.setAttribute('aria-hidden', 'true');
-    icon.textContent = topic.endsWith('history') ? '🕰️' : topic.includes('UMS') ? '🗄️' :
-      topic.includes('Gateway') ? '☁️' : topic.includes('OS') ? '🖥️' : '🏷️';
-    badge.append(icon, topic);
+    badge.append(topic);
     return badge;
   }
   let fact, question;

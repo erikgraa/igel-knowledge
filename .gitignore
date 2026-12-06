@@ -1,1 +1,4 @@
 __pycache__/
+notify.json
+notify-outbox.json
+json/subscribers.json

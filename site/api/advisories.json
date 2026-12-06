@@ -185,9 +185,11 @@
     ],
     "rceCves": [],
     "tracks": [
+      "icg",
       "ums"
     ],
     "products": [
+      "icg",
       "ums"
     ],
     "affectedGroups": [
@@ -209,6 +211,18 @@
         "track": "ums",
         "label": "12.16.100",
         "build": "ums-12.16.100",
+        "announced": true
+      },
+      {
+        "track": "icg",
+        "label": "12.15.110",
+        "build": "icg-12.15.110",
+        "announced": true
+      },
+      {
+        "track": "icg",
+        "label": "12.16.100",
+        "build": "icg-12.16.100",
         "announced": true
       }
     ],

@@ -5,12 +5,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Setup wizard** that walks through choosing products and builds, alerts, and keeping the setup (share link, export and import). It opens on a first visit, or from "Set up my builds".
+- **Email and SMS alerts.** People sign up in the wizard, choose security notices only or notices and new builds, and send themselves a test message. A small service in the container handles this, reusing the notifier's SMTP and Twilio settings, with rate limits. See [docs/notifications.md](docs/notifications.md).
+- Release and security notice notifications (`scripts/notify.py`): email, SMS, WhatsApp, Slack, Teams, Discord, Telegram, ntfy, Pushover, Gotify and signed webhooks, dry run by default.
+- Per-release pages and a build check that shows the security notices still open on the builds you track.
+
+### Changed
+
+- The site is organised into four areas: **My estate**, **Releases**, **Security** and **Issues**. Timeline, Lifecycle, Feature highlights and Upgrade notes sit under Releases.
+- There is one release view for both the Releases panel and the release page, with Overview, Fixes, Known issues, Security and Upgrade notes tabs. On narrow screens it opens as a drawer.
+- There is one Security table, with a status column for each tracked build.
+- One vocabulary everywhere: four statuses (Open, Fixed, No fix yet, Not affected) and one name per product.
+- Plainer look: Manrope throughout, sentence-case headings, higher contrast and no emojis.
+- Script and stylesheet links carry a content hash, so browsers fetch new files after each deploy.
+
 - Added per-build documented fix counts to the release timeline and All features. Each badge opens the matching IGEL OS or UMS fixes in issue search.
 
 - Split Highlights, Upgrades, Support and Timeline into focused views with consistent navigation. Highlights separates latest releases from featured slideshows; the release timeline and CVE heatmap share product and year filters.
 - Added derived update urgency for OS and UMS releases and a comparison of documented changes from an installed build to the latest on its track.
 - Added a release timeline heatmap of documented CVE fixes, with links to the underlying notes and a coverage explanation when no CVE IDs are indexed.
-- Replaced header resource labels with accessible icons, displayed the blog URL in the footer, and made external source links open in a new tab.
+- Displayed the blog URL in the footer, and made external source links open in a new tab.
 
 ## [0.7.0] - 2026-12-05
 

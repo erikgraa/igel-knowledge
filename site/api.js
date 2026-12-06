@@ -48,7 +48,7 @@ const EPS = [
    curl: `curl -s ${B}api/latest.json | jq '{os: .os.label, osLts: .osLts.label, ums: .ums.label}'\n\n# Is my UMS current?\nmine=12.14.120\nlatest=$(curl -s ${B}api/latest.json | jq -r .ums.label)\n[ "$(printf '%s\\n' "$mine" "$latest" | sort -V | tail -n1)" != "$mine" ] && echo "UMS $latest is available"`,
    ps: `$latest = Invoke-RestMethod ${B}api/latest.json\n"OS $($latest.os.label) · OS LTS $($latest.osLts.label) · UMS $($latest.ums.label)"\n\n# Is my UMS current?\n$mine = '12.14.120'\nif ([version]$latest.ums.label -gt [version]$mine) { "UMS $($latest.ums.label) is available" }`},
   {path: 'api/featured.json', title: 'Featured slides', mime: 'application/json',
-   desc: 'The hand-curated slideshows: what each feature is, why it matters, and how to enable it.',
+   desc: 'Hand-curated release highlights: what each feature is, why it matters, and how to enable it.',
    fields: '[ { id, product, version, date, source, sourceLabel, stack, tidbits, slides: [ { area, title, what, why, enable: [ { label, code } ], note? } ] } ]',
    curl: `curl -s ${B}api/featured.json \\\n  | jq -r '.[] | .id as $id | .slides[] | "\\($id)  \\(.area): \\(.title)"'`,
    ps: `Invoke-RestMethod ${B}api/featured.json | ForEach-Object {\n  $release = $_.id\n  $_.slides | Select-Object @{ n = 'release'; e = { $release } }, area, title\n}`},

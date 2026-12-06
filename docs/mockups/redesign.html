@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Knowledge · redesign mockup</title>
+<style>
+@font-face{font-family:Manrope;src:url(../../site/fonts/manrope/manrope-variable-latin.woff2) format("woff2");font-weight:200 800}
+:root{
+  --bg:#0b1020;--bg2:#10172d;--card:#151d38;--card2:#1a2344;--line:#25305a;--text:#e8ecf8;--muted:#98a3c7;--faint:#6b769c;
+  --accent:#ff8a3d;--accent2:#ffc06e;
+  --crit:#ff5d73;--high:#ff9f43;--med:#ffd166;--low:#80ed99;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font:14.5px/1.5 Manrope,system-ui,sans-serif}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+.p-os{--ink:#9aefae;--fill:#153728}.p-lts{--ink:#c6f7a0;--fill:#22371a}.p-ums{--ink:#8ddfff;--fill:#173546}.p-icg{--ink:#e4beff;--fill:#352344}
+.p-imh{--ink:#ffc38d;--fill:#3a2714}.p-imc{--ink:#ffe08d;--fill:#3a3014}.p-dualboot{--ink:#a8f0d1;--fill:#143a2d}
+
+/* mockup chrome */
+.mock-bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;padding:8px 24px;background:#05070f;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.mock-bar strong{color:var(--accent2);margin-right:8px}
+.mock-bar button{background:transparent;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--muted)}
+.mock-bar button[aria-pressed=true]{background:var(--card2);color:var(--text);border-color:var(--accent)}
+.mock-bar .note{margin-left:auto}
+
+/* app header: one row, primary nav as underlined tabs */
+.top{display:flex;align-items:center;gap:20px;padding:14px 32px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#121a33,#0b1020)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-block}
+.search{flex:1;max-width:560px;display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--faint)}
+.search kbd{margin-left:auto;font:11px Manrope;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:var(--muted)}
+.scope{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg2);font-size:13px;white-space:nowrap}
+.scope b{color:var(--muted);font-weight:600}
+.icons{display:flex;gap:6px;color:var(--muted);font-size:13px}
+nav.primary{display:flex;gap:4px;padding:0 32px;border-bottom:1px solid var(--line);background:var(--bg)}
+nav.primary a{padding:12px 14px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent}
+nav.primary a.here{color:var(--text);border-color:var(--accent)}
+nav.primary a:hover{text-decoration:none;color:var(--text)}
+nav.primary .sep{flex:1}
+
+main{max-width:1240px;margin:0 auto;padding:24px 32px 60px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:15px;margin:0;letter-spacing:.02em}
+.sub{color:var(--muted);margin:0}
+.section-head{display:flex;align-items:baseline;gap:12px;margin:28px 0 12px}
+.section-head a{margin-left:auto;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+/* product badge + build chip: one consistent visual for "a product" and "a build" */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:6px;background:var(--fill);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.build{display:inline-flex;padding:1px 8px;border-radius:6px;border:1px solid var(--ink);color:var(--ink);font-size:12px;font-weight:700;white-space:nowrap}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.sev:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sev.crit{color:var(--crit)}.sev.high{color:var(--high)}.sev.med{color:var(--med)}.sev.low{color:var(--low)}
+.pill{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px}
+.pill.ok{color:#9aefae;border-color:#2c5a3c}.pill.warn{color:var(--med);border-color:#5a4a20}
+
+/* status strip */
+.status{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.tile{padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left}
+.tile:hover{background:var(--card2)}
+.tile .name{color:var(--ink);font-size:12px;font-weight:700}
+.tile .ver{font-size:19px;font-weight:800}
+.tile .date{color:var(--muted);font-size:12px}
+.tile .foot{margin-top:6px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+
+/* checker */
+.checker{display:grid;grid-template-columns:320px 1fr;gap:0;overflow:hidden}
+.checker .ask{padding:18px;border-right:1px solid var(--line);background:var(--bg2)}
+.checker label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+.select{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card)}
+.checker .answer{padding:18px 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat b{display:block;font-size:26px;font-weight:800;line-height:1.1}
+.stat span{color:var(--muted);font-size:12.5px}
+.stat.bad b{color:var(--crit)}
+.verdict{grid-column:1/-1;padding:10px 14px;border-radius:10px;background:rgba(255,93,115,.08);border:1px solid rgba(255,93,115,.35)}
+.verdict strong{color:var(--crit)}
+
+/* two columns */
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:20px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;gap:4px;padding:12px 16px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .row1{display:flex;gap:10px;align-items:center}
+.list .id{color:var(--muted);font-size:12px;font-weight:700;min-width:82px}
+.list .title{font-weight:700}
+.list .row2{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.list .row2 .gap{width:8px}
+.list .when{margin-left:auto;color:var(--faint);font-size:12px}
+.rel-row{display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:10px}
+.rel-row .v{font-weight:800}
+.counts{display:flex;gap:10px;color:var(--muted);font-size:12px}
+.counts b{color:var(--text)}
+
+/* release page */
+.crumb{color:var(--muted);font-size:13px;margin-bottom:10px}
+.rhead{display:flex;gap:18px;align-items:flex-start;justify-content:space-between}
+.rhead .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#1b1206;border:0}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:22px 0 18px}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;color:var(--muted);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--text);border-color:var(--accent)}
+.tabs .n{font-size:11px;background:var(--card2);border-radius:999px;padding:0 7px;margin-left:4px;color:var(--muted)}
+.tabs .n.bad{background:rgba(255,93,115,.18);color:var(--crit)}
+.rgrid{display:grid;grid-template-columns:1fr 300px;gap:20px}
+.hl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hl .panel{padding:14px}
+.hl .k{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)}
+.hl h3{margin:6px 0;font-size:15px}
+.hl p{margin:0;color:var(--muted);font-size:13px}
+.side .panel{padding:14px 16px;margin-bottom:14px}
+.side h3{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:600}
+.side ul{margin:0;padding-left:16px;font-size:13px}
+.side li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--muted);font-size:12px;font-weight:700;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--card2)}
+
+/* security */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 12px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--card2);color:var(--text)}
+.toggle{display:flex;gap:8px;align-items:center;font-size:13px;padding:6px 10px;border:1px solid var(--accent);border-radius:9px;color:var(--accent2);font-weight:700}
+.toggle i{width:26px;height:14px;border-radius:999px;background:var(--accent);position:relative}
+.toggle i:after{content:"";position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#1b1206}
+.fixcell{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.you{font-size:11px;font-weight:800;color:var(--crit)}
+.youok{font-size:11px;font-weight:800;color:#9aefae}
+.screen[hidden]{display:none}
+.callout{margin-top:6px;font-size:12px;color:var(--faint)}
+</style>
+</head>
+<body>
+
+<div class="mock-bar" role="toolbar" aria-label="Mockup screens">
+  <strong>Mockup</strong>
+  <button type="button" data-screen="overview" aria-pressed="true">1 · Overview</button>
+  <button type="button" data-screen="release" aria-pressed="false">2 · Release page</button>
+  <button type="button" data-screen="security" aria-pressed="false">3 · Security notices</button>
+  <span class="note">Versions, dates and ISNs are real; counts and upgrade notes are illustrative.</span>
+</div>
+
+<div class="top">
+  <span class="brand"><i aria-hidden="true"></i>IGEL Knowledge</span>
+  <div class="search" role="search">🔎 Search builds, issues, ISNs, CVEs… <kbd>/</kbd></div>
+  <div class="scope" title="Remembered in this browser"><b>My products</b> OS · OS LTS · UMS · ICG ▾</div>
+  <div class="icons" aria-label="Settings"><span>☀️</span></div>
+</div>
+<nav class="primary" aria-label="Main">
+  <a href="#" data-screen="overview" class="here">Overview</a>
+  <a href="#" data-screen="release">Releases</a>
+  <a href="#">Known issues</a>
+  <a href="#" data-screen="security">Security</a>
+  <a href="#">Upgrade planner</a>
+  <a href="#">Lifecycle</a>
+  <span class="sep"></span>
+  <a href="#" style="font-weight:500">Features</a>
+  <a href="#" style="font-weight:500">API &amp; feeds</a>
+</nav>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<main class="screen" id="overview">
+  <h1>Where things stand</h1>
+  <p class="sub">Latest build per product, with what IGEL has disclosed since. Updated 5 Dec 2026.</p>
+
+  <div class="section-head"><h2>Latest builds</h2><a href="#">Full timeline →</a></div>
+  <div class="status">
+    <button class="tile p-os" data-screen="release"><span class="name">IGEL OS 12</span><span class="ver">12.11.0</span><span class="date">3 Dec 2026 · feature</span><span class="foot"><span class="pill ok">Supported</span><span class="sev crit">1</span></span></button>
+    <button class="tile p-lts"><span class="name">IGEL OS 12 LTS</span><span class="ver">12.8.4 PR 3</span><span class="date">13 Nov 2026 · hotfix</span><span class="foot"><span class="pill ok">Until Jun 2028</span><span class="sev high">1</span></span></button>
+    <button class="tile p-ums"><span class="name">UMS 12</span><span class="ver">12.15.110</span><span class="date">27 Nov 2026 · maintenance</span><span class="foot"><span class="pill ok">Supported</span><span class="sev high">2</span></span></button>
+    <button class="tile p-icg"><span class="name">Cloud Gateway</span><span class="ver">12.15.110</span><span class="date">27 Nov 2026</span><span class="foot"><span class="pill ok">Supported</span><span class="sev high">1</span></span></button>
+    <button class="tile p-imh"><span class="name">Managed Hypervisor</span><span class="ver">2.1.0</span><span class="date">16 Nov 2026</span><span class="foot"><span class="pill">App</span><span class="sev low">0</span></span></button>
+    <button class="tile p-imc"><span class="name">Managed Containers</span><span class="ver">1.1.0</span><span class="date">27 Nov 2026</span><span class="foot"><span class="pill">App</span><span class="sev low">0</span></span></button>
+    <button class="tile p-dualboot"><span class="name">OS Dual Boot</span><span class="ver">2.0.1</span><span class="date">18 Aug 2026</span><span class="foot"><span class="pill">Tool</span><span class="sev low">0</span></span></button>
+  </div>
+  <p class="callout">The coloured dot counts security notices still unfixed on that latest build, coloured by the worst severity. Click a tile for the release page.</p>
+
+  <div class="section-head"><h2>Check my build</h2><span class="sub">Answers “what am I missing?” in one place.</span></div>
+  <div class="panel checker">
+    <div class="ask">
+      <label>Product</label><div class="select"><span class="badge p-os">IGEL OS 12</span>▾</div>
+      <label>Installed build</label><div class="select"><strong>12.10.1</strong>▾</div>
+      <label>Track</label><div class="seg"><button aria-pressed="true">Stable</button><button aria-pressed="false">LTS</button></div>
+    </div>
+    <div class="answer">
+      <div class="verdict" style="grid-column:1/-1"><strong>4 security notices are not fixed in 12.10.1.</strong> Upgrading to <span class="build p-os">12.11.0</span> closes 3; ISN 2026-52 needs <span class="build p-os">12.11.0 PR 1</span> (announced).</div>
+      <div class="stat bad"><b>4</b><span>notices open on your build</span></div>
+      <div class="stat"><b>221</b><span>documented fixes since</span></div>
+      <div class="stat"><b>3</b><span>upgrade precautions to read</span></div>
+      <div class="stat"><b>2</b><span>known issues in 12.11.0</span></div>
+      <div style="grid-column:1/-1;display:flex;gap:8px"><a class="btn primary" href="#" data-screen="release">Open 12.11.0 →</a><a class="btn" href="#">See the upgrade notes</a><a class="btn" href="#" data-screen="security">Notices affecting 12.10.1</a></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <section>
+      <div class="section-head"><h2>Recent security notices</h2><a href="#" data-screen="security">All 52 notices →</a></div>
+      <ul class="panel list">
+        <li><div class="row1"><span class="id">ISN 2026-49</span><span class="title">“NoisyTCP” kernel issue</span><span class="when">3 Dec</span></div>
+            <div class="row2"><span class="sev med">Medium 5.9</span><span class="gap"></span><span class="badge p-os">IGEL OS</span><span class="gap"></span>Fixed in <span class="build p-os">12.11.0</span></div></li>
+        <li><div class="row1"><span class="id">ISN 2026-52</span><span class="title">Critical WebKit vulnerability</span><span class="when">1 Dec</span></div>
+            <div class="row2"><span class="sev crit">Critical 10.0</span><span class="gap"></span><span class="badge p-os">IGEL OS</span><span class="gap"></span>Announced <span class="build p-os" style="border-style:dashed">12.11.0 PR 1</span></div></li>
+        <li><div class="row1"><span class="id">ISN 2026-53</span><span class="title">USB2Shell</span><span class="when">1 Dec</span></div>
+            <div class="row2"><span class="sev high">High 7.6</span><span class="gap"></span><span class="badge p-os">IGEL OS</span><span class="gap"></span>Fixed in <span class="build p-os">12.11.0</span></div></li>
+        <li><div class="row1"><span class="id">ISN 2026-45</span><span class="title">eMudhra CA compromise affecting UMS</span><span class="when">27 Nov</span></div>
+            <div class="row2"><span class="sev med">Medium 6.5</span><span class="gap"></span><span class="badge p-ums">UMS</span><span class="gap"></span>Fixed in <span class="build p-ums">12.15.110</span><span class="build p-ums">12.16.100</span></div></li>
+        <li><div class="row1"><span class="id">ISN 2026-51</span><span class="title">Java4Shell</span><span class="when">25 Nov</span></div>
+            <div class="row2"><span class="sev high">High 8.1</span><span class="gap"></span><span class="badge p-ums">UMS</span><span class="badge p-icg">ICG</span><span class="gap"></span>Fixed in <span class="build p-ums">12.15.110</span><span class="build p-icg">ICG 12.15.110</span></div></li>
+      </ul>
+    </section>
+    <section>
+      <div class="section-head"><h2>Recent releases</h2><a href="#">Timeline →</a></div>
+      <ul class="panel list">
+        <li class="rel-row"><span class="badge p-os">OS</span><span><span class="v">12.11.0</span> · feature<div class="counts"><span><b>221</b> fixes</span><span><b>3</b> notices</span></div></span><span class="when">3 Dec</span></li>
+        <li class="rel-row"><span class="badge p-ums">UMS</span><span><span class="v">12.15.110</span> · maintenance<div class="counts"><span><b>2</b> fixes</span><span><b>2</b> notices</span></div></span><span class="when">27 Nov</span></li>
+        <li class="rel-row"><span class="badge p-icg">ICG</span><span><span class="v">12.15.110</span><div class="counts"><span><b>1</b> notice</span></div></span><span class="when">27 Nov</span></li>
+        <li class="rel-row"><span class="badge p-imc">IMC</span><span><span class="v">1.1.0</span><div class="counts"><span>changelog</span></div></span><span class="when">27 Nov</span></li>
+        <li class="rel-row"><span class="badge p-imh">IMH</span><span><span class="v">2.1.0</span><div class="counts"><span>changelog</span></div></span><span class="when">16 Nov</span></li>
+        <li class="rel-row"><span class="badge p-lts">OS LTS</span><span><span class="v">12.8.4 PR 3</span> · hotfix<div class="counts"><span><b>11</b> fixes</span><span><b>1</b> notice</span></div></span><span class="when">13 Nov</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<!-- ============ 2. RELEASE PAGE ============ -->
+<main class="screen" id="release" hidden>
+  <div class="crumb"><a href="#" data-screen="overview">Releases</a> › IGEL OS 12 › 12.11.0</div>
+  <div class="rhead">
+    <div>
+      <h1><span class="badge p-os" style="font-size:13px;vertical-align:middle">IGEL OS 12</span> 12.11.0</h1>
+      <div class="meta"><span>Released 3 Dec 2026</span>·<span>Feature release</span>·<span class="pill ok">Latest · Supported</span>·<span>Previous: <a href="#">12.10.1 PR 2</a></span></div>
+    </div>
+    <div class="actions"><a class="btn" href="#">Compare with my build…</a><a class="btn" href="#">IGEL release notes ↗</a><a class="btn primary" href="#">Download / App Portal ↗</a></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true">Summary</button>
+    <button role="tab" aria-selected="false">Highlights <span class="n">5</span></button>
+    <button role="tab" aria-selected="false">Fixed issues <span class="n">221</span></button>
+    <button role="tab" aria-selected="false">Known issues <span class="n">2</span></button>
+    <button role="tab" aria-selected="false">Security notices <span class="n bad">3</span></button>
+    <button role="tab" aria-selected="false">Upgrade notes <span class="n">3</span></button>
+  </div>
+
+  <div class="rgrid">
+    <div>
+      <div class="hl">
+        <div class="panel"><span class="k">Platform</span><h3>Debian 13 base</h3><p>New base with an app compatibility layer for older apps.</p></div>
+        <div class="panel"><span class="k">Desktop</span><h3>Onboard keyboard</h3><p>Replaces the Florence on-screen keyboard.</p></div>
+        <div class="panel"><span class="k">Security</span><h3>FIDO2 for Entra ID</h3><p>USB FIDO2 keys for Entra ID sign-in.</p></div>
+      </div>
+
+      <div class="section-head"><h2>Security notices naming this build</h2><a href="#" data-screen="security">Open in Security →</a></div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Notice</th><th>Severity</th><th>Status in 12.11.0</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ISN 2026-49</strong> · “NoisyTCP” kernel issue</td><td><span class="sev med">5.9</span></td><td><span class="youok">✓ Fixed here</span></td></tr>
+            <tr><td><strong>ISN 2026-53</strong> · USB2Shell</td><td><span class="sev high">7.6</span></td><td><span class="youok">✓ Fixed here</span></td></tr>
+            <tr><td><strong>ISN 2026-52</strong> · Critical WebKit vulnerability</td><td><span class="sev crit">10.0</span></td><td><span class="you">✕ Still affected</span> · fix announced in <span class="build p-os" style="border-style:dashed">12.11.0 PR 1</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-head"><h2>Before you upgrade</h2><a href="#">All upgrade notes →</a></div>
+      <ul class="panel list">
+        <li><span class="title">Read the base-system change before rolling out</span><span class="sub">Example of an upgrade precaution, pulled from IGEL's notes for this build.</span></li>
+        <li><span class="title">Check apps that rely on the old on-screen keyboard</span><span class="sub">Illustrative.</span></li>
+      </ul>
+    </div>
+
+    <aside class="side">
+      <div class="panel"><h3>At a glance</h3>
+        <dl class="kv"><dt>Track</dt><dd>Stable</dd><dt>Type</dt><dd>Feature</dd><dt>Base</dt><dd>12.11.0</dd><dt>CVEs fixed</dt><dd>359</dd><dt>Lifecycle</dt><dd>Supported</dd></dl>
+      </div>
+      <div class="panel"><h3>Coming from…</h3>
+        <dl class="kv"><dt>12.10.1 PR 2</dt><dd>+18 fixes</dd><dt>12.10.1</dt><dd>+64 fixes</dd><dt>12.10.0</dt><dd>+221 fixes</dd></dl>
+        <p class="callout">Each row opens a diff of fixes and notices between that build and this one.</p>
+      </div>
+      <div class="panel"><h3>Sources</h3>
+        <ul><li><a href="#">IGEL release notes ↗</a></li><li><a href="#">App Portal changelog ↗</a></li><li><a href="#">JSON for this build</a></li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ 3. SECURITY ============ -->
+<main class="screen" id="security" hidden>
+  <h1>Security notices</h1>
+  <p class="sub">52 IGEL Security Notices from 2026. Pick your build to see only what still affects you.</p>
+
+  <div class="panel filters" style="margin-top:18px">
+    <div class="seg" aria-label="Product"><button aria-pressed="false">All</button><button aria-pressed="true">IGEL OS</button><button aria-pressed="false">UMS</button><button aria-pressed="false">ICG</button><button aria-pressed="false">IMH</button><button aria-pressed="false">IMC</button><button aria-pressed="false">Dual Boot</button><button aria-pressed="false">BC&amp;DR</button></div>
+    <div class="seg" aria-label="Severity"><button aria-pressed="true">Any severity</button><button aria-pressed="false">High+</button><button aria-pressed="false">Critical</button></div>
+    <span class="toggle"><i></i>Affects my build: OS 12.10.1</span>
+    <div class="search" style="max-width:260px;padding:6px 10px">🔎 ISN, CVE or keyword</div>
+  </div>
+  <p class="callout">4 of 52 shown · sorted by severity. Turning off “Affects my build” shows all notices for IGEL OS.</p>
+
+  <div class="panel" style="margin-top:10px">
+    <table>
+      <thead><tr><th style="width:110px">Notice</th><th>Title</th><th style="width:120px">Severity</th><th>Products</th><th>Fixed in</th><th style="width:150px">Your build (12.10.1)</th><th style="width:80px">Updated</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2026-52</strong></td><td>Critical WebKit vulnerability</td><td><span class="sev crit">Critical 10.0</span></td><td><span class="badge p-os">OS</span></td><td class="fixcell"><span class="build p-os" style="border-style:dashed">12.11.0 PR 1</span><span class="callout" style="margin:0">announced</span></td><td><span class="you">✕ Affected</span></td><td>1 Dec</td></tr>
+        <tr><td><strong>2026-53</strong></td><td>USB2Shell</td><td><span class="sev high">High 7.6</span></td><td><span class="badge p-os">OS</span></td><td class="fixcell"><span class="build p-os">12.11.0</span></td><td><span class="you">✕ Upgrade</span></td><td>1 Dec</td></tr>
+        <tr><td><strong>2026-47</strong></td><td>Firefox ESR vulnerabilities</td><td><span class="sev high">High 8.8</span></td><td><span class="badge p-os">OS</span></td><td class="fixcell"><span class="callout" style="margin:0">App update: Firefox</span></td><td><span class="you">✕ Update app</span></td><td>26 Nov</td></tr>
+        <tr><td><strong>2026-49</strong></td><td>“NoisyTCP” kernel issue</td><td><span class="sev med">Medium 5.9</span></td><td><span class="badge p-os">OS</span></td><td class="fixcell"><span class="build p-os">12.11.0</span></td><td><span class="you">✕ Upgrade</span></td><td>3 Dec</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-head"><h2>Already fixed in your build</h2><span class="sub">collapsed by default</span></div>
+  <div class="panel" style="padding:12px 16px;color:var(--muted)">▸ 14 notices fixed in 12.10.1 or earlier, e.g. ISN 2026-42 eMudhra CA compromise (fixed in <span class="build p-os">12.10.1 PR 1</span>)…</div>
+</main>
+
+<script>
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-screen]'); if (!t) return;
+  e.preventDefault();
+  const id = t.dataset.screen;
+  document.querySelectorAll('.screen').forEach(s => s.hidden = s.id !== id);
+  document.querySelectorAll('.mock-bar [data-screen]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.screen === id)));
+  document.querySelectorAll('nav.primary a').forEach(a => a.classList.toggle('here', a.dataset.screen === id));
+  scrollTo(0, 0);
+});
+</script>
+</body>
+</html>

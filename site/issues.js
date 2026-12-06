@@ -3,7 +3,7 @@
   const byId = new Map(window.IGEL.releases.map(r => [r.id, r]));
   const params = new URLSearchParams(location.search);
   const label = {known: 'Known issue', limitation: 'Known limitation', fixed: 'Documented fix'};
-  const productName = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway'};
+  const productName = {os: 'IGEL OS 12', ums: 'UMS 12', icg: 'Cloud Gateway', imh: 'Managed Hypervisor', imc: 'Managed Containers', dualboot: 'OS Dual Boot'};
   const node = (tag, text, cls) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -29,9 +29,7 @@
       $('noReleases').hidden = choices.length !== 0;
       $('release').replaceChildren(...[null, ...choices].map(r => {
         const b = node('button', '', 'chip');
-        const icon = node('span', !r ? '🏷️' : {os: '🖥️', ums: '🗄️', icg: '☁️'}[r.product]);
-        icon.setAttribute('aria-hidden', 'true');
-        b.append(icon, ` ${r ? r.name : 'All releases'}`);
+        b.append(r ? r.name : 'All releases');
         b.value = r ? r.id : '';
         b.setAttribute('aria-pressed', r ? selected.has(r.id) : !selected.size);
         return b;
@@ -59,12 +57,6 @@
     const badge = i => i.securityFix ? 'Security fix' : i.limitation ? label.limitation : label[i.kind];
     const supportLabels = {lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', current: 'Current'};
     const supportBadge = status => node('span', supportLabels[status], `pill ${status}`);
-    const badgeIcon = i => i.securityFix ? '🛡️' : i.limitation || i.kind === 'limitation' ? '⚠️' : i.kind === 'known' ? '🐛' : '🔧';
-    const icon = value => {
-      const span = node('span', value);
-      span.setAttribute('aria-hidden', 'true');
-      return span;
-    };
     const buildPreview = 5;
     function versionBadge(i, ids) {
       const observed = ids.map(id => byId.get(id));
@@ -78,7 +70,7 @@
         ? [`${line}.x`] : rows.map(r => r.label || r.version));
       const visible = labels.slice(0, i.kind === 'fixed' ? 2 : buildPreview);
       const badge = node('span', '', `build-badge product-${i.product}`);
-      badge.append(icon('🏷️'), ` ${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
+      badge.append(`${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
       if (observed.length > 1) {
         badge.append(node('small', `${observed.length} documented builds`));
       }
@@ -90,31 +82,31 @@
       const dialog = $('issueDetail');
       const boxes = $('detailBoxes');
       boxes.replaceChildren();
-      function box(symbol, heading, ...contents) {
+      function box(heading, ...contents) {
         const section = node('section', '', 'panel');
         const h = node('h3');
-        h.append(icon(symbol), ' ', heading);
+        h.append(heading);
         section.append(h, ...contents);
         boxes.append(section);
       }
-      $('detailBadge').replaceChildren(icon(badgeIcon(i)), ` ${badge(i)} · ${enrichmentLabel(i)}`);
+      $('detailBadge').replaceChildren(`${badge(i)} · ${enrichmentLabel(i)}`);
       $('detailBadge').className = `tag ${i.kind === 'known' ? 'known' : 'os'}`;
       const headline = title(i);
       $('detailTitle').textContent = headline;
       const symptoms = i.enrichment?.symptoms?.trim();
       const normalize = text => text.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').toLowerCase();
-      if (!symptoms || normalize(symptoms) !== normalize(headline)) box('🔎', 'Documented symptoms', symptoms || 'N/A');
-      if (i.enrichment?.remedy) box('🛠️', `From IGEL: ${i.enrichment.remedy.label}`, i.enrichment.remedy.text);
+      if (!symptoms || normalize(symptoms) !== normalize(headline)) box('Documented symptoms', symptoms || 'N/A');
+      if (i.enrichment?.remedy) box(`From IGEL: ${i.enrichment.remedy.label}`, i.enrichment.remedy.text);
       if (!i.enrichment && i.text.replace(/^(?:fixed|resolved|corrected):\s*/i, '') !== title(i)) {
-        box('📄', 'What IGEL documented', i.text);
+        box('What IGEL documented', i.text);
       }
-      if (i.enrichment?.identifiers.length) box('🏷️', 'Identifiers', i.enrichment.identifiers.join(' · '));
+      if (i.enrichment?.identifiers.length) box('Identifiers', i.enrichment.identifiers.join(' · '));
       if (i.securityFix) {
         const links = [...new Set(i.text.toUpperCase().match(/\bCVE-\d{4}-\d{4,}\b/g) || [])].map(id => {
           const a = node('a', id); a.href = `https://nvd.nist.gov/vuln/detail/${id}`;
           a.target = '_blank'; a.rel = 'noopener'; return a;
         });
-        if (links.length) box('🛡️', 'CVE records · NVD', ...links.flatMap((a,j) => j ? [' · ', a] : [a]));
+        if (links.length) box('CVE records · NVD', ...links.flatMap((a,j) => j ? [' · ', a] : [a]));
       }
       const list = node('ul'), overflow = node('ul');
       const collapseBuilds = i.kind !== 'fixed' && i.releases.length > buildPreview;
@@ -133,16 +125,16 @@
         if (archived) li.append(' · Saved observation; no longer found in the current notes.');
         (collapseBuilds && list.childElementCount >= buildPreview ? overflow : list).append(li);
       }
-      if (i.area) box('🧩', 'Component', i.area);
-      if (i.firstSeen) box('🗓️', 'First seen by this index', i.firstSeen);
+      if (i.area) box('Component', i.area);
+      if (i.firstSeen) box('First seen by this index', i.firstSeen);
       if (collapseBuilds) {
         const more = node('details', '', 'affected-builds');
         more.append(node('summary', `Show all affected builds (${i.releases.length})`), overflow);
         more.ontoggle = () => {
           more.firstElementChild.textContent = more.open ? `Show fewer builds` : `Show all affected builds (${i.releases.length})`;
         };
-        box('📚', 'Reported in · official release notes', list, more);
-      } else box('📚', i.kind === 'fixed' ? 'Fix documented in · official release notes' : 'Reported in · official release notes', list);
+        box('Reported in · official release notes', list, more);
+      } else box(i.kind === 'fixed' ? 'Fix documented in · official release notes' : 'Reported in · official release notes', list);
       dialog.showModal();
     }
     $('issueDetail').onclick = e => {
@@ -182,11 +174,19 @@
         all.href = 'issues.html';
         $('count').append(' · ', all);
       }
-      if (single?.product === 'icg') {
-        const notes = node('a', 'Official Gateway release notes');
+      if (single && ['icg','imh','imc','dualboot'].includes(single.product)) {
+        const notes = node('a', `Official ${productName[single.product]} release notes`);
         notes.href = single.url;
         notes.target = '_blank'; notes.rel = 'noopener';
         $('count').append(' · ', notes);
+      }
+      if (single) {
+        const page = node('a', 'Release page');
+        page.href = `release.html?id=${encodeURIComponent(single.id)}`;
+        $('count').append(' · ', page);
+        const advisories = node('a', 'Security notices naming this release');
+        advisories.href = `advisories.html?version=${encodeURIComponent(single.id)}`;
+        $('count').append(' · ', advisories);
       }
       $('more').hidden = hits.length <= limit;
       $('results').replaceChildren(...hits.slice(0, limit).map(({i,ids,rid}) => {
@@ -201,7 +201,7 @@
         if (statuses.size === 1 && r.support?.status in supportLabels) head.append(supportBadge(r.support.status));
         if (i.archivedSources?.[rid]) head.append(node('small', 'Saved observation'));
         const heading = node('strong', '', 'issue-title');
-        heading.append(icon(badgeIcon(i)), ` ${title(i)}`);
+        heading.append(title(i));
         const updated = !i.archivedSources?.[rid] && noteHistory[rid]?.[i.kind]?.updated;
         card.append(head, heading, node('span', [i.firstSeen && `First seen ${i.firstSeen}`, updated && `Notes updated ${updated}`, 'View details →'].filter(Boolean).join(' · '), 'issue-cta'));
         card.onclick = () => showDetail(i, rid);

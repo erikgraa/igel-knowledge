@@ -31,7 +31,7 @@ function render(){
       return [`<li class="compat-event ${esc(s.compatibilityChange || '')}">
         <div class="compat-when"><time datetime="${esc(f.date)}">${fmt(f.date)}</time><span class="build-badge product-${f.product}">${f.product.toUpperCase()} ${esc(f.version)}</span></div>
         <div class="compat-card"><span class="compat-type"><b aria-hidden="true">${symbol}</b> ${label}</span>
-        <h3><a href="index.html#${esc(f.id)}/${i+1}">${esc(s.title)}</a></h3><p>${esc(s.what)}</p></div>
+        <h3><a href="release.html?id=${encodeURIComponent(f.id)}">${esc(s.title)}</a></h3><p>${esc(s.what)}</p></div>
       </li>`];
     })).join('');
   $('compatibility').hidden = !$('platformChanges').childElementCount;
@@ -68,15 +68,36 @@ function render(){
     }).join('');
 
   const P = S.policy;
-  $('rules').innerHTML = [
-    `<b>IGEL OS 12:</b> at least a <b>${P.os12MinYears}-year</b> lifecycle for every stable release. Next lifecycle milestone update: <b>${esc(P.os12Milestone)}</b>.`,
-    `<b>LTS:</b> each LTS version has a <b>${P.ltsYears}-year</b> lifecycle, aligned with Debian, and the next LTS ships with at least <b>${P.ltsOverlapMonths} months</b> overlap. Bug and security fixes only.`,
-    `<b>UMS 12:</b> at least a <b>${P.umsMinYears}-year</b> lifecycle per stable release, with about 3 rolling releases a year.`,
-    `<b>IGEL OS 11:</b> updates until <b>${fmt(P.os11Eom)}</b>, with active maintenance or an OS 11 subscription.`,
-    `<b>UMS 6:</b> bug-fix maintenance until <b>${fmt(P.ums6Eom)}</b>.`,
-    `IGEL publishes no per-version end-of-support dates for 12.x lines. "Maintained" and "Superseded" are derived from release activity (as of ${fmt(today)}), and the LTS end is estimated from the first LTS build.`
-  ].map(x => `<li>${x}</li>`).join('');
-  $('src').innerHTML = `<h4>📄 Source</h4><p><a href="${esc(P.source)}" target="_blank" rel="noopener">IGEL Product Lifecycle (KB)</a></p>
+  const months = (a,b) => (days(a,b)/30.44).toFixed(1);
+  const median = xs => { const s = [...xs].sort((a,b) => a-b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
+  function spans(product, lts) {
+    const ls = S.lines.filter(L => L.product===product && L.lts===lts);
+    const done = ls.filter(L => L.status==='superseded');
+    const longest = ls.reduce((a,L) => days(L.first,L.last) > days(a.first,a.last) ? L : a, ls[0]);
+    return {count: ls.length, done: done.length, longest, median: done.length ? (median(done.map(L => days(L.first,L.last)))/30.44).toFixed(1) : null,
+      oldestActive: ls.filter(L => L.status!=='superseded').sort((a,b) => a.first.localeCompare(b.first))[0]};
+  }
+  const os = spans('os',false), ums = spans('ums',false), ltsLines = S.lines.filter(L => L.lts);
+  const umsFeature = window.IGEL.releases.filter(r => r.product==='ums' && r.kind==='major');
+  const perYear = {};
+  for (const r of umsFeature) perYear[r.date.slice(0,4)] = (perYear[r.date.slice(0,4)] || 0) + 1;
+  const last12 = umsFeature.filter(r => days(r.date,today) <= 365).length;
+  const lineData = (s, name) => `${s.count} ${name} lines in the catalog. Builds kept coming for a median of <b>${s.median} months</b> per finished line; longest: ${s.longest.line} (${months(s.longest.first,s.longest.last)} months, ${s.longest.builds} builds).` +
+    (s.oldestActive ? ` Oldest line still getting builds: ${s.oldestActive.line}, first released ${fmt(s.oldestActive.first)}.` : '');
+  const rows = [
+    ['IGEL OS 12 stable', `At least a <b>${P.os12MinYears}-year</b> lifecycle for every stable release. Next lifecycle milestone update: ${esc(P.os12Milestone)}.`, lineData(os,'stable')],
+    ['IGEL OS 12 LTS', `<b>${P.ltsYears}-year</b> lifecycle per LTS version, aligned with Debian; the next LTS ships with at least ${P.ltsOverlapMonths} months overlap. Bug and security fixes only.`,
+      ltsLines.map(L => `LTS ${L.line}: first build ${fmt(L.first)}, ${L.builds} builds, latest ${fmt(L.last)}.${L.eos ? ` Estimated end ${fmt(L.eos)} (first build + ${P.ltsYears} years).` : ''}`).join(' ') +
+      (ltsLines.length < 2 ? ' No successor LTS in the catalog yet, so the overlap cannot be measured.' : '')],
+    ['UMS 12', `At least a <b>${P.umsMinYears}-year</b> lifecycle per stable release, with about 3 releases a year.`,
+      `Feature releases per year: ${Object.entries(perYear).sort().map(([y,n]) => `${y}: <b>${n}</b>`).join(' · ')}; <b>${last12}</b> in the last 12 months. ${lineData(ums,'')}`],
+    ['IGEL OS 11', `Updates until <b>${fmt(P.os11Eom)}</b>, with active maintenance or an OS 11 subscription.`, `${days(P.os11Eom,today) >= 0 ? `Ended ${rel(P.os11Eom)}` : `Ends ${rel(P.os11Eom)}`}. OS 11 builds are not indexed here.`],
+    ['UMS 6', `Bug-fix maintenance until <b>${fmt(P.ums6Eom)}</b>.`, `${days(P.ums6Eom,today) >= 0 ? `Ended ${rel(P.ums6Eom)}` : `Ends ${rel(P.ums6Eom)}`}. UMS 6 builds are not indexed here.`],
+  ];
+  $('rules').innerHTML = `<table class="rtable policy-table"><thead><tr><th>Product</th><th>IGEL's published policy</th><th>Release data (as of ${fmt(today)})</th></tr></thead><tbody>${
+    rows.map(([k,policy,data]) => `<tr><td><strong>${k}</strong></td><td>${policy}</td><td>${data}</td></tr>`).join('')}</tbody></table>
+    <p class="callout">IGEL publishes no per-version end-of-support dates for 12.x lines. A line's build span is the time between its first and latest build in the catalog; it measures release activity, not the support term.</p>`;
+  $('src').innerHTML = `<h4>Source</h4><p><a href="${esc(P.source)}" target="_blank" rel="noopener">IGEL Product Lifecycle (KB)</a></p>
     <p style="color:var(--muted)">Checked ${P.checked ? fmt(P.checked) : '<span class="warn">using cached copy (fetch failed)</span>'} · page hash <code>${esc(P.pageHash)}</code></p>
     <p><a href="api/support.json">api/support.json</a></p>`;
 }

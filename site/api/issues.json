@@ -9,12 +9,19 @@
       "known": "https://kb.igel.com/en/universal-management-suite/current/known-issues-igel-ums-12-15-110",
       "fixed": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110"
     },
+    "imc-1.1.0": {
+      "fixed": "https://app.igel.com/api/application/imc/1.1.0+1/app.json",
+      "known": "https://app.igel.com/api/application/imc/1.1.0+1/app.json"
+    },
     "os-12.10.1-pr2": {
       "known": "https://app.igel.com/api/application/base_system/12.10.1+2/app.json"
     },
     "ums-12.15.100": {
       "known": "https://kb.igel.com/en/universal-management-suite/current/known-issues-igel-ums-12-15-100",
       "fixed": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-100"
+    },
+    "imh-2.1.0": {
+      "fixed": "https://app.igel.com/api/application/imh/2.1.0+1/app.json"
     },
     "os-12.8.4-pr3": {
       "fixed": "https://app.igel.com/api/application/base_system/12.8.4+3/app.json",
@@ -75,6 +82,16 @@
       "fixed": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-13-110",
       "known": "https://kb.igel.com/en/universal-management-suite/current/known-issues-igel-ums-12-13-110"
     },
+    "imh-2.0.0": {
+      "fixed": "https://app.igel.com/api/application/imh/2.0.0+1/app.json"
+    },
+    "imc-1.0.1": {
+      "fixed": "https://app.igel.com/api/application/imc/1.0.1+1/app.json",
+      "known": "https://app.igel.com/api/application/imc/1.0.1+1/app.json"
+    },
+    "imc-1.0.0": {
+      "known": "https://app.igel.com/api/application/imc/1.0.0+1/app.json"
+    },
     "ums-12.13.100": {
       "fixed": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-13-100",
       "known": "https://kb.igel.com/en/universal-management-suite/current/known-issues-igel-ums-12-13-100"
@@ -119,6 +136,9 @@
     "os-12.8.1": {
       "fixed": "https://app.igel.com/api/application/base_system/12.8.1/app.json",
       "known": "https://app.igel.com/api/application/base_system/12.8.1/app.json"
+    },
+    "imh-1.1.0": {
+      "fixed": "https://app.igel.com/api/application/imh/1.1.0+1/app.json"
     },
     "ums-12.11.110": {
       "fixed": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-11-110"
@@ -169,6 +189,9 @@
     "os-12.7.1-pr1": {
       "fixed": "https://app.igel.com/api/application/base_system/12.7.1+1/app.json",
       "known": "https://app.igel.com/api/application/base_system/12.7.1+1/app.json"
+    },
+    "imh-1.0.0": {
+      "fixed": "https://app.igel.com/api/application/imh/1.0.0+1/app.json"
     },
     "ums-12.08.130": {
       "known": "https://kb.igel.com/en/universal-management-suite/current/known-issues-igel-ums-12-08-130",
@@ -1179,6 +1202,47 @@
     "icg-1.04.100": {
       "fixed": {
         "hash": "92e6edb33b51bd154fe796e2dc16fb092d7c6fa62cfdd70a7fcde6f2a4450502"
+      }
+    },
+    "imc-1.1.0": {
+      "fixed": {
+        "hash": "71180d31636bc19efbfa75a0161bad09be2afb78ddee135037e0d6f29014a2cc"
+      },
+      "known": {
+        "hash": "efbae8316284b1ca021c4c79e66a14c13f4a23309c365cea39dc11e37cf7b963"
+      }
+    },
+    "imh-2.1.0": {
+      "fixed": {
+        "hash": "8d004855b46becc1f86f752fb785495e8e7ea44680cc818947726bbc2e262239"
+      }
+    },
+    "imh-2.0.0": {
+      "fixed": {
+        "hash": "d26e5f22d6fceaf880f6069f025cdae1fb418d61d58ef5a826e5e9444682670c"
+      }
+    },
+    "imc-1.0.1": {
+      "fixed": {
+        "hash": "71180d31636bc19efbfa75a0161bad09be2afb78ddee135037e0d6f29014a2cc"
+      },
+      "known": {
+        "hash": "1390015bbed6d763316552b405ff46ba9ba4e68233866444cc68b7851054c29e"
+      }
+    },
+    "imc-1.0.0": {
+      "known": {
+        "hash": "1390015bbed6d763316552b405ff46ba9ba4e68233866444cc68b7851054c29e"
+      }
+    },
+    "imh-1.1.0": {
+      "fixed": {
+        "hash": "5a1c03f4224c846bead1fa9d287edd3a2048f55011ff3e30dc4194b2b7bab7da"
+      }
+    },
+    "imh-1.0.0": {
+      "fixed": {
+        "hash": "4dee96f0f3d557ca1c0c9585ad8707695364d1fe27e753cfb4525bf877f2c48c"
       }
     }
   },
@@ -6549,6 +6613,90 @@
       "firstSeen": "2026-12-05"
     },
     {
+      "id": "f5b6e5a697a35a8ae5ebf879",
+      "product": "imc",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed a container storage initialization issue.",
+      "releases": [
+        "imc-1.1.0",
+        "imc-1.0.1"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "f6a44aa3e50bb04eeabfd0cd",
+      "product": "imc",
+      "kind": "known",
+      "area": "",
+      "text": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container creation fails because the IMC application starts before the configuration file has been transferred.",
+      "releases": [
+        "imc-1.1.0"
+      ],
+      "enrichment": {
+        "terms": [],
+        "headline": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container...",
+        "symptoms": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container creation fails because the IMC application starts before the configuration file has been transferred.",
+        "identifiers": [],
+        "hasWorkaround": false
+      },
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "2b78cd8b0cd47af8bb47f71c",
+      "product": "imc",
+      "kind": "known",
+      "area": "",
+      "text": "As a workaround, the administrator can either restart the endpoint once more or apply two separate profiles: first, one that installs the IMC application and delivers the Compose configuration file, and then another that configures the container.",
+      "releases": [
+        "imc-1.1.0"
+      ],
+      "enrichment": {
+        "terms": [],
+        "headline": "As a workaround, the administrator can either restart the endpoint once more or apply two separate profiles: first, one that installs the IMC application and delivers the...",
+        "symptoms": "As a workaround, the administrator can either restart the endpoint once more or apply two separate profiles: first, one that installs the IMC application and delivers the Compose configuration file, and then another that configures the container.",
+        "identifiers": [],
+        "hasWorkaround": false
+      },
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "0ce6906cb62fa90f9f14e57e",
+      "product": "imc",
+      "kind": "known",
+      "area": "",
+      "text": "When a container is created from a large image, the IMC GUI may start with a delay, until the image download and container creation have finished. Once container creation has finished, the GUI will start normally.",
+      "releases": [
+        "imc-1.1.0"
+      ],
+      "enrichment": {
+        "terms": [],
+        "headline": "When a container is created from a large image, the IMC GUI may start with a delay, until the image download and container creation have finished.",
+        "symptoms": "When a container is created from a large image, the IMC GUI may start with a delay, until the image download and container creation have finished. Once container creation has finished, the GUI will start normally.",
+        "identifiers": [],
+        "hasWorkaround": false
+      },
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "d921f04848ad630f165ce46b",
+      "product": "imc",
+      "kind": "known",
+      "area": "",
+      "text": "Creating a container from a large image can fail with a timeout error after 15 minutes. Creating the container may still complete in the background. Check the container list after some time before retrying.",
+      "releases": [
+        "imc-1.1.0"
+      ],
+      "enrichment": {
+        "terms": [],
+        "headline": "Creating a container from a large image can fail with a timeout error after 15 minutes.",
+        "symptoms": "Creating a container from a large image can fail with a timeout error after 15 minutes. Creating the container may still complete in the background. Check the container list after some time before retrying.",
+        "identifiers": [],
+        "hasWorkaround": false
+      },
+      "firstSeen": "2026-12-05"
+    },
+    {
       "id": "65602321b7b441f5eb32eb50",
       "product": "os",
       "kind": "known",
@@ -6969,6 +7117,94 @@
       "text": "Fixed: Authentication failures could cause an endless redirect loop.",
       "releases": [
         "ums-12.15.100"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "db2fd8f176700b043ae2b032",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: A VM captured with a virtio network adapter could be redeployed with a Realtek network adapter instead, causing unnecessary Windows hardware re-detection.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "18b14990dd920181281ea283",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: VM management no longer fails when a network interface is configured for VPN or PCI passthrough.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "ed9d6347470385f1e7f31f39",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: Applying network changes no longer crashes for VMs imported from OVA files or created outside IMH.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "b05d1e26de418918112c18b7",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: IPv6 DHCP now works correctly on dual-stack (IPv4 and IPv6) virtual networks.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "3f5558a36bc49b745746e7fd",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: Authenticated VM configuration downloads and backups no longer fail when the stored credentials are in plaintext.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "181af137c6503acab5a5e5f5",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: Exporting a VM with no disks now shows a clear error message instead of failing silently.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "f1d5b951ab2d3fe4de8a5611",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: Exports to S3 are no longer blocked by false \"destination already exists\" errors.",
+      "releases": [
+        "imh-2.1.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "acb58b5e1cca424ec4f9543a",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Fixed: A successfully exported image is no longer left unannounced to UMS, or wrongly marked as failed on a later export.",
+      "releases": [
+        "imh-2.1.0"
       ],
       "firstSeen": "2026-12-05"
     },
@@ -9281,6 +9517,47 @@
       "releases": [
         "ums-12.13.110"
       ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "8ca7fcfddae036ea0ecdbbee",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Restored admin-password requirement for VM management — non-admin user can only view/start/stop/console VMs; all other libvirt operations now prompt for admin credentials (fix: enable access_drivers = [ \"polkit\" ] and tighten 10-igel-libvirt.rules allow-list).",
+      "releases": [
+        "imh-2.0.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "59ea3716dd228df965c687e7",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Added option to add domain configuration (xml) file when converting a qcow/qcow2 image.",
+      "releases": [
+        "imh-2.0.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "6b6f2d45261e6756807ca3f9",
+      "product": "imc",
+      "kind": "known",
+      "area": "",
+      "text": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container creation fails because the IMC application starts before the configuration file has been transferred. As a workaround, the administrator can either restart the endpoint once more or apply two separate profiles: first, one that installs the IMC application and delivers the Compose configuration file, and then another that configures the container.",
+      "releases": [
+        "imc-1.0.1",
+        "imc-1.0.0"
+      ],
+      "enrichment": {
+        "terms": [],
+        "headline": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container...",
+        "symptoms": "When an administrator applies a UMS profile containing the IMC application, a Compose file configuration, and a container configured to use that Compose file, container creation fails because the IMC application starts before the configuration file has been transferred. As a workaround, the administrator can either restart the endpoint once more or apply two separate profiles: first, one that installs the IMC application and delivers the Compose configuration file, and then another that configures the container.",
+        "identifiers": [],
+        "hasWorkaround": false
+      },
       "firstSeen": "2026-12-05"
     },
     {
@@ -11677,6 +11954,18 @@
         "identifiers": [],
         "hasWorkaround": false
       },
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "fc9dfec35ad89db069ddb36a",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "GUI has the SSL option provided as set, but option is provided in case user wants to run without SSL.",
+      "releases": [
+        "imh-1.1.0"
+      ],
+      "securityFix": true,
       "firstSeen": "2026-12-05"
     },
     {
@@ -15808,6 +16097,40 @@
       "text": "Removed unsupported UMS functions related to IGEL Managed Hypervisor: wipe and re-image",
       "releases": [
         "os-12.7.1-pr1"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "9d5cee9a1100bc9022b6b2dd",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Removed \"Passthrough\" option for TPM devices in virt-manager",
+      "releases": [
+        "imh-1.0.0"
+      ],
+      "securityFix": true,
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "c774a97d47b9452c3f0d15fb",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "New IGEL storage pool in libvirt - includes automatic KML encryption of volumes",
+      "releases": [
+        "imh-1.0.0"
+      ],
+      "firstSeen": "2026-12-05"
+    },
+    {
+      "id": "56aa376959e117c8abac475f",
+      "product": "imh",
+      "kind": "fixed",
+      "area": "",
+      "text": "Added new parameter to prohibit browsing the whole filesystem in the gtk-filechooser. | Parameter | Registry | Type | Value | | ------ | ------ | ------ | ------ | | `Prohibit browsing the whole filesystem` | `userinterface.gtk.filechooser.prohibit_filesystem_browsing` | bool | *enabled* (default) / disabled |",
+      "releases": [
+        "imh-1.0.0"
       ],
       "firstSeen": "2026-12-05"
     },
@@ -30531,6 +30854,70 @@
       "name": "IGEL Cloud Gateway 1.01.100",
       "url": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-1-01-100",
       "date": "2017-02-28"
+    },
+    {
+      "id": "imc-1.0.0",
+      "product": "imc",
+      "version": "1.0.0",
+      "name": "IGEL Managed Containers 1.0.0",
+      "url": "https://app.igel.com/app/imc",
+      "date": "2026-08-03"
+    },
+    {
+      "id": "imc-1.0.1",
+      "product": "imc",
+      "version": "1.0.1",
+      "name": "IGEL Managed Containers 1.0.1",
+      "url": "https://app.igel.com/app/imc",
+      "date": "2026-08-07"
+    },
+    {
+      "id": "imc-1.1.0",
+      "product": "imc",
+      "version": "1.1.0",
+      "name": "IGEL Managed Containers 1.1.0",
+      "url": "https://app.igel.com/app/imc",
+      "date": "2026-11-27"
+    },
+    {
+      "id": "imh-1.0.0",
+      "product": "imh",
+      "version": "1.0.0",
+      "name": "IGEL Managed Hypervisor 1.0.0",
+      "url": "https://app.igel.com/app/imh",
+      "date": "2025-07-29"
+    },
+    {
+      "id": "imh-1.1.0",
+      "product": "imh",
+      "version": "1.1.0",
+      "name": "IGEL Managed Hypervisor 1.1.0",
+      "url": "https://app.igel.com/app/imh",
+      "date": "2026-04-21"
+    },
+    {
+      "id": "imh-2.0.0",
+      "product": "imh",
+      "version": "2.0.0",
+      "name": "IGEL Managed Hypervisor 2.0.0",
+      "url": "https://app.igel.com/app/imh",
+      "date": "2026-08-12"
+    },
+    {
+      "id": "imh-2.1.0",
+      "product": "imh",
+      "version": "2.1.0",
+      "name": "IGEL Managed Hypervisor 2.1.0",
+      "url": "https://app.igel.com/app/imh",
+      "date": "2026-11-16"
+    },
+    {
+      "id": "dualboot-2.0.1",
+      "product": "dualboot",
+      "version": "2.0.1",
+      "name": "IGEL OS Dual Boot 2.0.1",
+      "url": "https://kb.igel.com/igel-business-continuity-disaster-recovery/current/igel-os-dual-boot-2-0-1-release-notes",
+      "date": "2026-08-18"
     }
   ]
 }

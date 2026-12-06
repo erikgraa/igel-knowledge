@@ -277,7 +277,7 @@ def summary(r):
 
 
 def page(r):
-    return f"{BASE}#{r['id']}" if r.get("featured") else f"{BASE}timeline.html#{r['id']}"
+    return f"{BASE}release.html?id={r['id']}"
 
 
 def pubdate(d):
@@ -345,7 +345,7 @@ def social(page, text):
     esc = lambda s: s.replace('"', "&quot;")
     title = re.search(r"<title>(.*?)</title>", text, re.S).group(1).strip()
     m = re.search(r'<meta name="description" content="([^"]*)"', text)
-    desc = m.group(1) if m else "What's new in IGEL OS 12 and IGEL UMS 12: feature slideshows, timeline, support status and a JSON API."
+    desc = m.group(1) if m else "What's new in IGEL OS 12 and IGEL UMS 12: release pages, timeline, support status and a JSON API."
     url = BASE if page == "index.html" else BASE + page
     tags = [("property", "og:type", "website"), ("property", "og:site_name", "IGEL Knowledge"),
             ("property", "og:title", title), ("property", "og:description", desc), ("property", "og:url", url),
@@ -364,6 +364,24 @@ for p in SITE.glob("*.html"):
         new = re.sub(r"<!-- social -->.*?<!-- /social -->", lambda _: block, text, flags=re.S)
     else:
         new = re.sub(r'(<link rel="icon"[^>]*>)', lambda m: block + "\n" + m.group(1), text, count=1)
+    if new != text:
+        p.write_text(new, encoding="utf-8", newline="\n")
+        material.append(p.name)
+
+# Cache busting: every local script and stylesheet link carries a hash of the file it points to,
+# so a browser that kept an older copy fetches the new one after each deploy.
+def stamp_assets(text):
+    def repl(m):
+        f = SITE / m.group(2)
+        if not f.is_file():
+            return m.group(0)
+        h = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+        return f'{m.group(1)}="{m.group(2)}?v={h}"'
+    return re.sub(r'\b(src|href)="([\w.-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?"', repl, text)
+
+for p in SITE.glob("*.html"):
+    text = p.read_text(encoding="utf-8")
+    new = stamp_assets(text)
     if new != text:
         p.write_text(new, encoding="utf-8", newline="\n")
         material.append(p.name)

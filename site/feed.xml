@@ -9,7 +9,7 @@
   <lastBuildDate>Sat, 05 Dec 2026 03:08:39 +0000</lastBuildDate>
   <item>
     <title>IGEL OS 12.11.0</title>
-    <link>https://igel.graa.dev/#os-12.11.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.11.0</link>
     <guid isPermaLink="false">os-12.11.0</guid>
     <category>IGEL OS</category>
     <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
@@ -17,7 +17,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.15.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.15.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.15.110</link>
     <guid isPermaLink="false">ums-12.15.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
@@ -25,7 +25,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.1 PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.1-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.1-pr2</link>
     <guid isPermaLink="false">os-12.10.1-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
@@ -33,7 +33,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.15.100</title>
-    <link>https://igel.graa.dev/#ums-12.15.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.15.100</link>
     <guid isPermaLink="false">ums-12.15.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
@@ -41,7 +41,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.4 LTS PR 3</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.4-pr3</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.4-pr3</link>
     <guid isPermaLink="false">os-12.8.4-pr3</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
@@ -49,7 +49,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.14.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.14.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.14.120</link>
     <guid isPermaLink="false">ums-12.14.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
@@ -57,7 +57,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.140</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.13.140</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.13.140</link>
     <guid isPermaLink="false">ums-12.13.140</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
@@ -65,7 +65,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.1 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.1-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.1-pr1</link>
     <guid isPermaLink="false">os-12.10.1-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
@@ -73,7 +73,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.4 LTS PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.4-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.4-pr2</link>
     <guid isPermaLink="false">os-12.8.4-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
@@ -81,7 +81,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.1</link>
     <guid isPermaLink="false">os-12.10.1</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
@@ -89,7 +89,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.0 PR 3</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.0-pr3</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.0-pr3</link>
     <guid isPermaLink="false">os-12.10.0-pr3</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
@@ -97,7 +97,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.0 PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.0-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.0-pr2</link>
     <guid isPermaLink="false">os-12.10.0-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 12 Oct 2026 00:00:00 +0000</pubDate>
@@ -105,7 +105,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.14.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.14.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.14.110</link>
     <guid isPermaLink="false">ums-12.14.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
@@ -113,7 +113,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.130</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.13.130</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.13.130</link>
     <guid isPermaLink="false">ums-12.13.130</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 08 Oct 2026 00:00:00 +0000</pubDate>
@@ -121,7 +121,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.4 LTS</title>
-    <link>https://igel.graa.dev/#os-12.8.4</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.4</link>
     <guid isPermaLink="false">os-12.8.4</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
@@ -129,7 +129,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.14.100</title>
-    <link>https://igel.graa.dev/#ums-12.14.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.14.100</link>
     <guid isPermaLink="false">ums-12.14.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
@@ -137,7 +137,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.13.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.13.120</link>
     <guid isPermaLink="false">ums-12.13.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 09 Sep 2026 00:00:00 +0000</pubDate>
@@ -145,7 +145,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.0 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.10.0-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.0-pr1</link>
     <guid isPermaLink="false">os-12.10.0-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 01 Sep 2026 00:00:00 +0000</pubDate>
@@ -153,7 +153,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.3 LTS</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.3</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.3</link>
     <guid isPermaLink="false">os-12.8.3</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 21 Aug 2026 00:00:00 +0000</pubDate>
@@ -161,7 +161,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.13.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.13.110</link>
     <guid isPermaLink="false">ums-12.13.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 20 Aug 2026 00:00:00 +0000</pubDate>
@@ -169,7 +169,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.13.100</title>
-    <link>https://igel.graa.dev/#ums-12.13.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.13.100</link>
     <guid isPermaLink="false">ums-12.13.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
@@ -177,7 +177,7 @@
   </item>
   <item>
     <title>IGEL OS 12.10.0</title>
-    <link>https://igel.graa.dev/#os-12.10.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.10.0</link>
     <guid isPermaLink="false">os-12.10.0</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 31 Jul 2026 00:00:00 +0000</pubDate>
@@ -185,7 +185,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.12.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.12.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.12.110</link>
     <guid isPermaLink="false">ums-12.12.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 02 Jul 2026 00:00:00 +0000</pubDate>
@@ -193,7 +193,7 @@
   </item>
   <item>
     <title>IGEL OS 12.9.0 PR 3</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.9.0-pr3</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.9.0-pr3</link>
     <guid isPermaLink="false">os-12.9.0-pr3</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 24 Jun 2026 00:00:00 +0000</pubDate>
@@ -201,7 +201,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.2 LTS PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.2-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.2-pr1</link>
     <guid isPermaLink="false">os-12.8.2-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 17 Jun 2026 00:00:00 +0000</pubDate>
@@ -209,7 +209,7 @@
   </item>
   <item>
     <title>IGEL OS 12.9.0 PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.9.0-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.9.0-pr2</link>
     <guid isPermaLink="false">os-12.9.0-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 16 Jun 2026 00:00:00 +0000</pubDate>
@@ -217,7 +217,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.2 LTS</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.2</link>
     <guid isPermaLink="false">os-12.8.2</guid>
     <category>IGEL OS</category>
     <pubDate>Thu, 11 Jun 2026 00:00:00 +0000</pubDate>
@@ -225,7 +225,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.12.100</title>
-    <link>https://igel.graa.dev/#ums-12.12.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.12.100</link>
     <guid isPermaLink="false">ums-12.12.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
@@ -233,7 +233,7 @@
   </item>
   <item>
     <title>IGEL OS 12.9.0 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.9.0-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.9.0-pr1</link>
     <guid isPermaLink="false">os-12.9.0-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
@@ -241,7 +241,7 @@
   </item>
   <item>
     <title>IGEL OS 12.9.0</title>
-    <link>https://igel.graa.dev/#os-12.9.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.9.0</link>
     <guid isPermaLink="false">os-12.9.0</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 08 Jun 2026 00:00:00 +0000</pubDate>
@@ -249,7 +249,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.8.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.1</link>
     <guid isPermaLink="false">os-12.8.1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 29 Apr 2026 00:00:00 +0000</pubDate>
@@ -257,7 +257,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.11.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.11.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.11.110</link>
     <guid isPermaLink="false">ums-12.11.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 15 Apr 2026 00:00:00 +0000</pubDate>
@@ -265,7 +265,7 @@
   </item>
   <item>
     <title>IGEL OS 12.8.0</title>
-    <link>https://igel.graa.dev/#os-12.8.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.8.0</link>
     <guid isPermaLink="false">os-12.8.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate>
@@ -273,7 +273,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.6</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.6</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.6</link>
     <guid isPermaLink="false">os-12.7.6</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 08 Apr 2026 00:00:00 +0000</pubDate>
@@ -281,7 +281,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.11.100</title>
-    <link>https://igel.graa.dev/#ums-12.11.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.11.100</link>
     <guid isPermaLink="false">ums-12.11.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 31 Mar 2026 00:00:00 +0000</pubDate>
@@ -289,7 +289,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.5</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.5</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.5</link>
     <guid isPermaLink="false">os-12.7.5</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 09 Feb 2026 00:00:00 +0000</pubDate>
@@ -297,7 +297,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.10.100</title>
-    <link>https://igel.graa.dev/#ums-12.10.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.10.100</link>
     <guid isPermaLink="false">ums-12.10.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 15 Jan 2026 00:00:00 +0000</pubDate>
@@ -305,7 +305,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.4</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.4</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.4</link>
     <guid isPermaLink="false">os-12.7.4</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 09 Dec 2025 00:00:00 +0000</pubDate>
@@ -313,7 +313,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.3</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.3</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.3</link>
     <guid isPermaLink="false">os-12.7.3</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 28 Oct 2025 00:00:00 +0000</pubDate>
@@ -321,7 +321,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.2 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.2-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.2-pr1</link>
     <guid isPermaLink="false">os-12.7.2-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 30 Sep 2025 00:00:00 +0000</pubDate>
@@ -329,7 +329,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.2</link>
     <guid isPermaLink="false">os-12.7.2</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 29 Sep 2025 00:00:00 +0000</pubDate>
@@ -337,7 +337,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.09.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.09.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.09.110</link>
     <guid isPermaLink="false">ums-12.09.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate>
@@ -345,7 +345,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.09.100</title>
-    <link>https://igel.graa.dev/#ums-12.09.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.09.100</link>
     <guid isPermaLink="false">ums-12.09.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 26 Aug 2025 00:00:00 +0000</pubDate>
@@ -353,7 +353,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.1 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.1-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.1-pr1</link>
     <guid isPermaLink="false">os-12.7.1-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 29 Jul 2025 00:00:00 +0000</pubDate>
@@ -361,7 +361,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.08.130</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.08.130</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.08.130</link>
     <guid isPermaLink="false">ums-12.08.130</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 14 Jul 2025 00:00:00 +0000</pubDate>
@@ -369,7 +369,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.08.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.08.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.08.120</link>
     <guid isPermaLink="false">ums-12.08.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 30 Jun 2025 00:00:00 +0000</pubDate>
@@ -377,7 +377,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.7.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.1</link>
     <guid isPermaLink="false">os-12.7.1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 25 Jun 2025 00:00:00 +0000</pubDate>
@@ -385,7 +385,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.08.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.08.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.08.110</link>
     <guid isPermaLink="false">ums-12.08.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 17 Jun 2025 00:00:00 +0000</pubDate>
@@ -393,7 +393,7 @@
   </item>
   <item>
     <title>IGEL OS 12.7.0</title>
-    <link>https://igel.graa.dev/#os-12.7.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.7.0</link>
     <guid isPermaLink="false">os-12.7.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 04 Jun 2025 00:00:00 +0000</pubDate>
@@ -401,7 +401,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.08.100</title>
-    <link>https://igel.graa.dev/#ums-12.08.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.08.100</link>
     <guid isPermaLink="false">ums-12.08.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 27 May 2025 00:00:00 +0000</pubDate>
@@ -409,7 +409,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.07.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.07.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.07.110</link>
     <guid isPermaLink="false">ums-12.07.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 24 Apr 2025 00:00:00 +0000</pubDate>
@@ -417,7 +417,7 @@
   </item>
   <item>
     <title>IGEL OS 12.6.1 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.6.1-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.6.1-pr1</link>
     <guid isPermaLink="false">os-12.6.1-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 14 Apr 2025 00:00:00 +0000</pubDate>
@@ -425,7 +425,7 @@
   </item>
   <item>
     <title>IGEL OS 12.6.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.6.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.6.1</link>
     <guid isPermaLink="false">os-12.6.1</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 24 Mar 2025 00:00:00 +0000</pubDate>
@@ -433,7 +433,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.07.100</title>
-    <link>https://igel.graa.dev/#ums-12.07.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.07.100</link>
     <guid isPermaLink="false">ums-12.07.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 06 Mar 2025 00:00:00 +0000</pubDate>
@@ -441,7 +441,7 @@
   </item>
   <item>
     <title>IGEL OS 12.6.0 PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.6.0-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.6.0-pr2</link>
     <guid isPermaLink="false">os-12.6.0-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 04 Mar 2025 00:00:00 +0000</pubDate>
@@ -449,7 +449,7 @@
   </item>
   <item>
     <title>IGEL OS 12.6.0</title>
-    <link>https://igel.graa.dev/#os-12.6.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.6.0</link>
     <guid isPermaLink="false">os-12.6.0</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 10 Feb 2025 00:00:00 +0000</pubDate>
@@ -457,7 +457,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.06.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.06.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.06.120</link>
     <guid isPermaLink="false">ums-12.06.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 16 Jan 2025 00:00:00 +0000</pubDate>
@@ -465,7 +465,7 @@
   </item>
   <item>
     <title>IGEL OS 12.5.2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.5.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.5.2</link>
     <guid isPermaLink="false">os-12.5.2</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 16 Dec 2024 00:00:00 +0000</pubDate>
@@ -473,7 +473,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.06.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.06.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.06.110</link>
     <guid isPermaLink="false">ums-12.06.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 10 Dec 2024 00:00:00 +0000</pubDate>
@@ -481,7 +481,7 @@
   </item>
   <item>
     <title>IGEL OS 12.5.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.5.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.5.1</link>
     <guid isPermaLink="false">os-12.5.1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 12 Nov 2024 00:00:00 +0000</pubDate>
@@ -489,7 +489,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.06.100</title>
-    <link>https://igel.graa.dev/#ums-12.06.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.06.100</link>
     <guid isPermaLink="false">ums-12.06.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Thu, 24 Oct 2024 00:00:00 +0000</pubDate>
@@ -497,7 +497,7 @@
   </item>
   <item>
     <title>IGEL OS 12.5.0</title>
-    <link>https://igel.graa.dev/#os-12.5.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.5.0</link>
     <guid isPermaLink="false">os-12.5.0</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 20 Sep 2024 00:00:00 +0000</pubDate>
@@ -505,7 +505,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.05.130</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.05.130</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.05.130</link>
     <guid isPermaLink="false">ums-12.05.130</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 27 Aug 2024 00:00:00 +0000</pubDate>
@@ -513,7 +513,7 @@
   </item>
   <item>
     <title>IGEL OS 12.4.2 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.4.2-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.4.2-pr1</link>
     <guid isPermaLink="false">os-12.4.2-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 14 Aug 2024 00:00:00 +0000</pubDate>
@@ -521,7 +521,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.05.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.05.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.05.120</link>
     <guid isPermaLink="false">ums-12.05.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 31 Jul 2024 00:00:00 +0000</pubDate>
@@ -529,7 +529,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.05.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.05.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.05.110</link>
     <guid isPermaLink="false">ums-12.05.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 22 Jul 2024 00:00:00 +0000</pubDate>
@@ -537,7 +537,7 @@
   </item>
   <item>
     <title>IGEL OS 12.4.2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.4.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.4.2</link>
     <guid isPermaLink="false">os-12.4.2</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 17 Jul 2024 00:00:00 +0000</pubDate>
@@ -545,7 +545,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.05.100</title>
-    <link>https://igel.graa.dev/#ums-12.05.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.05.100</link>
     <guid isPermaLink="false">ums-12.05.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 15 Jul 2024 00:00:00 +0000</pubDate>
@@ -553,7 +553,7 @@
   </item>
   <item>
     <title>IGEL OS 12.4.1 PR 1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.4.1-pr1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.4.1-pr1</link>
     <guid isPermaLink="false">os-12.4.1-pr1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 18 Jun 2024 00:00:00 +0000</pubDate>
@@ -561,7 +561,7 @@
   </item>
   <item>
     <title>IGEL OS 12.4.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.4.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.4.1</link>
     <guid isPermaLink="false">os-12.4.1</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 31 May 2024 00:00:00 +0000</pubDate>
@@ -569,7 +569,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.04.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.04.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.04.120</link>
     <guid isPermaLink="false">ums-12.04.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 21 May 2024 00:00:00 +0000</pubDate>
@@ -577,7 +577,7 @@
   </item>
   <item>
     <title>IGEL OS 12.4.0</title>
-    <link>https://igel.graa.dev/#os-12.4.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.4.0</link>
     <guid isPermaLink="false">os-12.4.0</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 24 Apr 2024 00:00:00 +0000</pubDate>
@@ -585,7 +585,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.04.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.04.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.04.110</link>
     <guid isPermaLink="false">ums-12.04.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 23 Apr 2024 00:00:00 +0000</pubDate>
@@ -593,7 +593,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.04.100</title>
-    <link>https://igel.graa.dev/#ums-12.04.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.04.100</link>
     <guid isPermaLink="false">ums-12.04.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 09 Apr 2024 00:00:00 +0000</pubDate>
@@ -601,7 +601,7 @@
   </item>
   <item>
     <title>IGEL OS 12.3.2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.3.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.3.2</link>
     <guid isPermaLink="false">os-12.3.2</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 20 Mar 2024 00:00:00 +0000</pubDate>
@@ -609,7 +609,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.03.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.03.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.03.110</link>
     <guid isPermaLink="false">ums-12.03.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 05 Feb 2024 00:00:00 +0000</pubDate>
@@ -617,7 +617,7 @@
   </item>
   <item>
     <title>IGEL OS 12.3.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.3.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.3.1</link>
     <guid isPermaLink="false">os-12.3.1</guid>
     <category>IGEL OS</category>
     <pubDate>Thu, 01 Feb 2024 00:00:00 +0000</pubDate>
@@ -625,7 +625,7 @@
   </item>
   <item>
     <title>IGEL OS 12.3.0</title>
-    <link>https://igel.graa.dev/#os-12.3.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.3.0</link>
     <guid isPermaLink="false">os-12.3.0</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 19 Dec 2023 00:00:00 +0000</pubDate>
@@ -633,7 +633,7 @@
   </item>
   <item>
     <title>IGEL OS 12.2.2 PR 2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.2.2-pr2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.2.2-pr2</link>
     <guid isPermaLink="false">os-12.2.2-pr2</guid>
     <category>IGEL OS</category>
     <pubDate>Fri, 15 Dec 2023 00:00:00 +0000</pubDate>
@@ -641,7 +641,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.03.100</title>
-    <link>https://igel.graa.dev/#ums-12.03.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.03.100</link>
     <guid isPermaLink="false">ums-12.03.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 13 Dec 2023 00:00:00 +0000</pubDate>
@@ -649,7 +649,7 @@
   </item>
   <item>
     <title>IGEL OS 12.2.2</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.2.2</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.2.2</link>
     <guid isPermaLink="false">os-12.2.2</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 20 Nov 2023 00:00:00 +0000</pubDate>
@@ -657,7 +657,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.02.130</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.02.130</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.02.130</link>
     <guid isPermaLink="false">ums-12.02.130</guid>
     <category>IGEL UMS</category>
     <pubDate>Fri, 10 Nov 2023 00:00:00 +0000</pubDate>
@@ -665,7 +665,7 @@
   </item>
   <item>
     <title>IGEL OS 12.2.1</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.2.1</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.2.1</link>
     <guid isPermaLink="false">os-12.2.1</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 31 Oct 2023 00:00:00 +0000</pubDate>
@@ -673,7 +673,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.02.120</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.02.120</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.02.120</link>
     <guid isPermaLink="false">ums-12.02.120</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 19 Sep 2023 00:00:00 +0000</pubDate>
@@ -681,7 +681,7 @@
   </item>
   <item>
     <title>IGEL OS 12.2.0</title>
-    <link>https://igel.graa.dev/#os-12.2.0</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.2.0</link>
     <guid isPermaLink="false">os-12.2.0</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 11 Sep 2023 00:00:00 +0000</pubDate>
@@ -689,7 +689,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.02.110</title>
-    <link>https://igel.graa.dev/timeline.html#ums-12.02.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.02.110</link>
     <guid isPermaLink="false">ums-12.02.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Wed, 16 Aug 2023 00:00:00 +0000</pubDate>
@@ -697,7 +697,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.02.100</title>
-    <link>https://igel.graa.dev/#ums-12.02.100</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.02.100</link>
     <guid isPermaLink="false">ums-12.02.100</guid>
     <category>IGEL UMS</category>
     <pubDate>Mon, 31 Jul 2023 00:00:00 +0000</pubDate>
@@ -705,7 +705,7 @@
   </item>
   <item>
     <title>IGEL OS 12.1.140</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.1.140</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.1.140</link>
     <guid isPermaLink="false">os-12.1.140</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 19 Jul 2023 00:00:00 +0000</pubDate>
@@ -713,7 +713,7 @@
   </item>
   <item>
     <title>IGEL OS 12.1.120</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.1.120</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.1.120</link>
     <guid isPermaLink="false">os-12.1.120</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 05 Jun 2023 00:00:00 +0000</pubDate>
@@ -721,7 +721,7 @@
   </item>
   <item>
     <title>IGEL UMS 12.01.110</title>
-    <link>https://igel.graa.dev/#ums-12.01.110</link>
+    <link>https://igel.graa.dev/release.html?id=ums-12.01.110</link>
     <guid isPermaLink="false">ums-12.01.110</guid>
     <category>IGEL UMS</category>
     <pubDate>Tue, 18 Apr 2023 00:00:00 +0000</pubDate>
@@ -729,7 +729,7 @@
   </item>
   <item>
     <title>IGEL OS 12.1.110</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.1.110</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.1.110</link>
     <guid isPermaLink="false">os-12.1.110</guid>
     <category>IGEL OS</category>
     <pubDate>Mon, 17 Apr 2023 00:00:00 +0000</pubDate>
@@ -737,7 +737,7 @@
   </item>
   <item>
     <title>IGEL OS 12.1.100</title>
-    <link>https://igel.graa.dev/#os-12.1.100</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.1.100</link>
     <guid isPermaLink="false">os-12.1.100</guid>
     <category>IGEL OS</category>
     <pubDate>Tue, 28 Feb 2023 00:00:00 +0000</pubDate>
@@ -745,7 +745,7 @@
   </item>
   <item>
     <title>IGEL OS 12.0.910</title>
-    <link>https://igel.graa.dev/timeline.html#os-12.0.910</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.0.910</link>
     <guid isPermaLink="false">os-12.0.910</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 25 Jan 2023 00:00:00 +0000</pubDate>
@@ -753,7 +753,7 @@
   </item>
   <item>
     <title>IGEL OS 12.0.900</title>
-    <link>https://igel.graa.dev/#os-12.0.900</link>
+    <link>https://igel.graa.dev/release.html?id=os-12.0.900</link>
     <guid isPermaLink="false">os-12.0.900</guid>
     <category>IGEL OS</category>
     <pubDate>Wed, 23 Nov 2022 00:00:00 +0000</pubDate>

@@ -1,0 +1,77 @@
+{
+  "channels": {
+    "ops-email": {
+      "type": "email",
+      "host": "smtp.example.com",
+      "port": 587,
+      "username": "${SMTP_USER}",
+      "password": "${SMTP_PASSWORD}",
+      "from": "IGEL Knowledge <igel-alerts@example.com>",
+      "to": ["euc-team@example.com"]
+    },
+    "oncall-sms": {
+      "type": "sms",
+      "accountSid": "${TWILIO_ACCOUNT_SID}",
+      "authToken": "${TWILIO_AUTH_TOKEN}",
+      "from": "+15005550006",
+      "to": ["+15005550001"],
+      "maxLength": 600
+    },
+    "team-whatsapp": {
+      "type": "whatsapp",
+      "provider": "twilio",
+      "accountSid": "${TWILIO_ACCOUNT_SID}",
+      "authToken": "${TWILIO_AUTH_TOKEN}",
+      "from": "+14155238886",
+      "to": ["+15005550001"]
+    },
+    "team-whatsapp-meta": {
+      "type": "whatsapp",
+      "provider": "meta",
+      "phoneNumberId": "${WHATSAPP_PHONE_NUMBER_ID}",
+      "token": "${WHATSAPP_TOKEN}",
+      "template": "igel_update",
+      "language": "en",
+      "to": ["15005550001"]
+    },
+    "slack": { "type": "slack", "webhook": "${SLACK_WEBHOOK_URL}" },
+    "teams": { "type": "teams", "webhook": "${TEAMS_WORKFLOW_URL}" },
+    "discord": { "type": "discord", "webhook": "${DISCORD_WEBHOOK_URL}" },
+    "telegram": { "type": "telegram", "botToken": "${TELEGRAM_BOT_TOKEN}", "chatIds": ["${TELEGRAM_CHAT_ID}"] },
+    "ntfy": { "type": "ntfy", "server": "https://ntfy.sh", "topic": "${NTFY_TOPIC}", "priority": 4 },
+    "pushover": { "type": "pushover", "appToken": "${PUSHOVER_APP_TOKEN}", "userKey": "${PUSHOVER_USER_KEY}" },
+    "gotify": { "type": "gotify", "server": "https://gotify.example.com", "token": "${GOTIFY_APP_TOKEN}" },
+    "itsm": { "type": "webhook", "url": "${WEBHOOK_URL}", "secret": "${WEBHOOK_SECRET}" }
+  },
+  "subscriptions": [
+    {
+      "name": "Everything to the team inbox and chat",
+      "channels": ["ops-email", "slack"]
+    },
+    {
+      "name": "Critical and high notices to phones",
+      "filter": { "events": ["isn"], "minSeverity": "high" },
+      "channels": ["oncall-sms", "team-whatsapp", "ntfy"]
+    },
+    {
+      "name": "New IGEL OS and LTS builds to Teams",
+      "filter": { "events": ["release"], "products": ["os", "lts"] },
+      "channels": ["teams"]
+    },
+    {
+      "name": "UMS and Cloud Gateway feature releases",
+      "filter": { "events": ["release"], "products": ["ums", "icg"], "kinds": ["major"] },
+      "channels": ["discord"]
+    },
+    {
+      "name": "App builds (Managed Hypervisor, Managed Containers, Dual Boot)",
+      "filter": { "events": ["app"] },
+      "channels": ["telegram", "pushover"]
+    },
+    {
+      "name": "Machine-readable feed of every event",
+      "filter": { "events": ["release", "app", "isn", "isn-update"] },
+      "channels": ["itsm", "gotify"]
+    }
+  ]
+}

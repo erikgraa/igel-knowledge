@@ -21,33 +21,30 @@
 <meta name="twitter:image" content="https://igel.graa.dev/og.png">
 <!-- /social -->
 <link rel="icon" href="hedgehog.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=98c5cb0437">
+<script src="theme.js?v=439c5078dc"></script>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div><h1><span class="g">IGEL Knowledge</span>: trivia &amp; quiz</h1>
-    <p>Company firsts, pocket-sized hardware and surprises from the release notes.</p></div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html" class="here" aria-current="page">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="site-header">
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
 </header>
+<div class="page-head"><h1>Trivia &amp; quiz</h1><p>Company firsts, pocket-sized hardware and surprises from the release notes.</p></div>
 <main class="wrap">
   <div class="trivia-grid">
-    <section class="panel"><h2>🦔 Did you know?</h2><div id="facts" aria-live="polite"></div>
+    <section class="panel"><h2>Did you know?</h2><div id="facts" aria-live="polite"></div>
       <button class="chip" id="anotherFact">Another fact</button></section>
-    <section class="panel"><h2>🧠 Test your IGEL knowledge</h2><div id="quiz" aria-live="polite"></div>
+    <section class="panel"><h2>Test your IGEL knowledge</h2><div id="quiz" aria-live="polite"></div>
       <button class="chip" id="anotherQuestion">Another question</button></section>
   </div>
 </main>
-<footer>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
-<script src="data.js"></script>
-<script src="search.js"></script>
-<script src="trivia.js"></script>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<script src="data.js?v=3010624b54"></script>
+<script src="builds.js?v=7b201fd44e"></script>
+<script src="search.js?v=befa1019b4"></script>
+<script src="trivia.js?v=08823b0ce7"></script>
+<script src="mybuild.js?v=eb646c17be"></script>
 </body>
 </html>

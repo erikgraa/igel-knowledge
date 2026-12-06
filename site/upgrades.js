@@ -46,7 +46,7 @@
   function targetCard(r, from) {
     const card = element(from?'button':'div','');
     card.className = `compare-target ${r.product}`;
-    const track = r.lts ? 'OS LTS' : r.product==='os' ? 'Stable OS' : 'UMS';
+    const track = r.lts ? 'IGEL OS 12 LTS' : r.product==='os' ? 'IGEL OS 12' : 'UMS 12';
     const title = !from ? 'Latest on track' : compareVersion(r,from)<0 ? 'Review track' :
       from.id===r.id ? 'No newer build indexed' : {
         critical:'Prioritize this update',recommended:'Update recommended',optional:'Plan a routine update',skip:'Review newer build'

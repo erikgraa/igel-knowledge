@@ -28,12 +28,12 @@ window.IGELSnippets = {
     return guide;
   },
   terminal(highlighted) {
-    return `<div class="ps-terminal"><div class="ps-title"><span aria-hidden="true">❯_</span> PowerShell</div><pre><code>${highlighted}</code></pre></div>`;
+    return `<div class="ps-terminal"><div class="ps-title">PowerShell</div><pre><code>${highlighted}</code></pre></div>`;
   },
   async copy(button, text) {
     try {
       await navigator.clipboard.writeText(text);
-      button.textContent = 'Copied ✓';
+      button.textContent = 'Copied';
     } catch {
       button.textContent = 'Copy unavailable — select text';
     }

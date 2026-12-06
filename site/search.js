@@ -4,7 +4,7 @@
   const {releases, featured, support} = window.IGEL;
   const STATUS = {current: 'Current', lts: 'LTS', maintained: 'Maintained', superseded: 'Superseded', supported: 'Supported', ending: 'Ending', ended: 'Ended'};
   const fmt = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
-  const NAME = {os: 'IGEL OS', ums: 'IGEL UMS', icg: 'IGEL Cloud Gateway'};
+  const NAME = {os: 'IGEL OS 12', ums: 'UMS 12', icg: 'Cloud Gateway', imh: 'Managed Hypervisor', imc: 'Managed Containers', dualboot: 'OS Dual Boot'};
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const NOT_KEYS = /\.(com|net|org|dev|io|json|xml|html|txt|sh|exe|msi|ps1|zip|tar|gz|deb|conf|cfg|log|pem|crt)$/i;
   // Dotted registry keys such as userinterface.sound.default_output.rules%.priority
@@ -16,12 +16,12 @@
     for (const h of r.lesserHighlights || []) {
       items.push({type: 'highlight', title: h.text, sub: `${r.name} · ${h.area}`,
         security: /security (?:fix|issue)|\bCVE-\d{4}-/i.test(`${h.area} ${h.text}`),
-        href: `timeline.html#${r.id}`, hay: `${r.name} ${h.area} ${h.text}`.toLowerCase(), w: 1});
+        href: `release.html?id=${encodeURIComponent(r.id)}`, hay: `${r.name} ${h.area} ${h.text}`.toLowerCase(), w: 1});
     }
     items.push({type: r.product, title: r.name,
       badge: r.latest ? 'LATEST' : r.latestLts ? 'LATEST LTS' : '', status: r.support && r.support.status,
-      sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && '✨ slideshow'].filter(Boolean).join(' · '),
-      href: r.featured ? `index.html#${r.id}` : `timeline.html#${r.id}`,
+      sub: [r.date, r.kind === 'major' ? 'feature release' : r.kind, r.lts && 'LTS', r.featured && 'curated highlights'].filter(Boolean).join(' · '),
+      href: `release.html?id=${encodeURIComponent(r.id)}`,
       hay: `${r.name} ${r.label} ${r.version} ${r.date} ${r.product === 'ums' ? 'ums' : 'os'} ${r.lts ? 'lts' : ''} ${r.latest || r.latestLts ? 'latest newest current' : ''} ${r.support ? r.support.status + ' support' : ''}`.toLowerCase(), w: 1});
   }
   if (support) {
@@ -41,7 +41,7 @@
   }
   for (const f of featured) {
     f.slides.forEach((s, i) => {
-      const href = `index.html#${f.id}/${i + 1}`, where = `${NAME[f.product]} ${f.version}`;
+      const href = `release.html?id=${encodeURIComponent(f.id)}`, where = `${NAME[f.product]} ${f.version}`;
       items.push({type: 'slide', title: s.title, sub: `${where} · ${s.area}`, href,
         hay: `${s.title} ${s.area} ${where}`.toLowerCase(), w: 2});
       for (const k of keysOf(s.enable.map(e => e.code).join('\n'))) {
@@ -54,9 +54,9 @@
   box.className = 'search';
   box.hidden = true;
   box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Knowledge">
-    <div class="search-in"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" spellcheck="false"
+    <div class="search-in"><input id="q" type="search" autocomplete="off" spellcheck="false"
       placeholder="Search issues, releases, features, registry keys…" aria-controls="qres" aria-autocomplete="list"><kbd>Esc</kbd></div>
-    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button></div>
+    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false">Include security fixes</button></div>
     <ul id="qres" class="search-res" role="listbox"></ul>
     <div class="search-help"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>K</kbd> search</span></div>
   </div>`;

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IGEL Knowledge: Releases</title>
+<meta name="description" content="Every IGEL OS, OS LTS, UMS, Cloud Gateway and app build in one table, with fix counts, known issues and open security notices.">
+<!-- social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IGEL Knowledge">
+<meta property="og:title" content="IGEL Knowledge: Releases">
+<meta property="og:description" content="Every IGEL OS, OS LTS, UMS, Cloud Gateway and app build in one table, with fix counts, known issues and open security notices.">
+<meta property="og:url" content="https://igel.graa.dev/releases.html">
+<meta property="og:image" content="https://igel.graa.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IGEL Knowledge: Releases">
+<meta name="twitter:description" content="Every IGEL OS, OS LTS, UMS, Cloud Gateway and app build in one table, with fix counts, known issues and open security notices.">
+<meta name="twitter:image" content="https://igel.graa.dev/og.png">
+<!-- /social -->
+<link rel="icon" href="hedgehog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=98c5cb0437">
+<script src="theme.js?v=439c5078dc"></script>
+</head>
+<body>
+<header class="site-header">
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html" aria-current="page">Releases</a><a href="advisories.html">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
+</header>
+<nav class="subnav" aria-label="Releases"><a href="releases.html" aria-current="page">All builds</a><a href="timeline.html">Timeline</a><a href="support.html">Lifecycle</a><a href="features.html">Feature highlights</a><a href="upgrades.html">Upgrade notes</a></nav>
+<div class="page-head"><h1>Releases</h1><p>Every IGEL build in the catalog, newest first. Select one to see what it fixes, what is known to be broken, and which security notices still affect it.</p></div>
+<main class="wrap">
+  <div class="fbar" role="search" aria-label="Filter releases">
+    <label class="sel"><span>Product</span><select id="fProduct"><option value="">All products</option></select></label>
+    <label class="sel"><span>Type</span><select id="fKind"><option value="">All types</option><option value="major">Feature</option><option value="patch">Maintenance</option><option value="hotfix">Hotfix</option></select></label>
+    <label class="sel"><span>Year</span><select id="fYear"><option value="">All years</option></select></label>
+    <label class="toggle"><input type="checkbox" id="fMine">Only products I track</label>
+    <input type="search" id="fQuery" placeholder="Filter by version, e.g. 12.10" aria-label="Filter by version">
+  </div>
+  <p class="muted small" id="relCount" role="status"></p>
+  <div class="rsplit">
+    <div class="tablebox"><table class="dtable" id="relTable"><thead><tr><th>Build</th><th>Type</th><th class="num">Fixes</th><th class="num">Known</th><th title="IGEL security notices that still affect this build">Notices</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+    <aside class="rpanel" id="relPanel" aria-live="polite" aria-label="Selected release"></aside>
+  </div>
+</main>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Data from IGEL release notes, the IGEL App Portal and IGEL Security Notices. Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a></footer>
+<script src="data.js?v=3010624b54"></script>
+<script src="search.js?v=befa1019b4"></script>
+<script src="builds.js?v=7b201fd44e"></script>
+<script src="urgency.js?v=99cc195667"></script>
+<script src="snippets.js?v=0e28f7c536"></script>
+<script src="releaseview.js?v=0270ae9dd1"></script>
+<script src="releases.js?v=11328c9d1d"></script>
+<script src="mybuild.js?v=eb646c17be"></script>
+</body>
+</html>

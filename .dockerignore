@@ -1,3 +1,5 @@
 *
 !site/
 !container/
+!scripts/notify.py
+!scripts/alerts_api.py

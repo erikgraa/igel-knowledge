@@ -3,82 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IGEL Knowledge: Security advisories</title>
-<meta name="description" content="Search IGEL security notices and compare vendor-named fixes for regular OS, OS LTS and UMS.">
+<title>IGEL Knowledge: Security notices</title>
+<meta name="description" content="Search IGEL security notices and compare vendor-named fixes for OS, OS LTS, UMS and ICG.">
 <!-- social -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IGEL Knowledge">
-<meta property="og:title" content="IGEL Knowledge: Security advisories">
-<meta property="og:description" content="Search IGEL security notices and compare vendor-named fixes for regular OS, OS LTS and UMS.">
+<meta property="og:title" content="IGEL Knowledge: Security notices">
+<meta property="og:description" content="Search IGEL security notices and compare vendor-named fixes for OS, OS LTS, UMS and ICG.">
 <meta property="og:url" content="https://igel.graa.dev/advisories.html">
 <meta property="og:image" content="https://igel.graa.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="IGEL Knowledge: issue search and release notes for OS, UMS and Cloud Gateway">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="IGEL Knowledge: Security advisories">
-<meta name="twitter:description" content="Search IGEL security notices and compare vendor-named fixes for regular OS, OS LTS and UMS.">
+<meta name="twitter:title" content="IGEL Knowledge: Security notices">
+<meta name="twitter:description" content="Search IGEL security notices and compare vendor-named fixes for OS, OS LTS, UMS and ICG.">
 <meta name="twitter:image" content="https://igel.graa.dev/og.png">
 <!-- /social -->
 <link rel="icon" href="hedgehog.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css?v=98c5cb0437">
+<script src="theme.js?v=439c5078dc"></script>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div><h1><span class="g">IGEL Knowledge</span>: Security advisories</h1>
-    <p>Find what IGEL disclosed, which fix it names, and whether that build is in the release catalog.</p></div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a>
-    <a href="advisories.html" class="here" aria-current="page">🛡️ Advisories</a><a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="site-header">
+  <a href="index.html" class="brand"><img src="hedgehog.svg" alt="" width="26" height="26"><span>IGEL Knowledge</span></a>
+  <nav class="site-nav" aria-label="Main"><a href="index.html">My estate</a><a href="releases.html">Releases</a><a href="advisories.html" aria-current="page">Security</a><a href="issues.html">Issues</a></nav>
+  <div class="site-tools"><a class="mybuild" id="myBuild" href="index.html#setup">Set up my builds</a><button class="search-btn" id="searchBtn" aria-label="Search (press /)">Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn" aria-label="Switch colour theme">◐</button></div>
 </header>
+<div class="page-head"><h1>Security</h1><p id="nIntro">IGEL Security Notices from 2026.</p></div>
 <main class="wrap">
-  <section class="panel"><h2>IGEL Security Notices</h2>
-    <p>Notices from 2026 onward, newest source update first. OS LTS includes OS 12 notices even when IGEL does not name an LTS fix. A product-family notice does not confirm exposure on your exact build.</p>
-    <div class="kb-controls" role="search" aria-label="Security notices">
-      <label>Search notices<input type="search" id="noticeQuery" placeholder="ISN, CVE, build or keyword"></label>
-      <fieldset><legend>Affecting product</legend><div id="noticeProduct" class="kb-chips">
-      <button class="chip" type="button" value="" aria-pressed="true">All notices</button>
-      <button class="chip product-os" type="button" value="os" aria-pressed="false">IGEL OS</button>
-      <button class="chip product-ums" type="button" value="ums" aria-pressed="false">UMS</button>
-      </div></fieldset>
-      <fieldset id="noticeTrackField" hidden><legend>OS track</legend><div id="noticeTrack" class="kb-chips">
-        <button class="chip" type="button" value="">Both tracks</button>
-        <button class="chip product-os" type="button" value="os">Stable</button>
-        <button class="chip product-os" type="button" value="lts">LTS</button>
-      </div></fieldset>
-      <fieldset id="noticeVersionField" hidden><legend>Fix version named by IGEL</legend>
-        <div id="noticeVersions" class="kb-chips"></div>
-      </fieldset>
-    </div>
-    <p>Source: <a href="https://kb.igel.com/en/security-safety/current" target="_blank" rel="noopener">IGEL Security &amp; Safety ↗</a></p>
-  </section>
-  <div class="issue-result-tools"><p id="noticeCount" role="status">Loading notices…</p>
-    <label>Sort by <select id="noticeSort">
-      <option value="newest">Updated date · newest first</option>
-      <option value="oldest">Updated date · oldest first</option>
-      <option value="first-newest">First seen · newest first</option>
-      <option value="first-oldest">First seen · oldest first</option>
-      <option value="rating">CVSS rating · highest first</option>
-      <option value="title">Title · A–Z</option>
-    </select></label>
+  <div class="fbar" role="search" aria-label="Filter notices">
+    <label class="sel"><span>Product</span><select id="nProduct"><option value="">All products</option></select></label>
+    <label class="sel"><span>Severity</span><select id="nSev"><option value="">Any</option><option value="Critical">Critical</option><option value="High">High and above</option><option value="Medium">Medium and above</option></select></label>
+    <label class="toggle"><input type="checkbox" id="nMine">Only notices still affecting my builds</label>
+    <input type="search" id="nQuery" placeholder="Filter by ISN, CVE or keyword" aria-label="Filter notices">
+    <label class="sel"><span>Sort</span><select id="nSort"><option value="severity">Severity</option><option value="updated">Last updated</option><option value="published">First published</option></select></label>
   </div>
-  <div id="noticeList"></div>
-  <dialog id="noticeDialog" aria-labelledby="noticeDetailTitle">
-    <div class="detail-top"><strong>Security advisory</strong><form method="dialog"><button class="chip" type="submit" autofocus>Close</button></form></div>
-    <div id="noticeDetail"></div>
-  </dialog>
-  <button id="moreNotices" class="chip" type="button" hidden>Show more notices</button>
+  <p class="muted small" id="nCount" role="status"></p>
+  <div class="tablebox" id="nBox"></div>
+  <details class="glossary"><summary>What the statuses mean</summary><div id="nGlossary"></div>
+    <p class="muted">Statuses come from the fix builds IGEL names in each notice. A notice for a product family does not prove your exact device is exposed. Source: <a href="https://kb.igel.com/en/security-safety/current" target="_blank" rel="noopener">IGEL Security &amp; Safety</a>.</p></details>
 </main>
-<footer>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
-<script src="data.js"></script>
-<script src="search.js"></script>
-<script src="result-count.js"></script>
-<script src="advisories.js"></script>
+<footer><p class="footer-more"><a href="api.html">API</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="trivia.html">Trivia</a></p>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<script src="data.js?v=3010624b54"></script>
+<script src="builds.js?v=7b201fd44e"></script>
+<script src="search.js?v=befa1019b4"></script>
+<script src="security.js?v=19572110dc"></script>
+<script src="mybuild.js?v=eb646c17be"></script>
 </body>
 </html>

@@ -15,6 +15,8 @@ from update_data import UMS_PAGE
 
 INDEX = ROOT / "site" / "api" / "issues.json"
 ICG_BASE = "https://kb.igel.com/en/igel-cloud-gateway/current/"
+DUALBOOT_BASE = "https://kb.igel.com/igel-business-continuity-disaster-recovery/current/"
+APP_PRODUCTS = {"imh": "IGEL Managed Hypervisor", "imc": "IGEL Managed Containers"}
 ENRICHMENT = 3
 SECTIONS = {"known issues": "known", "resolved issues": "fixed", "fixed bugs": "fixed",
             "known limitations": "limitation", "limitations": "limitation",
@@ -215,6 +217,47 @@ def icg_document(slug):
     return release, docs
 
 
+def app_product_document(name, version, app_url):
+    """IMH/IMC ship as IGEL Apps; their changelog uses the same ## heading style as the OS base system."""
+    data = json.loads(get(app_url))
+    notes = (data.get("changelog") or {}).get("en", "") or ""
+    release = dict(id=f"{name}-{version}", product=name, version=version,
+                   name=f"{APP_PRODUCTS[name]} {version}", url=f"https://app.igel.com/app/{name}")
+    if build_date := data.get("build_date"):
+        release["date"] = datetime.fromtimestamp(build_date, tz=timezone.utc).date().isoformat()
+    docs = [(app_url, list(os_entries(notes)))] if notes.strip() else []
+    return release, docs
+
+
+def dualboot_releases():
+    index_url = DUALBOOT_BASE + "igel-os-dual-boot-release-notes"
+    slugs = list(dict.fromkeys(re.findall(
+        r'href="(/igel-business-continuity-disaster-recovery/current/igel-os-dual-boot-[\d-]+-release-notes)"',
+        get(index_url))))
+    if not slugs:
+        raise ValueError("no Dual Boot release links found")
+    return [urljoin(index_url, slug) for slug in slugs]
+
+
+def dualboot_document(url):
+    """Narrative release notes, not a Known/Resolved Issues list: index the release, not per-issue text."""
+    article = Article()
+    article.feed(get(url))
+    if not article.blocks:
+        raise ValueError(f"unexpected Dual Boot release page: {url}")
+    title = article.blocks[0][1]
+    match = re.fullmatch(r"IGEL OS Dual Boot ([\d.]+) Release Notes", title, re.I)
+    if not match:
+        raise ValueError(f"unexpected Dual Boot title: {title}")
+    version = match[1]
+    release = dict(id=f"dualboot-{version}", product="dualboot", version=version,
+                   name=f"IGEL OS Dual Boot {version}", url=url)
+    text = "\n".join(s for _, s in article.blocks)
+    if dm := re.search(r"Release date:\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-z]+)\s+(\d{4})", text, re.I):
+        release["date"] = datetime.strptime(f"{dm[1]} {dm[2]} {dm[3]}", "%d %B %Y").date().isoformat()
+    return release, []
+
+
 def readme_entries(notes, version):
     versions = re.split(r"(?im)^Version\s+([\d.]+)\s*$", notes, maxsplit=2)
     if len(versions) < 3 or versions[1] != version:
@@ -350,10 +393,15 @@ def fetch_or_retain(fetch, identifier, fallback):
 def main():
     releases = load_json(RELEASES)["releases"]
     os_ids = {r["v"]: os_release(r)["id"] for r in load_json(ROOT / "json" / "os-dates.json")}
-    apps = {os_ids[a["version"]]: a["package"]["app"] for a in json.loads(get(APPS))
+    all_apps = json.loads(get(APPS))
+    apps = {os_ids[a["version"]]: a["package"]["app"] for a in all_apps
             if a.get("name") == "base_system" and a["version"] in os_ids}
     if not apps:
         raise ValueError("App Portal returned no catalogued OS builds")
+    extra_app_versions = {}
+    for a in all_apps:
+        if a.get("name") in APP_PRODUCTS:
+            extra_app_versions[(a["name"], a["version"].split("+")[0])] = a["package"]["app"]
     old = load_json(INDEX) if INDEX.exists() else {}
     # A withdrawn OS build stays in the release catalog. Keep its last documented observations.
     def fetch(r):
@@ -361,12 +409,18 @@ def main():
             print(f"{r['id']}: no longer in App Portal; retaining indexed observations")
             return []
         return fetch_or_retain(lambda release: documents(release, apps), r, [])
+    def fetch_app(name_version):
+        name, version = name_version
+        return app_product_document(name, version, extra_app_versions[name_version])
     with ThreadPoolExecutor(max_workers=5) as pool:
         slugs = list(dict.fromkeys(re.findall(r'href="/en/igel-cloud-gateway/current/(notes-for-release-(?:icg-)?\d+-\d+-\d+)"',
                                               get(ICG_BASE + "icg-release-notes"))))
         if not slugs:
             raise ValueError("no release links in ICG release-notes index")
-        cloud_docs = [pair for pair in pool.map(lambda slug: fetch_or_retain(icg_document, slug, None), slugs) if pair]
+        icg_docs = [pair for pair in pool.map(lambda slug: fetch_or_retain(icg_document, slug, None), slugs) if pair]
+        app_docs = [pair for pair in pool.map(lambda nv: fetch_or_retain(fetch_app, nv, None), extra_app_versions) if pair]
+        dualboot_docs = [pair for pair in pool.map(lambda u: fetch_or_retain(dualboot_document, u, None), dualboot_releases()) if pair]
+        cloud_docs = icg_docs + app_docs + dualboot_docs
         cloud = {r["id"]: r for r, _ in cloud_docs}
         for prior in old.get("cloudReleases", []):
             cloud.setdefault(prior["id"], prior)

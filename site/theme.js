@@ -3,7 +3,7 @@
   var saved = localStorage.getItem(KEY);
   var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   root.dataset.theme = theme;
-  function label(btn) { btn.textContent = root.dataset.theme === 'light' ? '🌙 Dark' : '☀️ Light'; }
+  function label(btn) { var light = root.dataset.theme === 'light'; btn.textContent = light ? 'Dark' : 'Light'; btn.title = light ? 'Switch to dark theme' : 'Switch to light theme'; }
   document.addEventListener('DOMContentLoaded', function () {
     var btn = document.getElementById('themeBtn');
     if (!btn) return;
