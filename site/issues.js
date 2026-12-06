@@ -78,7 +78,7 @@
         ? [`${line}.x`] : rows.map(r => r.label || r.version));
       const visible = labels.slice(0, i.kind === 'fixed' ? 2 : buildPreview);
       const badge = node('span', '', `build-badge product-${i.product}`);
-      badge.append(icon('🏷️'), ` ${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
+      badge.append(`${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
       if (observed.length > 1) {
         badge.append(node('small', `${observed.length} documented builds`));
       }
@@ -194,16 +194,16 @@
         card.setAttribute('aria-haspopup', 'dialog');
         const r = byId.get(rid);
         const head = node('span', '', 'ep-head');
-        head.append(versionBadge(i, ids), node('span', badge(i), `tag ${i.kind === 'known' ? 'known' : 'os'}`),
-          node('small', enrichmentLabel(i)),
-          node('strong', i.area || productName[i.product]), node('small', r.date || 'Date not listed', 'mime'));
+        // Card shows the answer first: title, then one quiet meta line. Provenance stays in the detail dialog.
+        head.append(node('span', badge(i), `tag kind-${i.kind}`), versionBadge(i, ids),
+          node('span', i.area || productName[i.product], 'issue-area'), node('small', r.date || 'Date not listed', 'mime'));
         const statuses = new Set(ids.map(id => byId.get(id).support?.status));
         if (statuses.size === 1 && r.support?.status in supportLabels) head.append(supportBadge(r.support.status));
         if (i.archivedSources?.[rid]) head.append(node('small', 'Saved observation'));
         const heading = node('strong', '', 'issue-title');
-        heading.append(icon(badgeIcon(i)), ` ${title(i)}`);
+        heading.append(title(i));
         const updated = !i.archivedSources?.[rid] && noteHistory[rid]?.[i.kind]?.updated;
-        card.append(head, heading, node('span', [i.firstSeen && `First seen ${i.firstSeen}`, updated && `Notes updated ${updated}`, 'View details →'].filter(Boolean).join(' · '), 'issue-cta'));
+        card.append(heading, head, node('span', [i.firstSeen && `First seen ${i.firstSeen}`, updated && `Notes updated ${updated}`].filter(Boolean).join(' · '), 'issue-cta'));
         card.onclick = () => showDetail(i, rid);
         return card;
       }));

@@ -48,7 +48,9 @@
     a.href = 'features.html' + (query.size ? '?' + query : '');
     a.className = selected ? 'chip active' : 'chip';
     if (selected) a.setAttribute('aria-current', 'true');
-    a.append(icon(symbol), ` ${text}`);
+    // Filter chips stay text-only; only a selected release keeps its check mark
+    if (symbol === '✓') a.append(icon(symbol), ' ');
+    a.append(text);
     parent.append(a);
     return a;
   }

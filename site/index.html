@@ -27,27 +27,24 @@
 <link rel="alternate" type="application/feed+json" title="IGEL Knowledge (JSON Feed)" href="feed.json">
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span></h1>
-    <p class="tagline">Releases, known issues, fixes &amp; upgrade guidance for IGEL OS, UMS and Cloud Gateway.</p>
-  </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html" class="here" aria-current="page">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  <button class="search-btn" id="searchBtn" type="button" aria-label="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="navlinks" aria-label="Main"><a href="index.html" aria-current="page">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html">Upgrades</a><a href="timeline.html">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero hero-home">
+  <div class="hero-inner">
+    <p class="eyebrow">Release-by-release field guide</p>
+    <h1>IGEL OS <span class="accent">12</span><span class="dim">·</span>UMS <span class="accent">12</span></h1>
+    <p class="lede">What changed in each IGEL release, which builds document a problem, and what to check before you upgrade.</p>
+    <button class="hero-search" type="button" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search builds, issues, CVEs and registry keys</span><kbd>/</kbd></button>
+    <nav class="subpages" aria-label="Release pages"><a href="index.html">Latest</a><a href="index.html?view=featured">Featured releases</a><a href="features.html">All features</a></nav>
+  </div>
+</section>
 
 <div class="wrap">
-  <nav class="subpages kb-chips" data-section="highlights" aria-label="Highlights pages">
-    <a class="chip" href="index.html">Latest releases</a>
-    <a class="chip" href="index.html?view=featured">Featured releases</a>
-  </nav>
-  <div class="filters" id="filters">
+  <div data-views="featured" class="filters" id="filters">
     <button class="chip active" data-f="all">All releases</button>
     <button class="chip" data-f="os">IGEL OS 12</button>
     <button class="chip" data-f="ums">UMS 12</button>
@@ -56,12 +53,21 @@
 
   <div class="eos-alerts" id="eosAlerts"></div>
   <div data-views="default">
-  <div class="sect">Latest releases</div>
+  <h2 class="sect">Latest releases</h2>
   <div class="latest-row" id="latest"></div>
+  <h2 class="sect">Find an answer</h2>
+  <div class="answers">
+    <a href="issues.html"><b>Which builds mention this problem?</b><span>Search known issues and fixes by symptom, component or CVE.</span></a>
+    <a href="advisories.html"><b>Does IGEL name a fix?</b><span>Security notices with the fix version and whether it has shipped.</span></a>
+    <a href="upgrades.html"><b>Should I update?</b><span>Compare your build with the latest on its track.</span></a>
+    <a href="index.html?view=featured"><b>What changed?</b><span>Slides for each feature release, with how to switch it on.</span></a>
+    <a href="support.html"><b>Is my version still supported?</b><span>Product generations, release lines and IGEL’s lifecycle policy.</span></a>
+    <a href="timeline.html"><b>When did it ship?</b><span>Every OS and UMS build on one timeline, with CVE counts.</span></a>
+  </div>
   </div>
 
   <div data-views="featured">
-  <div class="feature-heading"><div class="sect">Featured releases</div><a class="chip" id="allFeatures" href="features.html">Show all features →</a></div>
+  <div class="feature-heading"><div class="sect">Featured releases</div><a class="text-link" id="allFeatures" href="features.html">All features →</a></div>
   <button class="chip" id="olderHighlights" aria-expanded="false" aria-controls="groups" hidden>Show older releases</button>
   <div class="groups" id="groups"></div>
 
@@ -82,14 +88,19 @@
     <aside>
       <section class="panel" id="securityHighlight" hidden></section>
       <section class="panel" id="lesserHighlights" hidden><h4>Also in this release</h4><div></div></section>
-      <div class="panel"><h4>🧱 Under the hood</h4><div class="stack" id="stack"></div></div>
-      <div class="panel"><h4>📄 Source</h4><div id="source" style="font-size:13px"></div></div>
+      <div class="panel"><h4>Under the hood</h4><div class="stack" id="stack"></div></div>
+      <div class="panel"><h4>Source</h4><div id="source" style="font-size:13px"></div></div>
     </aside>
   </div>
   </div>
 </div>
-<footer>Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification. Not affiliated with IGEL Technology. Use ← → to flip slides, / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <p class="footnote">Data from the IGEL KB release notes (UMS) and the IGEL App Portal changelogs (OS; dates are build dates). The KB lists UMS 12.06.120 as 2024-01-16, which is corrected here to 2025-01-16. Snippets marked ⚠ need verification.  Use ← → to flip slides, / to search.</p>
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a><span id="gen"></span><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>

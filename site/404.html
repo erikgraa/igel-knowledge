@@ -9,15 +9,25 @@
 <script src="theme.js"></script>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span>: 404</h1>
-    <p>This hedgehog rolled up into a ball. That page doesn't exist.</p>
-  </div>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  
+  <nav class="navlinks" aria-label="Main"><a href="index.html">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html">Upgrades</a><a href="timeline.html">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">This hedgehog rolled up into a ball. Try the search, or start from the <a href="index.html">latest releases</a>.</p>
+  </div>
+</section>
 <div class="wrap"><p><a href="index.html">✨ Back to the highlights</a> · <a href="timeline.html">🗓️ Release timeline</a> · <a href="api.html">⚙️ API</a></p></div>
-<footer><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><a href="api.html" aria-label="API documentation" title="API documentation"><span aria-hidden="true">&#9881;</span></a><a href="feed.xml" aria-label="RSS feed" title="RSS feed"><span aria-hidden="true">&#128225;</span></a><a href="feed.json" aria-label="JSON Feed" title="JSON Feed"><span aria-hidden="true">&#129534;</span></a><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 </body>
 </html>

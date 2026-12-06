@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Redesigned the site shell: a slim sticky top bar with five sections (Releases, Issues, Advisories, Upgrades, Timeline), a page hero with eyebrow, title, one-line lede and sub-tabs, and a single-row footer. Support now sits under Upgrades and All features under Releases; Trivia and feeds moved to the footer. Every existing URL, `?view=` and legacy `#anchor` still works.
+- Added a home page with a search box and "Find an answer" shortcuts to the six main questions.
+- Reduced visual noise: one orange accent for brand, current tab and calls to action; selected filters use the text colour; filter rows use inline labels; issue results lead with the title and one meta line; emoji removed from navigation and filter chips. Warm neutral light and dark themes, light by default unless the system prefers dark.
+
 - Added per-build documented fix counts to the release timeline and All features. Each badge opens the matching IGEL OS or UMS fixes in issue search.
 
 - Split Highlights, Upgrades, Support and Timeline into focused views with consistent navigation. Highlights separates latest releases from featured slideshows; the release timeline and CVE heatmap share product and year filters.

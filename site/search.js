@@ -140,5 +140,5 @@
     else if (e.key === 'Escape' && !box.hidden) { e.preventDefault(); close(); }
   });
   // Scripts load at the end of <body>, so the header button already exists
-  const b = document.getElementById('searchBtn'); if (b) b.addEventListener('click', open);
+  document.querySelectorAll('#searchBtn, [data-open-search]').forEach(b => b.addEventListener('click', open));
 })();
