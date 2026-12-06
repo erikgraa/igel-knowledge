@@ -26,7 +26,7 @@
 <link rel="alternate" type="application/rss+xml" title="IGEL Knowledge (RSS)" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="IGEL Knowledge (JSON Feed)" href="feed.json">
 <style>
-.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .gen{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lc);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .gen.os{--lc:var(--os)}.gen.ums{--lc:var(--ums)}
 .gen.ended{opacity:.8}
@@ -57,42 +57,37 @@
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span>: support &amp; end of life</h1>
-    <p>Which IGEL OS and UMS versions are still supported, which are on their way out, and what IGEL actually promises.</p>
-  </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html" class="here">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  <button class="search-btn" id="searchBtn" type="button" aria-label="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="navlinks" aria-label="Main"><a href="index.html">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html" aria-current="page">Upgrades</a><a href="timeline.html">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Upgrades &amp; support</p>
+    <h1>Support &amp; end of life</h1>
+    <p class="lede">Which IGEL OS and UMS versions are still supported, which are on their way out, and what IGEL promises.</p>
+    <nav class="subpages" aria-label="Upgrade and support pages"><a href="upgrades.html">My build → latest</a><a href="upgrades.html?view=notes">Upgrade notes</a><a href="support.html">Support &amp; end of life</a><a href="support.html?view=environments">UMS environments</a><a href="support.html?view=lines">Release lines</a></nav>
+  </div>
+</section>
 
 <div class="wrap">
-  <nav class="subpages kb-chips" data-section="support" aria-label="Support pages">
-    <a class="chip" href="support.html">Product generations &amp; policy</a>
-    <a class="chip" href="support.html?view=environments">UMS supported environments</a>
-    <a class="chip" href="support.html?view=lines">Release lines</a>
-  </nav>
   <div data-views="default lines" class="filters" id="filters">
     <button class="chip active" data-f="all">All products</button>
     <button class="chip" data-f="os">IGEL OS</button>
     <button class="chip" data-f="ums">UMS</button>
   </div>
 
-  <div data-views="default" class="sect">Product generations</div>
+  <h2 data-views="default" class="sect">Product generations</h2>
   <div data-views="default" class="gens" id="gens"></div>
   <section data-views="environments" id="environments">
-    <h2 class="sect">UMS supported environments</h2>
-    <p>Start with the latest UMS build, or choose a second build to compare. A difference in the notes is not proof that support was added or removed.</p>
+    <p class="env-intro">What IGEL lists as supported for running UMS: where the server and console can be installed, which databases it can use, and which browsers work with the Web App. Pick a build, or compare two to see what changed.</p>
     <div id="envPickers" class="product-ums" hidden>
-      <label class="env-picker"><span><span aria-hidden="true">▣</span> UMS build</span><select id="envFirst"></select></label>
-      <label class="env-picker"><span><span aria-hidden="true">⇄</span> Compare with <small>(optional)</small></span><select id="envSecond"><option value="">No comparison</option></select></label>
-      <button class="chip" id="envDiff" type="button" aria-pressed="false" hidden>Differences only</button></div>
+      <label class="env-picker"><span>UMS build</span><select id="envFirst"></select></label>
+      <label class="env-picker"><span>Compare with <small>(optional)</small></span><select id="envSecond"><option value="">No comparison</option></select></label>
+      <div class="kb-chips" id="envQuick"></div>
+      <button class="chip" id="envDiff" type="button" aria-pressed="false" hidden>Only changes</button></div>
     <div id="envMatrix" class="env-matrix">Loading environment data…</div>
   </section>
 
@@ -103,7 +98,7 @@
   <button class="chip" type="button" id="olderLines" aria-expanded="false" aria-controls="lines" hidden>Show older release lines</button>
 
   </div>
-  <div data-views="default" class="sect">What IGEL promises</div>
+  <h2 data-views="default" class="sect">What IGEL promises</h2>
   <div data-views="default" class="policy">
     <div class="panel"><ul id="rules"></ul></div>
     <div class="panel" id="src" style="font-size:13px"></div>
@@ -113,8 +108,13 @@
     <ol id="platformChanges" class="compat-track"></ol>
   </section>
 </div>
-<footer>Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Knowledge from release activity, not published by IGEL. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <p class="footnote">Policy and dates are parsed daily from IGEL's lifecycle page. Statuses for 12.x release lines are derived by IGEL Knowledge from release activity, not published by IGEL.  Press / to search.</p>
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.8.0</a><span id="gen"></span><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>

@@ -78,7 +78,7 @@
         ? [`${line}.x`] : rows.map(r => r.label || r.version));
       const visible = labels.slice(0, i.kind === 'fixed' ? 2 : buildPreview);
       const badge = node('span', '', `build-badge product-${i.product}`);
-      badge.append(icon('🏷️'), ` ${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
+      badge.append(`${productName[i.product]} ${visible.join(' · ')}${visible.length < labels.length ? ' …' : ''}`);
       if (observed.length > 1) {
         badge.append(node('small', `${observed.length} documented builds`));
       }
@@ -91,19 +91,19 @@
       const boxes = $('detailBoxes');
       boxes.replaceChildren();
       function box(symbol, heading, ...contents) {
-        const section = node('section', '', 'panel');
+        const section = node('section', '', 'detail-section');
         const h = node('h3');
-        h.append(icon(symbol), ' ', heading);
+        h.append(heading);
         section.append(h, ...contents);
         boxes.append(section);
       }
-      $('detailBadge').replaceChildren(icon(badgeIcon(i)), ` ${badge(i)} · ${enrichmentLabel(i)}`);
-      $('detailBadge').className = `tag ${i.kind === 'known' ? 'known' : 'os'}`;
+      $('detailBadge').replaceChildren(node('span', badge(i), `tag kind-${i.kind}`), ` ${enrichmentLabel(i)}`);
+      $('detailBadge').className = 'detail-kicker';
       const headline = title(i);
       $('detailTitle').textContent = headline;
       const symptoms = i.enrichment?.symptoms?.trim();
       const normalize = text => text.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').toLowerCase();
-      if (!symptoms || normalize(symptoms) !== normalize(headline)) box('🔎', 'Documented symptoms', symptoms || 'N/A');
+      if (symptoms && normalize(symptoms) !== normalize(headline)) box('🔎', 'Documented symptoms', symptoms);
       if (i.enrichment?.remedy) box('🛠️', `From IGEL: ${i.enrichment.remedy.label}`, i.enrichment.remedy.text);
       if (!i.enrichment && i.text.replace(/^(?:fixed|resolved|corrected):\s*/i, '') !== title(i)) {
         box('📄', 'What IGEL documented', i.text);
@@ -194,16 +194,16 @@
         card.setAttribute('aria-haspopup', 'dialog');
         const r = byId.get(rid);
         const head = node('span', '', 'ep-head');
-        head.append(versionBadge(i, ids), node('span', badge(i), `tag ${i.kind === 'known' ? 'known' : 'os'}`),
-          node('small', enrichmentLabel(i)),
-          node('strong', i.area || productName[i.product]), node('small', r.date || 'Date not listed', 'mime'));
+        // Card shows the answer first: title, then one quiet meta line. Provenance stays in the detail dialog.
+        head.append(node('span', badge(i), `tag kind-${i.kind}`), versionBadge(i, ids),
+          node('span', i.area || productName[i.product], 'issue-area'), node('small', r.date || 'Date not listed', 'mime'));
         const statuses = new Set(ids.map(id => byId.get(id).support?.status));
         if (statuses.size === 1 && r.support?.status in supportLabels) head.append(supportBadge(r.support.status));
         if (i.archivedSources?.[rid]) head.append(node('small', 'Saved observation'));
         const heading = node('strong', '', 'issue-title');
-        heading.append(icon(badgeIcon(i)), ` ${title(i)}`);
+        heading.append(title(i));
         const updated = !i.archivedSources?.[rid] && noteHistory[rid]?.[i.kind]?.updated;
-        card.append(head, heading, node('span', [i.firstSeen && `First seen ${i.firstSeen}`, updated && `Notes updated ${updated}`, 'View details →'].filter(Boolean).join(' · '), 'issue-cta'));
+        card.append(heading, head, node('span', [i.firstSeen && `First seen ${i.firstSeen}`, updated && `Notes updated ${updated}`].filter(Boolean).join(' · '), 'issue-cta'));
         card.onclick = () => showDetail(i, rid);
         return card;
       }));

@@ -26,13 +26,6 @@
 <link rel="alternate" type="application/feed+json" title="IGEL Knowledge (JSON Feed)" href="feed.json">
 <script src="theme.js"></script>
 <style>
-.tl{padding:18px 20px 12px}
-.tl-lane{height:64px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat b{display:block;font-size:22px;letter-spacing:-.02em}
-.stat small{color:var(--muted);font-size:12px}
-.stat.os b{color:var(--os)}.stat.ums b{color:var(--ums)}
 .cve-chart{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
 .cve-chart h2{margin:0;font-size:18px}
 .cve-chart p{font-size:13px;color:var(--muted)}
@@ -58,29 +51,11 @@
 .list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .list.os{--lc:var(--os)}.list.ums{--lc:var(--ums)}
 .list h3{margin:0;padding:8px 14px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lc);border-bottom:1px solid var(--line)}
-.item{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;padding:7px 14px;border-top:1px solid var(--line);font-size:13.5px;scroll-margin-top:90px;transition:background .3s}
-.item:first-of-type{border-top:0}
-.item .d{color:var(--muted);font:12px var(--mono)}
-.item .v{font-weight:600}
-.item.hotfix .v{font-weight:400;color:var(--muted)}
-.item.flash{background:rgba(255,138,61,.18)}
-.badge.major{background:color-mix(in srgb,var(--lc) 18%,transparent);color:var(--lc)}
-.badge.lts{border:1px solid var(--lc);color:var(--lc)}
-.badge.feat{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#1b1206}
-.item a{font-size:12px;text-decoration:none;white-space:nowrap}
-.empty{padding:10px 14px;color:var(--muted);font-size:13px}
-.toggle{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-left:auto}
-.toggle+.toggle{margin-left:14px}
 .tl-dot.s-superseded{opacity:.25}
 .tl-dot.s-maintained{box-shadow:0 0 0 2px #e0b100}
 .tl-dot.s-lts{box-shadow:0 0 0 2px #b67cff}
-.item .pill{margin-left:6px}
 .tl-legend .sup{display:none}
 .tl.supp .tl-legend .sup{display:inline-flex}
-.ybar{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}
-.ybar button{font:inherit;font-weight:600;font-size:13px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer}
-.ybar button.active{color:var(--text,inherit);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-.ybar button small{font-weight:400;opacity:.7;margin-left:5px}
 .tl-axis span.m{font-size:11px}
 .prs>summary{list-style:none;cursor:pointer;display:inline-block;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:1px 7px}
 .prs>summary::-webkit-details-marker{display:none}
@@ -88,68 +63,76 @@
 .prs .sub{display:grid;grid-template-columns:90px 1fr auto;gap:10px;padding:3px 0 0;margin-left:-100px;font-size:12.5px;color:var(--muted);scroll-margin-top:90px;transition:background .3s}
 .prs .sub .d{font:11.5px var(--mono)}
 .prs .sub.flash{background:rgba(255,138,61,.18)}
-.item .grp{grid-column:1/-1}
-.item details.prs{border:0;background:none;box-shadow:none;padding:0 0 2px 100px;margin:-4px 0 0;border-radius:0}
 </style>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo" title="IGEL Knowledge home"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div>
-    <h1><span class="g">IGEL Knowledge</span>: Release timeline</h1>
-    <p>Every IGEL OS 12 and UMS 12 release since late 2022, one year at a time. Glowing releases have a feature slideshow.</p>
-  </div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html"><span aria-hidden="true">🔎</span> Issue search</a>
-    <a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html" class="here">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  <button class="search-btn" id="searchBtn" type="button" aria-label="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="navlinks" aria-label="Main"><a href="index.html">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html">Upgrades</a><a href="timeline.html" aria-current="page">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Every release, in order</p>
+    <h1>Release timeline</h1>
+    <p class="lede">Every IGEL OS 12 and UMS 12 release since late 2022. Select a release for its notes, fixes and highlights.</p>
+    <nav class="subpages" aria-label="Timeline pages"><a href="timeline.html">Releases</a><a href="timeline.html?view=cves">CVE fixes per release</a></nav>
+  </div>
+</section>
 
-<div class="wrap">
-  <nav class="subpages kb-chips" data-section="timeline" aria-label="Timeline pages">
-    <a class="chip" href="timeline.html">Release timeline</a>
-    <a class="chip" href="timeline.html?view=cves">Documented CVE fixes per release</a>
-  </nav>
-  <div class="filters" id="filters">
-    <button class="chip active" data-f="all">All releases</button>
-    <button class="chip" data-f="os">IGEL OS 12</button>
-    <button class="chip" data-f="ums">UMS 12</button>
-    <label data-views="default" class="toggle"><input type="checkbox" id="supp"> 🛟 support status</label>
-    <label data-views="default" class="toggle"><input type="checkbox" id="hotfix"> expand hotfix (PR) builds</label>
+<div class="wrap tl-page">
+  <div class="tl-controls">
+    <div class="seg" id="filters" role="group" aria-label="Product">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="os">IGEL OS 12</button>
+      <button class="chip" data-f="ums">UMS 12</button>
+    </div>
+    <div class="ybar" id="ybar" role="tablist" aria-label="Year"></div>
+    <details data-views="default" class="tl-options"><summary>Options</summary><div class="menu">
+      <label><input type="checkbox" id="supp"> Colour by support status</label>
+      <label><input type="checkbox" id="hotfix" checked> Show hotfix (PR) builds</label>
+      <label><input type="checkbox" id="groupLines"> Group by release line</label>
+    </div></details>
   </div>
 
-  <div class="ybar" id="ybar" role="tablist" aria-label="Year"></div>
   <div data-views="default" class="tl" id="tl">
     <div id="lanes"></div>
     <div class="tl-axis" id="axis"></div>
     <div class="tl-legend">
-      <span><i style="width:14px;height:14px"></i>feature release</span>
-      <span><i></i>maintenance</span>
-      <span><i style="width:5px;height:5px"></i>hotfix (PR)</span>
-      <span><i style="background:transparent;box-shadow:inset 0 0 0 2px var(--muted)"></i>LTS</span>
-      <span><i style="background:var(--accent);box-shadow:0 0 8px var(--accent)"></i>has a slideshow</span>
-      <span><i style="background:transparent;outline:2px solid #ff3d71;outline-offset:2px"></i>latest</span>
+      <span><i class="k-major"></i>Feature release</span>
+      <span><i class="k-patch"></i>Maintenance</span>
+      <span><i class="k-hotfix"></i>Hotfix</span>
+      <span><i class="k-lts"></i>LTS</span>
+      <span><i class="k-feat"></i>Has feature slides</span>
       <span class="sup"><i style="box-shadow:0 0 0 2px #b67cff"></i>LTS line</span>
-      <span class="sup"><i style="box-shadow:0 0 0 2px #e0b100"></i>maintained line</span>
-      <span class="sup"><i style="opacity:.25"></i>superseded line (<a href="support.html">support →</a>)</span>
+      <span class="sup"><i style="box-shadow:0 0 0 2px #e0b100"></i>Maintained line</span>
+      <span class="sup"><i style="opacity:.25"></i>Superseded line</span>
     </div>
     <div class="tl-tip" id="tip"></div>
   </div>
+  <p data-views="default" class="tl-stats" id="stats"></p>
 
-  <div data-views="default" class="stats" id="stats"></div>
   <section data-views="cves" class="cve-chart" id="cve-chart" aria-labelledby="cve-title">
-    <h2 id="cve-title">Documented CVE fixes per release</h2>
-    <p>Each tile is one build, newest first. Darker orange means more distinct CVEs named in its fix notes, across all severities. Select a count to see the fixes. Zero means no CVE IDs were indexed.</p>
+    <h2 id="cve-title" class="sr-only">Documented CVE fixes per release</h2>
+    <p class="cve-intro">How many CVEs each build’s fix notes name, split by NVD severity. Taller bars mean more named fixes; select a bar for that build’s details.</p>
+    <div class="cve-legend"><span><i class="c"></i>Critical</span><span><i class="h"></i>High</span><span><i class="o"></i>Lower or not yet scored</span><span><i class="kev"></i>Fixes a known-exploited CVE</span></div>
     <div class="cve-key" id="cveKey"></div>
     <div id="cveBuilds"></div>
   </section>
   <div data-views="default" id="years"></div>
+  <dialog id="releaseDetail" class="drawer" aria-labelledby="releaseTitle">
+    <div class="detail-top"><span id="releaseKicker"></span><form method="dialog"><button class="chip" autofocus aria-label="Close">✕</button></form></div>
+    <div id="releaseBody"></div>
+  </dialog>
 </div>
-<footer>OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16. Not affiliated with IGEL Technology. Press / to search.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <span id="gen"></span> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <p class="footnote">OS dates are App Portal build dates. UMS dates are from the IGEL KB, with 12.06.120 corrected from 2024-01-16 to 2025-01-16.  Press / to search.</p>
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.8.0</a><span id="gen"></span><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 
 <script src="data.js"></script>
 <script src="freshness.js"></script>
@@ -158,6 +141,7 @@
 <script src="lesser-highlights.js"></script>
 <script src="subpages.js"></script>
 <script src="fix-badge.js"></script>
+<script src="drawer.js"></script>
 <script src="timeline.js"></script>
 </body>
 </html>

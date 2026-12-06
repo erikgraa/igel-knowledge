@@ -5,12 +5,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-- Added per-build documented fix counts to the release timeline and All features. Each badge opens the matching IGEL OS or UMS fixes in issue search.
+## [0.8.0] - 2026-12-06
 
-- Split Highlights, Upgrades, Support and Timeline into focused views with consistent navigation. Highlights separates latest releases from featured slideshows; the release timeline and CVE heatmap share product and year filters.
-- Added derived update urgency for OS and UMS releases and a comparison of documented changes from an installed build to the latest on its track.
-- Added a release timeline heatmap of documented CVE fixes, with links to the underlying notes and a coverage explanation when no CVE IDs are indexed.
-- Replaced header resource labels with accessible icons, displayed the blog URL in the footer, and made external source links open in a new tab.
+### Changed
+
+- Redesigned the site around a slim sticky top bar with five sections: Releases, Issues, Advisories, Upgrades and Timeline. Each page opens with a short title, a one-line lede and sub-tabs. Support now sits under Upgrades and All features under Releases; Trivia and feeds moved to the footer. Every existing URL, `?view=` and legacy `#anchor` still works.
+- One orange accent for the brand, current tab and calls to action; selected filters use the text colour; one status-label style everywhere. Warm neutral light and dark themes (light by default unless the system prefers dark), self-hosted Inter Display headings (OFL, Latin subset), page transitions and more space between cards.
+- Issue, advisory, feature, upgrade and release details open in a side panel (a bottom sheet on phones); ↑/↓ steps through results.
+- Timeline: a full-width chart that labels feature releases, one line of stats, and calm release rows. Each release line keeps one colour with its number in bold, rows can be grouped by line, and hotfix (PR) builds show under their release by default. Selecting a release opens its panel, which links straight to a newer build when one supersedes it.
+- CVE fixes per release: totals for CVE IDs, Critical, High and CISA known-exploited CVEs, stacked severity bars per build, the builds with the most Critical fixes, and every build that fixes a known-exploited CVE.
+- UMS environments: a matrix per area (server OS, console OS, database, Web App browser) with version chips, entries first listed in the past year or dropped in the past two, and an added/removed/changed-range diff between two builds, with shortcuts for the previous line and a year earlier.
+- My build → latest: pick what you run and which build, and get one verdict with its reason, the builds on the way, documented fixes, CVE IDs and days behind. The choice is remembered in the browser.
+- Upgrade notes: one checklist of every note, tagged (rollback, back up first, check compatibility, after updating). "Upgrading from" highlights the notes on your path; ticks are remembered and "Copy checklist" produces plain text for a change ticket.
+- Featured releases: a security band with Critical/High counts, a known-exploited callout and the top CVSS scores; "Also in this release" as area/change rows with registry keys as code; numbered `[n]` sources; "Under the hood" folded into a "Built on" line.
+- Feature slides say which app to use (UMS profile or IGEL Setup, UMS Web App, UMS Console), show menu paths as crumbs with the setting highlighted, and name tabs for what they hold instead of "Info". The smartcard removal slide lists its options and registry key.
+- Search groups results by kind, shows recent searches and previews the selected result in full.
+- Phones get a bottom tab bar and filters folded behind one button.
+
+### Added
+
+- A home page with a search box and "Find an answer" shortcuts to the six main questions.
+- Derived update urgency for OS and UMS releases (`urgency: {level, reasons}` in the API).
+- Per-build documented fix counts on the timeline and All features, linking to the matching fixes in issue search.
+- Loading placeholders, and hedgehog empty states and 404 page.
 
 ## [0.7.0] - 2026-12-05
 
@@ -65,6 +82,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `latest.os` is now the newest non-LTS IGEL OS build. The LTS build stays in `osLts`.
 - The footer version is a single link that opens the changelog.
 
-[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/erikgraa/igel-knowledge/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/erikgraa/igel-knowledge/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/igel-knowledge/releases/tag/v0.6.0

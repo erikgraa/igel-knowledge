@@ -25,38 +25,47 @@
 <script src="theme.js"></script>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div><h1><span class="g">IGEL Knowledge</span>: <span id="rundown">all features</span></h1>
-    <p>Read what changed across featured releases, newest first. Versions without curated highlights are listed in the <a href="timeline.html">release timeline</a>.</p></div>
-  <div class="header-tools"><button class="search-btn" id="searchBtn" aria-label="Search (press /)">🔎 Search <kbd>/</kbd></button><button class="theme-btn" id="themeBtn">☀️ Light</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html">🔎 Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html" class="here" aria-current="page"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  <button class="search-btn" id="searchBtn" type="button" aria-label="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="navlinks" aria-label="Main"><a href="index.html" aria-current="page">Releases</a><a href="issues.html">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html">Upgrades</a><a href="timeline.html">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Releases</p>
+    <h1><span id="rundown">All features</span></h1>
+    <p class="lede">What changed across featured releases, newest first. Builds without curated highlights are on the <a href="timeline.html">timeline</a>.</p>
+    <nav class="subpages" aria-label="Release pages"><a href="index.html">Latest</a><a href="index.html?view=featured">Featured releases</a><a href="features.html">All features</a></nav>
+  </div>
+</section>
 <main class="wrap feature-catalog">
   <h2>Product</h2><nav id="products" class="filters" aria-label="Filter by product"></nav>
   <h2>Release versions</h2>
-  <p>Showing the latest stable OS, OS LTS, UMS and Cloud Gateway builds by default. Choose older releases to explore their highlights and documented fixes.</p>
+  <p class="quiet-note">Latest stable OS, OS LTS, UMS and Cloud Gateway builds by default. Choose older releases to explore their highlights and documented fixes.</p>
   <nav id="versions" aria-label="Filter by release versions"></nav>
   <h2>Highlight theme</h2><nav id="themes" class="filters" aria-label="Filter by main theme"></nav>
   <p id="featureCount"></p>
   <div id="featureList"></div>
   <noscript>Enable JavaScript to browse highlights, or open the <a href="api/featured.json">featured release data</a>.</noscript>
 </main>
-<dialog id="featureDetail" aria-labelledby="featureTitle">
+<dialog id="featureDetail" class="drawer" aria-labelledby="featureTitle">
   <div class="detail-top"><b>Highlight details</b><form method="dialog"><button class="chip" autofocus>✕ Close</button></form></div>
   <dl class="feature-meta" id="featureRelease"></dl>
   <h2 id="featureTitle"></h2><div id="featureBody"></div>
 </dialog>
-<footer>Not affiliated with IGEL Technology. <a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.8.0</a><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 <script src="data.js"></script>
 <script src="search.js"></script>
 <script src="snippets.js"></script>
 <script src="fix-badge.js"></script>
+<script src="subpages.js"></script>
+<script src="drawer.js"></script>
 <script src="features.js"></script>
 </body>
 </html>

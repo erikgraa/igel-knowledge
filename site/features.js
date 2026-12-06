@@ -48,7 +48,9 @@
     a.href = 'features.html' + (query.size ? '?' + query : '');
     a.className = selected ? 'chip active' : 'chip';
     if (selected) a.setAttribute('aria-current', 'true');
-    a.append(icon(symbol), ` ${text}`);
+    // Filter chips stay text-only; only a selected release keeps its check mark
+    if (symbol === '✓') a.append(icon(symbol), ' ');
+    a.append(text);
     parent.append(a);
     return a;
   }
@@ -131,12 +133,12 @@
     section('What changed', s.what);
     if (s.why) section('Why it matters', s.why);
     for (const e of s.enable || []) {
-      const guide = window.IGELSnippets.menuGuide(e);
+      const guide = window.IGELSnippets.menuGuide(e, f.product);
       if (guide) {
         const h = document.createElement('h3');
-        h.textContent = e.label;
+        h.textContent = window.IGELSnippets.tabLabel(e);
         body.append(h, guide);
-      } else section(e.label, e.code, 'pre');
+      } else section(window.IGELSnippets.tabLabel(e), e.code, 'pre');
     }
     if (s.note) section('Release note caveat', s.note);
     function link(text, href) {

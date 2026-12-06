@@ -43,8 +43,7 @@
     const scope=el('span','','notice-meta');
     for (const key of row.products || row.tracks) {
       const badge=el('span','',`build-badge product-${key}`);
-      const icon=el('span',key==='os'?'🖥️':'🗄️'); icon.setAttribute('aria-hidden','true');
-      badge.append(icon,key==='os'?'IGEL OS':'UMS'); scope.append(badge);
+      badge.append(key==='os'?'IGEL OS':'UMS'); scope.append(badge);
     }
     if (!scope.childElementCount) scope.textContent='Product not specified';
     return scope;

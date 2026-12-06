@@ -25,35 +25,37 @@
 <script src="theme.js"></script>
 </head>
 <body>
-<header>
-  <a href="index.html" class="logo"><img src="hedgehog.svg" alt="IGEL Knowledge home"></a>
-  <div><h1><span class="g">IGEL Knowledge</span>: issue search</h1>
-    <p>Find a symptom or fix in IGEL OS, UMS and Cloud Gateway release notes.</p></div>
-  <div class="header-tools"><button class="theme-btn" id="themeBtn">Theme</button><nav class="header-resources" aria-label="Developer resources"><a href="feed.xml" title="RSS feed" aria-label="RSS feed"><svg aria-hidden="true"><use href="resource-icons.svg#rss"></use></svg></a><a href="feed.json" title="JSON Feed" aria-label="JSON Feed"><svg aria-hidden="true"><use href="resource-icons.svg#json"></use></svg></a><a href="api.html" title="API documentation" aria-label="API documentation"><svg aria-hidden="true"><use href="resource-icons.svg#api"></use></svg></a></nav></div>
-  <nav class="feeds">
-    <a href="issues.html" class="here" aria-current="page"><span aria-hidden="true">🔎</span> Issue search</a><a href="index.html">✨ Highlights</a><a href="features.html"><span aria-hidden="true">🧩</span> All features</a><a href="timeline.html">🗓️ Timeline</a><a href="support.html">🛟 Support</a>
-    <a href="upgrades.html">⬆️ Upgrades</a><a href="advisories.html">🛡️ Advisories</a>
-    <a href="trivia.html">🦔 Trivia &amp; quiz</a>
-  </nav>
+<header class="topbar">
+  <a href="index.html" class="brand" aria-label="IGEL Knowledge home"><img src="hedgehog.svg" alt="" width="32" height="32"><span>IGEL <b>Knowledge</b></span></a>
+  <button class="search-btn" id="searchBtn" type="button" data-focus="query" aria-label="Search (press /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
+  <nav class="navlinks" aria-label="Main"><a href="index.html">Releases</a><a href="issues.html" aria-current="page">Issues</a><a href="advisories.html">Advisories</a><a href="upgrades.html">Upgrades</a><a href="timeline.html">Timeline</a></nav>
+  <div class="topbar-end"><a href="api.html" class="nav-quiet">API &amp; feeds</a><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch theme"></button></div>
 </header>
+<section class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Known issues &amp; fixes</p>
+    <h1>Issue search</h1>
+    <p class="lede">Find a symptom, component or CVE across IGEL OS, UMS and Cloud Gateway release notes.</p>
+  </div>
+</section>
 <main class="wrap kb">
-  <div class="panel kb-controls" role="search">
-    <label>Search the notes<input type="search" id="query" placeholder="Symptom, component, error or CVE"></label>
-    <fieldset><legend>Documentation</legend><div class="kb-chips" id="kind">
-      <button class="chip" value=""><span aria-hidden="true">📚</span> All entries</button>
-      <button class="chip" value="known"><span aria-hidden="true">🐛</span> Known issues</button>
-      <button class="chip" value="limitation"><span aria-hidden="true">⚠️</span> Known limitations</button>
-      <button class="chip" value="fixed"><span aria-hidden="true">🔧</span> Documented fixes</button>
+  <div class="kb-controls" role="search">
+    <label class="big-search"><span class="sr-only">Search the notes</span><input type="search" id="query" placeholder="Symptom, component, error or CVE"></label>
+    <fieldset><legend>Type</legend><div class="kb-chips" id="kind">
+      <button class="chip" value="">All entries</button>
+      <button class="chip" value="known">Known issues</button>
+      <button class="chip" value="limitation">Known limitations</button>
+      <button class="chip" value="fixed">Documented fixes</button>
     </div></fieldset>
     <fieldset><legend>Product</legend><div class="kb-chips" id="product">
-      <button class="chip" value=""><span aria-hidden="true">🗂️</span> All products</button>
-      <button class="chip" value="os"><span aria-hidden="true">🖥️</span> IGEL OS</button>
-      <button class="chip" value="ums"><span aria-hidden="true">🗄️</span> IGEL UMS</button>
-      <button class="chip" value="icg"><span aria-hidden="true">☁️</span> Cloud Gateway</button>
+      <button class="chip" value="">All products</button>
+      <button class="chip" value="os">IGEL OS</button>
+      <button class="chip" value="ums">IGEL UMS</button>
+      <button class="chip" value="icg">Cloud Gateway</button>
     </div></fieldset>
-    <fieldset class="kb-options"><legend>Filters</legend><div class="kb-chips">
-      <button class="chip" id="releaseToggle" aria-expanded="false" aria-controls="releasePanel"><span aria-hidden="true">🏷️</span> Release: <span id="releaseName">All releases</span></button>
-      <button class="chip" id="security" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button>
+    <fieldset class="kb-options"><legend>More</legend><div class="kb-chips">
+      <button class="chip" id="releaseToggle" aria-expanded="false" aria-controls="releasePanel">Release: <span id="releaseName">All releases</span></button>
+      <button class="chip" id="security" aria-pressed="false">Include security fixes</button>
     </div>
     <div id="releasePanel" hidden>
       <p>Select one or more releases. Results match any selected release.</p>
@@ -71,20 +73,26 @@
       <option value="title">Title · A–Z</option>
     </select></label>
   </div>
-  <div id="results" class="eps"></div>
+  <div id="results" class="eps"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
   <button id="more" class="chip" hidden>Show more results</button>
   <aside class="issue-callout" aria-label="Keyboard shortcuts"><span aria-hidden="true">ⓘ</span><span><strong>Shortcuts:</strong> <kbd>/</kbd> or <kbd>Ctrl/⌘ K</kbd> search · <kbd>↓</kbd> <kbd>↑</kbd> browse results · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span></aside>
   <noscript>Enable JavaScript to search or open the <a href="api/issues.json">issue index</a>.</noscript>
 </main>
-<dialog id="issueDetail" aria-labelledby="detailTitle">
+<dialog id="issueDetail" class="drawer" aria-labelledby="detailTitle">
   <div class="detail-top"><span id="detailBadge" class="tag"></span><form method="dialog"><button class="chip" autofocus>✕ Close</button></form></div>
   <h2 id="detailTitle"></h2>
   <div id="detailBoxes"></div>
 </dialog>
-<footer>Unofficial community index. Confirm details in the linked IGEL notes.<br><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.7.0</a> · <a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
-<nav class="footer-tools" aria-label="Resources"><span class="footer-blog"><span aria-hidden="true">&#9997;</span><a class="blog-link" href="https://blog.graa.dev" target="_blank" rel="noopener" title="Erik's blog">blog.graa.dev</a></span></nav></footer>
+<footer class="site-footer">
+  <p class="footnote">Unofficial community index. Confirm details in the linked IGEL notes.</p>
+  <div class="footer-row"><a class="ver" href="https://github.com/erikgraa/igel-knowledge/blob/main/CHANGELOG.md" target="_blank" rel="noopener">IGEL Knowledge v0.8.0</a><a class="repo-source" href="https://github.com/erikgraa/igel-knowledge" target="_blank" rel="noopener">https://github.com/erikgraa/igel-knowledge</a>
+    <nav class="footer-links" aria-label="More"><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="api.html">API</a><a href="trivia.html">Trivia &amp; quiz</a><a href="https://blog.graa.dev" target="_blank" rel="noopener">blog.graa.dev</a></nav>
+    <span class="disclaimer">Unofficial. Not affiliated with IGEL Technology.</span>
+  </div>
+</footer>
 <script src="data.js"></script>
 <script src="result-count.js"></script>
+<script src="drawer.js"></script>
 <script src="issues.js"></script>
 </body>
 </html>
