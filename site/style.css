@@ -1018,3 +1018,6 @@ header.topbar{view-transition-name:topbar}
   header.topbar{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
 }
 @media (max-width:760px){.tl-label:not(.is-latest){display:none}.tl-page .tl-axis span.m:nth-child(even){display:none}}
+/* full-bleed bands use 100vw, which includes the scrollbar: never let that scroll sideways */
+html,body{overflow-x:clip}
+@media (max-width:1080px){.tl-page .cols{grid-template-columns:minmax(0,1fr)}}
