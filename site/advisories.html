@@ -68,8 +68,8 @@
       <option value="title">Title · A–Z</option>
     </select></label>
   </div>
-  <div id="noticeList"></div>
-  <dialog id="noticeDialog" aria-labelledby="noticeDetailTitle">
+  <div id="noticeList"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <dialog id="noticeDialog" class="drawer" aria-labelledby="noticeDetailTitle">
     <div class="detail-top"><strong>Security advisory</strong><form method="dialog"><button class="chip" type="submit" autofocus>Close</button></form></div>
     <div id="noticeDetail"></div>
   </dialog>
@@ -84,6 +84,7 @@
 <script src="data.js"></script>
 <script src="search.js"></script>
 <script src="result-count.js"></script>
+<script src="drawer.js"></script>
 <script src="advisories.js"></script>
 </body>
 </html>

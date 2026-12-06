@@ -21,6 +21,19 @@
         label(btn);
       });
     }
+    // Phones: filter rows fold behind one "Filters" button (CSS shows it below 640px only)
+    document.querySelectorAll('.kb-controls').forEach(function (bar) {
+      if (!bar.querySelector('fieldset')) return;
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'chip filters-toggle'; btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters';
+      btn.addEventListener('click', function () {
+        var open = bar.classList.toggle('filters-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+      var search = bar.querySelector('.big-search');
+      if (search) search.after(btn); else bar.prepend(btn);
+    });
     // Pages with their own search box (issue search) focus it instead of opening the global search
     document.querySelectorAll('[data-focus]').forEach(function (b) {
       b.addEventListener('click', function () {

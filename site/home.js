@@ -9,14 +9,6 @@ const areaIcon = area => /security|boot|certific|smartcard|login|sso/i.test(area
   : /audio/i.test(area) ? '🔊' : /power/i.test(area) ? '🔋' : /install|app management/i.test(area) ? '📦'
   : /automation|config|admin/i.test(area) ? '⚙️' : /accessibility/i.test(area) ? '♿' : '🖥️';
 const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const stackIcons = [
-  [/base system|kernel/i, '⚙️'], [/openssl|shim|security/i, '🔐'],
-  [/surface|touch/i, '📱'], [/mutter|window manager/i, '🖥️'], [/ffmpeg|codec/i, '🎞️'],
-  [/fwupd|firmware/i, '🔧'], [/tomcat/i, '🖧'], [/azul|java|\bjre\b/i, '☕'],
-  [/postgres|database/i, '🗄️'], [/chrome|edge/i, '🌐'], [/elasticsearch/i, '🔎'],
-  [/angular|spring boot/i, '🧩']
-];
-const stackIcon = item => stackIcons.find(([pattern]) => pattern.test(item))?.[1] || '📦';
 const params = new URLSearchParams(location.search);
 const isFeatured = params.get('view')==='featured';
 const product = params.get('product');
@@ -46,13 +38,16 @@ function renderLatest(){
     const deck = featured.find(f => f.id===r.id) || featured.find(f =>
       f.product===p && (p!=='os' || byId[f.id].lts===r.lts));
     const href = `index.html?view=featured&product=${p}${deck?'#'+deck.id:''}`;
+    // One label style for every status; the estimated LTS end is plain text, not another badge
+    const tags = [
+      important && `<span class="stag ${esc(r.urgency.level)}">${r.urgency.level==='critical' ? 'Critical update' : 'Recommended update'}</span>`,
+      maintenance && '<span class="stag">Maintenance</span>',
+      r.kind==='major' && '<span class="stag">Feature release</span>',
+    ].filter(Boolean).join('');
     return `<a class="lcard ${p}" href="${esc(href)}">
-      <span class="badge latest">${k==='osLts'?'LATEST LTS':'LATEST'}</span>
       <small>${title}</small><b>${esc(r.label)}</b>
-      <span class="meta">${fmt(r.date)}${maintenance?'':' · '+KIND[r.kind]}</span>
-      ${maintenance ? '<span class="pill release-box">Maintenance</span>' : ''}
-      ${important ? `<span class="update-guidance"><span class="urgency-pill urgency-${esc(r.urgency.level)}">Important update</span></span>` : ''}
-      ${estimatedEnd ? `<span class="pill lts release-box">Est. LTS end: <time datetime="${esc(estimatedEnd)}">${fmt(estimatedEnd)}</time></span>` : ''}
+      <span class="meta">${fmt(r.date)}${estimatedEnd ? ` · LTS until <time datetime="${esc(estimatedEnd)}">${fmt(estimatedEnd)}</time>` : ''}</span>
+      ${tags ? `<span class="stags">${tags}</span>` : ''}
     </a>`;
   }).join('');
   $('latest').previousElementSibling.hidden = !cards.length;
@@ -139,13 +134,23 @@ function select(f, slide){
     <div class="code"><button class="copy">Copy</button><div class="snippet">${snippet(s.enable[0])}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div>
   </article>`).join('');
   $('dots').innerHTML = Array.from({length:N}, (_,i) => `<button class="dot" data-i="${i}" aria-label="${i?'Slide '+(i+1):'Headlines'}"></button>`).join('');
-  $('stack').innerHTML = f.stack.map(s => `<span><span aria-hidden="true">${stackIcon(s)}</span> ${esc(s)}</span>`).join('');
-  const lesser = $('lesserHighlights'), list = window.IGELLesserList(byId[f.id]);
+  // "Under the hood" is usually one or two components, so it lives on one line under the release title
+  $('stack').innerHTML = f.stack.map(s => `<code>${esc(s)}</code>`).join(' ');
+  $('stackLine').hidden = !f.stack.length;
+  const refs = window.IGELRefs();
+  const lesser = $('lesserHighlights'), list = window.IGELLesserList(byId[f.id], refs);
   lesser.querySelector('div').innerHTML = list;
   lesser.hidden = !list;
   renderSecurity();
-  $('source').innerHTML = `<a href="${esc(byId[f.id].url)}" target="_blank" rel="noopener">${esc(f.sourceLabel)} ↗</a><br><a href="issues.html?release=${encodeURIComponent(f.id)}">Known issues and fixes for this release</a><br><a href="trivia.html#${esc(f.id)}">Trivia for this release</a>`;
-  if (f.upgradeNotes && f.product!=='icg') $('source').insertAdjacentHTML('beforeend', `<br><a href="upgrades.html#${esc(f.id)}">Upgrade precautions for this release</a>`);
+  const links = [
+    [`release notes ↗`, byId[f.id].url, true],
+    ['Known issues and fixes', `issues.html?release=${encodeURIComponent(f.id)}`],
+    f.upgradeNotes && f.product!=='icg' && ['Upgrade precautions', `upgrades.html?view=notes#${f.id}`],
+    f.product!=='icg' && ['On the timeline', `timeline.html#${f.id}`],
+    ['Trivia', `trivia.html#${f.id}`],
+  ].filter(Boolean);
+  $('source').innerHTML = `<ul class="go-links">${links.map(([label, href, ext]) => `<li><a href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${ext ? esc(f.sourceLabel) : esc(label)}${ext?' ↗':' →'}</a></li>`).join('')}</ul>`;
+  $('refList').innerHTML = refs.list('Sources');
   renderGroups(); go(slide || 0);
 }
 function go(i){
@@ -198,12 +203,18 @@ function renderSecurity(){
   box.hidden = !ids.length;
   if (!ids.length) { box.replaceChildren(); return; }
   const critical = ids.filter(id => security.ratings[id].score >= 9).length;
-  box.innerHTML = `<h4>Security highlight</h4><p>${critical} Critical · ${ids.length-critical} High</p>
-    <p>CVEs named in <a href="${esc(byId[cur.id].url)}" target="_blank" rel="noopener">IGEL’s fixes for this build</a>, with published CVSS base scores.</p>
-    <details><summary>View ${ids.length} rated fixes</summary><ul>${ids.map(id => {
-      const r = security.ratings[id];
-      return `<li><a href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}" target="_blank" rel="noopener">${esc(id)}</a> · ${r.score.toFixed(1)} (CVSS ${esc(r.version)}, ${esc(r.source)})</li>`;
-    }).join('')}</ul></details>`;
+  const r = byId[cur.id];
+  // Known-exploited CVEs are named in the urgency reasons ("…listed by CISA as known exploited.")
+  const kev = [...new Set(r.urgency.reasons.flatMap(x => /CISA/.test(x) ? x.match(/CVE-\d{4}-\d+/g) || [] : []))];
+  const sorted = [...ids].sort((a, b) => security.ratings[b].score - security.ratings[a].score);
+  const cve = id => { const s = security.ratings[id]; return `<a class="cve-chip${s.score>=9?' crit':''}" href="https://nvd.nist.gov/vuln/detail/${encodeURIComponent(id)}" target="_blank" rel="noopener" title="CVSS ${esc(s.version)} · ${esc(s.source)}"><b>${s.score.toFixed(1)}</b>${esc(id)}</a>`; };
+  box.className = `sec-band${critical ? ' has-critical' : ''}${kev.length ? ' has-kev' : ''}`;
+  box.innerHTML = `<div class="sec-head"><p class="eyebrow">Security in this release</p>
+      <div class="sec-counts">${critical ? `<span class="crit"><b>${critical}</b> Critical</span>` : ''}<span class="high"><b>${ids.length-critical}</b> High</span><span class="all"><b>${r.security.cves.length}</b> CVEs named in total</span></div></div>
+    ${kev.length ? `<p class="sec-kev"><b>Known exploited:</b> fixes ${kev.map(id => `<a href="https://nvd.nist.gov/vuln/detail/${id}" target="_blank" rel="noopener">${id}</a>`).join(', ')}, listed in CISA’s Known Exploited Vulnerabilities catalog. Prioritise this update.</p>` : ''}
+    <div class="sec-top">${sorted.slice(0, 6).map(cve).join('')}</div>
+    ${sorted.length > 6 ? `<details class="sec-more"><summary>All ${ids.length} High and Critical fixes</summary><div class="sec-top">${sorted.slice(6).map(cve).join('')}</div></details>` : ''}
+    <p class="sec-foot">CVSS base scores from NVD for CVEs named in <a href="${esc(r.url)}" target="_blank" rel="noopener">IGEL’s fix notes</a>. <a href="issues.html?release=${encodeURIComponent(cur.id)}&kind=fixed&security=1&query=CVE-">Browse every CVE fix →</a></p>`;
 }
 fetch('api/security-highlights.json').then(r => {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);

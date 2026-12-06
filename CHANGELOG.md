@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Timeline: a full-width chart that labels feature releases, a one-line summary instead of six stat tiles, and calm release rows. Each release line keeps one colour, its line number is set in bold, and an option groups rows by line. Selecting a release or dot opens a side panel with its verdict, fixes, CVEs, support line, highlights, hotfix builds and numbered sources.
+- CVE fixes per release: totals for CVE IDs, Critical, High and CISA known-exploited, stacked severity bars per build, the builds with the most Critical fixes, and every build that fixes a known-exploited CVE.
+- UMS environments: a matrix per area (server OS, console OS, database, Web App browser) with version chips, entries first listed in the past year and dropped in the past two, and a clear added/removed/changed-range diff between two builds, with shortcuts for the previous line and a year earlier. Entries are normalised across IGEL's varying formats.
+- My build → latest: two steps (what you run, which build) and one verdict with the reason, newer builds on the way, documented fixes, CVE IDs and days behind. The choice is remembered in this browser.
+- Featured releases: a security band with Critical/High counts, known-exploited callout and top CVSS scores; "Also in this release" as area/change rows with registry keys as code; numbered [n] sources; "Under the hood" folded into a "Built on" line.
+- Issue, advisory, feature and release details open in a side panel (bottom sheet on phones) with ↑/↓ to step through results.
+- Search groups results by kind, shows recent searches and a full-text preview of the selected result.
+- Polish: one status-label style, self-hosted Inter Display for headings (OFL, Latin subset), page transitions, loading placeholders, hedgehog empty states and 404, more space between cards, and a bottom tab bar plus folded filters on phones.
+
 - Redesigned the site shell: a slim sticky top bar with five sections (Releases, Issues, Advisories, Upgrades, Timeline), a page hero with eyebrow, title, one-line lede and sub-tabs, and a single-row footer. Support now sits under Upgrades and All features under Releases; Trivia and feeds moved to the footer. Every existing URL, `?view=` and legacy `#anchor` still works.
 - Added a home page with a search box and "Find an answer" shortcuts to the six main questions.
 - Reduced visual noise: one orange accent for brand, current tab and calls to action; selected filters use the text colour; filter rows use inline labels; issue results lead with the title and one meta line; emoji removed from navigation and filter chips. Warm neutral light and dark themes, light by default unless the system prefers dark.

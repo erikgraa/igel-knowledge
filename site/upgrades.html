@@ -40,27 +40,25 @@
   </div>
 </section>
 <main class="wrap">
-  <section data-views="default" class="panel build-comparison" id="update-comparison" aria-label="From my build to latest">
-    <fieldset class="compare-picker"><legend>Installed build</legend>
-      <div class="kb-chips compare-products" id="compareProducts" role="group" aria-label="Product to compare">
-        <button type="button" class="chip product-os" value="os" aria-pressed="true">IGEL OS</button>
-        <button type="button" class="chip product-ums" value="ums" aria-pressed="false">UMS</button>
-      </div>
-      <div id="compareTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
-        <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
-        <button type="button" class="chip product-os" value="lts" aria-pressed="false">LTS</button>
-      </div>
-      <div class="upgrade-filters kb-chips" id="buildChoices">
-        <select id="installedBuild" aria-label="Older installed builds"><option value="">Older builds…</option></select>
-      </div>
-    </fieldset>
-    <div id="compareTargets" class="compare-targets" aria-live="polite"></div>
-    <div id="compareAnnouncements" aria-live="polite"></div>
-    <dialog id="compareDialog" aria-labelledby="compareDetailTitle">
+  <section data-views="default" class="upgrade-check" id="update-comparison" aria-label="From my build to latest">
+    <ol class="steps">
+      <li><span class="step-n" aria-hidden="true">1</span><div><h3 id="trackLabel">What do you run?</h3>
+        <div class="seg" id="trackPick" role="group" aria-labelledby="trackLabel">
+          <button type="button" class="chip" value="os">IGEL OS</button>
+          <button type="button" class="chip" value="lts">IGEL OS LTS</button>
+          <button type="button" class="chip" value="ums">UMS</button>
+        </div></div></li>
+      <li><span class="step-n" aria-hidden="true">2</span><div><h3 id="buildLabel">Which build is installed?</h3>
+        <div class="upgrade-filters kb-chips" id="buildChoices" role="group" aria-labelledby="buildLabel">
+          <select id="installedBuild" aria-label="Older installed builds"><option value="">Older builds…</option></select>
+        </div></div></li>
+    </ol>
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+    <dialog id="compareDialog" class="drawer" aria-labelledby="compareDetailTitle">
       <div class="detail-top"><span id="compareRating">Update recommendation</span><form method="dialog"><button type="submit" class="chip" autofocus>Close</button></form></div>
       <h2 id="compareDetailTitle"></h2><div id="compareResult"></div>
     </dialog>
-    <p class="compare-note">Release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
+    <p class="compare-note">Based on release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
   </section>
   <section data-views="notes" class="panel upgrade-library" aria-label="Upgrade notes by release">
     <fieldset class="compare-picker"><legend>Release build</legend>
@@ -98,6 +96,7 @@
 <script src="search.js"></script>
 <script src="urgency.js"></script>
 <script src="subpages.js"></script>
+<script src="drawer.js"></script>
 <script src="upgrades.js"></script>
 </body>
 </html>

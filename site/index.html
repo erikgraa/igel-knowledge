@@ -73,7 +73,9 @@
 
   <section class="highlight-picker" aria-labelledby="relTitle">
     <div class="deck-head"><h2 id="relTitle"></h2><span class="date" id="relDate"></span></div>
-    <p>Choose a highlight to see what changed.</p>
+    <p class="built-on" id="stackLine" hidden>Built on <span class="stack" id="stack"></span></p>
+    <section class="sec-band" id="securityHighlight" hidden></section>
+    <p class="pick-hint">Choose a highlight to see what changed.</p>
     <div class="highlight-badges" id="highlightBadges"></div>
   </section>
   <div class="stage">
@@ -86,10 +88,8 @@
       </div>
     </section>
     <aside>
-      <section class="panel" id="securityHighlight" hidden></section>
-      <section class="panel" id="lesserHighlights" hidden><h4>Also in this release</h4><div></div></section>
-      <div class="panel"><h4>Under the hood</h4><div class="stack" id="stack"></div></div>
-      <div class="panel"><h4>Source</h4><div id="source" style="font-size:13px"></div></div>
+      <section class="panel also-in" id="lesserHighlights" hidden><h4>Also in this release</h4><div></div></section>
+      <div class="panel more-links"><h4>Go further</h4><div id="source"></div><div id="refList"></div></div>
     </aside>
   </div>
   </div>

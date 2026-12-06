@@ -54,10 +54,11 @@
   box.className = 'search';
   box.hidden = true;
   box.innerHTML = `<div class="search-panel" role="dialog" aria-modal="true" aria-label="Search IGEL Knowledge">
-    <div class="search-in"><span aria-hidden="true">🔎</span><input id="q" type="search" autocomplete="off" spellcheck="false"
+    <div class="search-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false"
       placeholder="Search issues, releases, features, registry keys…" aria-controls="qres" aria-autocomplete="list"><kbd>Esc</kbd></div>
-    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false"><span aria-hidden="true">🛡️</span> Include security fixes</button></div>
+    <div class="search-help"><button class="chip" id="qsecurity" aria-pressed="false">Include security fixes</button></div>
     <ul id="qres" class="search-res" role="listbox"></ul>
+    <div class="search-preview" hidden></div>
     <div class="search-help"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd><kbd>K</kbd> search</span></div>
   </div>`;
   document.body.appendChild(box);
@@ -83,9 +84,24 @@
     });
   }
 
+  // Results are grouped by kind; groups are ordered by their best-ranked hit
+  const GROUP = {os: 'Releases', ums: 'Releases', slide: 'Features', key: 'Registry keys', highlight: 'Release notes',
+    issues: 'Issues', known: 'Issues', limitation: 'Issues', fixed: 'Issues', security: 'Issues', support: 'Support'};
+  const RECENT = 'igel-recent-search';
+  const recent = () => { try { return JSON.parse(localStorage.getItem(RECENT) || '[]'); } catch (e) { return []; } };
+  function remember(h) {
+    const keep = ({type, title, sub, href, mono, status, badge}) => ({type, title, sub, href, mono, status, badge});
+    try { localStorage.setItem(RECENT, JSON.stringify([keep(h), ...recent().filter(x => x.href !== h.href)].slice(0, 5))); } catch (e) {}
+  }
+  function grouped(list) {
+    const order = [];
+    for (const h of list) { const g = h.group || GROUP[h.type] || 'Other'; if (!order.includes(g)) order.push(g); }
+    return order.flatMap(g => list.filter(h => (h.group || GROUP[h.type] || 'Other') === g).map(h => ({...h, group: g})));
+  }
   function search(text) {
     const s = text.trim().toLowerCase();
-    if (!s) return items.filter(i => i.type === 'slide').slice(0, 8);
+    if (!s) return [...recent().map(h => ({...h, group: 'Recent'})),
+      ...items.filter(i => i.type === 'slide').slice(0, 6).map(h => ({...h, group: 'Feature highlights'}))];
     const words = s.split(/\s+/);
     const security = box.querySelector('#qsecurity').getAttribute('aria-pressed') === 'true';
     const matches = items.filter(i => (security || !(i.type === 'security' || i.security)) && words.every(w => i.hay.includes(w)))
@@ -96,15 +112,22 @@
       .sort((a, b) => b[1] - a[1]).slice(0, 40).map(x => x[0]);
     matches.splice(1, 0, {type: 'issues', title: `Search issue notes for “${text.trim()}”`,
       sub: 'Documented known issues and fixes', href: `issues.html?query=${encodeURIComponent(text.trim())}${security ? '&security=1' : ''}`});
-    return matches;
+    return grouped(matches);
   }
   const LABEL = {os: 'OS', ums: 'UMS', slide: 'FEATURE', highlight: 'HIGHLIGHT', key: 'KEY', support: 'SUPPORT', issues: 'ISSUES', known: 'KNOWN', limitation: 'LIMITATION', fixed: 'FIX', security: 'SECURITY'};
   function render() {
     hits = search(q.value); sel = Math.min(sel, Math.max(hits.length - 1, 0));
-    res.innerHTML = hits.length ? hits.map((h, i) => `<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
+    res.innerHTML = hits.length ? hits.map((h, i) => `${i === 0 || hits[i - 1].group !== h.group ? `<li class="grp" role="presentation">${esc(h.group || '')}</li>` : ''}<li role="option" id="qr${i}" aria-selected="${i === sel}" data-i="${i}" class="${i === sel ? 'on' : ''}">
       <span class="qt ${h.type}">${LABEL[h.type]}</span><span class="qm"><b class="${h.mono ? 'mono' : ''}">${esc(h.title)}${h.badge ? `<span class="badge latest">${h.badge}</span>` : ''}${h.status ? `<span class="pill ${h.status}">${STATUS[h.status]}</span>` : ''}</b><small>${esc(h.sub)}</small></span></li>`).join('')
       : '<li class="none">No matches</li>';
     q.setAttribute('aria-activedescendant', hits.length ? 'qr' + sel : '');
+    preview();
+  }
+  // The selected result in full, since list rows are cut to one line
+  function preview() {
+    const h = hits[sel], pv = box.querySelector('.search-preview');
+    pv.hidden = !h;
+    if (h) pv.innerHTML = `<b class="${h.mono ? 'mono' : ''}">${esc(h.title)}</b><span>${esc(h.sub || '')}</span>`;
   }
   function move(d) {
     if (!hits.length) return;
@@ -112,8 +135,9 @@
     res.querySelectorAll('li[data-i]').forEach(li => { const on = +li.dataset.i === sel; li.classList.toggle('on', on); li.setAttribute('aria-selected', on); });
     q.setAttribute('aria-activedescendant', 'qr' + sel);
     res.querySelector('li.on').scrollIntoView({block: 'nearest'});
+    preview();
   }
-  function go(h) { if (!h) return; close(); location.href = h.href; }
+  function go(h) { if (!h) return; remember(h); close(); location.href = h.href; }
   let last = null;
   function open() { if (!box.hidden) return; last = document.activeElement; box.hidden = false; document.body.classList.add('searching'); q.value = ''; sel = 0; render(); q.focus(); indexIssues(); }
   function close() { box.hidden = true; document.body.classList.remove('searching'); if (last && last.focus) last.focus(); }

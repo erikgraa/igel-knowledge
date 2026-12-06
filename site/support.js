@@ -95,16 +95,90 @@ addEventListener('hashchange', () => {
   } else if (['os','ums'].includes(h)) { filter = h; render(); }
 });
 render();
+/* ---------- UMS supported environments ----------
+   IGEL's notes list environments as free text with varying formatting. Each entry is parsed into a family
+   (Windows Server, PostgreSQL, …) and a version, so builds can be shown as a matrix and compared. */
+const ENV_SECTIONS = [
+  ['server', 'Server OS', 'Where the UMS Server can be installed'],
+  ['client', 'Console OS', 'Where the UMS Console (desktop admin app) runs'],
+  ['database', 'Database', 'Where UMS can keep its data'],
+  ['browser', 'Web App browser', 'Browsers supported for the UMS Web App'],
+];
+// Families whose entry is one range or minimum ("11–18", "154+") rather than a list of discrete versions
+const RANGE = new Set(['PostgreSQL', 'Aurora PostgreSQL', 'Apache Derby', 'Edge', 'Firefox', 'Chrome']);
+const ENV_PATTERNS = [
+  [/^Microsoft Windows Server (\d{4}(?: R2)?)/i, 'Windows Server'],
+  [/^Microsoft Windows (\d+(?:\.\d)?)/i, 'Windows'],
+  [/^Ubuntu (\d+\.\d+)/i, 'Ubuntu'],
+  [/^Oracle Linux (\d+)/i, 'Oracle Linux'],
+  [/^Red Hat Enterprise Linux \(RHEL\) (\d+)/i, 'RHEL'],
+  [/^Amazon Linux (\d+)/i, 'Amazon Linux'],
+  [/^Microsoft SQL Server (\d{4})/i, 'SQL Server'],
+  [/^Oracle (\d+c)\b/i, 'Oracle Database'],
+  [/^Amazon Aurora.*?PostgreSQL\D*(\d+)\s*[-–]\s*(\d+)/i, 'Aurora PostgreSQL'],
+  [/^PostgreSQL (.+)$/i, 'PostgreSQL'],
+  [/^Apache Derby (.+)$/i, 'Apache Derby'],
+  [/^Azure SQL Managed Instance/i, 'Azure SQL Managed Instance'],
+  [/^Microsoft Edge (\d+)/i, 'Edge', 'browser'],
+  [/^Mozilla Firefox (\d+)/i, 'Firefox', 'browser'],
+  [/^Google Chrome (\d+)/i, 'Chrome', 'browser'],
+];
+const dash = s => s.replace(/\s*[-–]\s*/g, '–');
+function parseEnv(text, cat){
+  const s = text.trim();
+  if (/^(Browser \(Web App\):|Changed:|Important:)/i.test(s)) return null;
+  if (/^Regular support|has expired|will no longer|Starting with UMS/i.test(s)) return {cat, note: s};
+  const cluster = /cluster support/i.test(s);
+  for (const [re, family, forced] of ENV_PATTERNS) {
+    const m = re.exec(s);
+    if (!m) continue;
+    let ver = m[2] ? `${m[1]}–${m[2]}` : m[1] || '';
+    if (family === 'PostgreSQL' || family === 'Apache Derby') ver = dash(ver.replace(/\s*\(.*$/, ''));
+    if (forced === 'browser') ver += '+';
+    return {cat: forced || cat, family, ver, cluster};
+  }
+  return {cat, family: s, ver: ''};
+}
+const natural = (a, b) => a.localeCompare(b, undefined, {numeric: true});
+
 async function loadEnvironments(){
   const host = $('envMatrix');
   try {
     const response = await fetch('api/ums-environments.json');
     if (!response.ok) throw Error(`HTTP ${response.status}`);
-    const rows = await response.json();
-    const builds = window.IGEL.releases.filter(r => r.product === 'ums');
+    const raw = await response.json();
+    const builds = window.IGEL.releases.filter(r => r.product === 'ums').sort((a, b) => b.date.localeCompare(a.date));
+    const release = id => builds.find(r => r.id === id);
+    // Parsed view of every indexed build: {section: {family: {vers:Set, cluster}}, notes: {section: [text]}}
+    const parsed = {};
+    for (const [id, row] of Object.entries(raw)) {
+      const out = {notes: {}};
+      for (const [cat] of ENV_SECTIONS) out[cat] = {};
+      for (const [cat] of ENV_SECTIONS) for (const text of row[cat] || []) {
+        const e = parseEnv(text, cat);
+        if (!e) continue;
+        if (e.note) { (out.notes[e.cat] ||= []).includes(e.note) || out.notes[e.cat].push(e.note); continue; }
+        const f = out[e.cat][e.family] ||= {vers: new Set(), cluster: false};
+        if (e.ver) f.vers.add(e.ver);
+        f.cluster ||= e.cluster;
+      }
+      parsed[id] = out;
+    }
+    const indexed = builds.filter(r => parsed[r.id]);
+    // When each family/version was first and last listed, oldest build first
+    const firstSeen = new Map(), lastSeen = new Map();
+    for (const r of [...indexed].reverse()) for (const [cat] of ENV_SECTIONS) for (const [fam, f] of Object.entries(parsed[r.id][cat])) {
+      for (const v of RANGE.has(fam) ? [''] : f.vers.size ? f.vers : ['']) {
+        const key = `${cat}|${fam}|${v}`;
+        if (!firstSeen.has(key)) firstSeen.set(key, r);
+        lastSeen.set(key, r);
+      }
+    }
+    const short = r => r.version.replace(/^(\d+\.\d+)\.\d+$/, '$1');
+
     for (const select of [$('envFirst'), $('envSecond')]) {
       const groups = new Map();
-      for (const r of builds) {
+      for (const r of indexed) {
         const line = r.version.split('.').slice(0,2).join('.');
         if (!groups.has(line)) {
           const group = document.createElement('optgroup');
@@ -115,61 +189,84 @@ async function loadEnvironments(){
         groups.get(line).append(new Option(`${r.version}${r.id === window.IGEL.latest.ums ? ' · Latest' : ''}`, r.id));
       }
     }
-    $('envFirst').value = window.IGEL.latest.ums;
+    $('envFirst').value = parsed[window.IGEL.latest.ums] ? window.IGEL.latest.ums : indexed[0].id;
+
+    // Shortcuts for the most common comparisons
+    const previousLine = id => { const r = release(id), line = r.support.line; return indexed.find(x => x.support.line !== line && x.date < r.date); };
+    const yearBefore = id => { const r = release(id), cut = new Date(Date.parse(r.date) - 365*864e5).toISOString().slice(0,10); return indexed.find(x => x.date <= cut); };
+    function shortcuts(){
+      const id = $('envFirst').value, prev = previousLine(id), year = yearBefore(id);
+      $('envQuick').innerHTML = [
+        prev && `<button type="button" class="chip" data-with="${prev.id}">vs previous line (${esc(prev.version)})</button>`,
+        year && `<button type="button" class="chip" data-with="${year.id}">vs a year earlier (${esc(year.version)})</button>`,
+        $('envSecond').value && '<button type="button" class="chip" data-with="">Clear comparison</button>',
+      ].filter(Boolean).join('');
+    }
+    $('envQuick').onclick = e => { const b = e.target.closest('[data-with]'); if (!b) return; $('envSecond').value = b.dataset.with; draw(); };
+
     function draw(){
-      const ids = [...new Set([$('envFirst').value, $('envSecond').value].filter(Boolean))];
-      const release = id => builds.find(r => r.id === id);
-      const compare = ids.length === 2;
+      shortcuts();
+      const a = $('envFirst').value, bId = $('envSecond').value && $('envSecond').value !== a ? $('envSecond').value : '';
+      const compare = !!bId;
+      // In comparisons the older build is the baseline, so "+" always means newer support
+      const [oldId, newId] = !compare ? [null, a] : release(a).date >= release(bId).date ? [bId, a] : [a, bId];
+      const cur = parsed[newId], base = compare ? parsed[oldId] : null;
+      const only = compare && $('envDiff').getAttribute('aria-pressed') === 'true';
       $('envDiff').hidden = !compare;
-      if (!compare) $('envDiff').setAttribute('aria-pressed','false');
-      const only = $('envDiff').getAttribute('aria-pressed') === 'true';
-      const normalize = s => s.toLowerCase().replace(/[()]/g,'').replace(/\s*[-–]\s*/g,'-').replace(/\s+/g,' ').trim();
-      const windowsYear = text => Number(/^Microsoft Windows Server (\d{4})\b/i.exec(text)?.[1] || 0);
-      const newest = ids.map(id => Math.max(0, ...(rows[id]?.server || []).map(windowsYear)));
-      let differences = 0;
-      const body = Object.entries({server:'Server OS',client:'Client OS',database:'Database',browser:'Browser'}).map(([key,label]) => {
-        const cols = ids.map(id => new Map((rows[id]?.[key] || []).map(v => [normalize(v), v])));
-        const keys = [...new Set(cols.flatMap(col => [...col.keys()]))];
-        const differs = k => compare && cols.some(col => !col.has(k));
-        const changes = keys.filter(differs).length;
-        differences += changes;
-        const families = new Map();
-        for (const k of keys.filter(k => !only || differs(k)).sort((a,b) => Number(differs(b))-Number(differs(a)))) {
-          const text = cols.find(col => col.has(k)).get(k);
-          const os = (key === 'server' || key === 'client') &&
-            /^(?:Microsoft (Windows Server|Windows)|(Ubuntu|Oracle Linux|Red Hat Enterprise Linux \(RHEL\)|Amazon Linux))\s+(?=\d)/i.exec(text);
-          const db = key === 'database' && /^(Microsoft SQL Server|Oracle)\s+(?=\d)/i.exec(text);
-          const family = os ? os[1] || 'Linux' : db ? db[1] : k;
-          if (!families.has(family)) families.set(family, []);
-          families.get(family).push({k, distro: os?.[2]?.replace('Red Hat Enterprise Linux (RHEL)','RHEL') || '', prefix: os?.[0] || db?.[0]});
-        }
-        if (only && !changes) return '';
-        const content = `<div class="env-builds">${cols.map((col,i) => {
-          const unique = '<small class="env-unique">Only here</small>';
-          const boxes = [...families].map(([family, items]) => {
-            const listed = items.filter(x => col.has(x.k));
-            if (!listed.length) return '';
-            if (!listed[0].prefix) return `<li>${esc(col.get(listed[0].k))}${differs(listed[0].k) ? unique : ''}</li>`;
-            const versions = new Map();
-            const bullets = [];
-            for (const {k,distro,prefix} of listed) {
-              const text = col.get(k);
-              const v = text.slice(prefix.length).replace(/\s+\(?64 bit\)?/i,'').replace(/\s+\(with cluster support\)$/i,'');
-              const latestWindows = key === 'server' && newest[i] && windowsYear(text) === newest[i];
-              if (!versions.has(distro)) versions.set(distro, []);
-              versions.get(distro).push(esc(v) + (differs(k) ? unique : ''));
-              bullets.push(`<li>${esc(text)}${latestWindows ? ' <span class="env-latest">Latest supported</span>' : ''}</li>`);
-            }
-            return `<li><details open><summary><strong>${esc(family)}</strong> · ${[...versions].map(([d,vs]) =>
-              `${d ? esc(d)+' ' : ''}${vs.join(', ')}`).join('; ')}</summary><ul>${bullets.join('')}</ul></details></li>`;
-          }).join('');
-          return `<div>${compare ? `<h4>UMS ${esc(release(ids[i]).version)}</h4>` : ''}${boxes ? `<ul class="env-boxes">${boxes}</ul>` :
-            `<p class="env-absent">${!rows[ids[i]] ? 'Not yet indexed' : only && col.size ? 'No listings unique to this build.' : 'No listings for this category.'}</p>`}</div>`;
-        }).join('')}</div>`;
-        return `<details class="env-card" open><summary><strong>${label}</strong>${compare ? ` · ${changes} difference${changes===1?'':'s'}` : ''}</summary>${content}</details>`;
+      let added = 0, removed = 0, changed = 0;
+      const sections = ENV_SECTIONS.map(([cat, title, hint]) => {
+        const fams = [...new Set([...Object.keys(cur[cat]), ...(base ? Object.keys(base[cat]) : [])])];
+        // Versions dropped earlier stay visible (faded) in single-build view, so nothing silently disappears
+        const rows = fams.map(fam => {
+          const now = cur[cat][fam], was = base?.[cat][fam];
+          const cluster = (now || was)?.cluster ? '<small>with cluster support</small>' : '';
+          let chips = '', diff = false;
+          if (RANGE.has(fam)) {
+            const n = now ? [...now.vers][0] || '✓' : '', o = was ? [...was.vers][0] || '✓' : '';
+            if (compare && n !== o) {
+              diff = true;
+              if (!n) { removed++; chips = `<span class="vchip gone">− ${esc(o)}</span>`; }
+              else if (!o) { added++; chips = `<span class="vchip added">+ ${esc(n)}</span>`; }
+              else { changed++; chips = `<span class="vchip was">${esc(o)}</span><span class="arrow">→</span><span class="vchip added">${esc(n)}</span>`; }
+            } else if (n) chips = `<span class="vchip">${esc(n)}</span>`;
+          } else {
+            const nv = now ? [...now.vers] : [], ov = was ? [...was.vers] : [];
+            const all = [...new Set([...nv, ...ov])].sort(natural);
+            if (!all.length) {
+              const inNow = !!now, inWas = !!was;
+              if (compare && inNow !== inWas) { diff = true; inNow ? added++ : removed++; chips = `<span class="vchip ${inNow?'added':'gone'}">${inNow?'+ Supported':'− Removed'}</span>`; }
+              else if (inNow) chips = '<span class="vchip">Supported</span>';
+            } else chips = all.map(v => {
+              const inNow = nv.includes(v), inWas = ov.includes(v);
+              if (compare && inNow && !inWas) { diff = true; added++; return `<span class="vchip added">+ ${esc(v)}</span>`; }
+              if (compare && !inNow) { diff = true; removed++; return `<span class="vchip gone">− ${esc(v)}</span>`; }
+              const first = firstSeen.get(`${cat}|${fam}|${v}`);
+              const fresh = !compare && first && first.id !== indexed[indexed.length-1].id && Date.parse(release(newId).date) - Date.parse(first.date) < 365*864e5;
+              return `<span class="vchip" title="${first ? `First listed in UMS ${esc(first.version)}` : ''}">${esc(v)}${fresh ? `<em>new in ${esc(short(first))}</em>` : ''}</span>`;
+            }).join('');
+          }
+          // Versions this family used to list but the build no longer does
+          const gone = !compare && !RANGE.has(fam) ? [...lastSeen].filter(([k, r]) => {
+            const [c, f, v] = k.split('|');
+            // Only drops from the last two years: older ones are history, not news
+            return c === cat && f === fam && v && !(now?.vers.has(v)) && r.date < release(newId).date
+              && Date.parse(release(newId).date) - Date.parse(r.date) < 730*864e5;
+          }).map(([k, r]) => `<span class="vchip dropped" title="Last listed in UMS ${esc(r.version)}"><s>${esc(k.split('|')[2])}</s><em>until ${esc(short(r))}</em></span>`).join('') : '';
+          if (only && !diff) return '';
+          if (!chips && !gone) return '';
+          return `<tr class="${!now ? 'is-gone' : ''}"><th scope="row">${esc(fam)}${cluster}</th><td>${chips}${gone}</td></tr>`;
+        }).join('');
+        const notes = (cur.notes[cat] || []).map(n => `<li>${esc(n)}</li>`).join('');
+        if (only && !rows) return '';
+        return `<section class="env-section"><div class="env-head"><h3>${title}</h3><p>${hint}</p></div>
+          ${rows ? `<table class="env-table"><tbody>${rows}</tbody></table>` : '<p class="env-absent">Nothing listed for this build.</p>'}
+          ${notes ? `<ul class="env-notes">${notes}</ul>` : ''}</section>`;
       }).join('');
-      host.innerHTML = `<p role="status">${compare ? `${differences} listing difference${differences===1?'':'s'} between these builds` : 'Showing one build'}</p>
-        <div class="env-categories">${body}</div><p>${ids.map(id => `<a href="${esc(rows[id]?.url || release(id).url)}" target="_blank" rel="noopener">UMS ${esc(release(id).version)} notes ↗</a>`).join(' · ')}</p>`;
+      const title = compare
+        ? `<h3 class="env-title">UMS ${esc(release(oldId).version)} → ${esc(release(newId).version)}</h3><p class="env-summary">${added+removed+changed ? `<span class="vchip added">${added} added</span> <span class="vchip gone">${removed} removed</span>${changed ? ` <span class="vchip was">${changed} changed range${changed>1?'s':''}</span>` : ''}` : 'No differences in the listed environments.'}</p>`
+        : `<h3 class="env-title">Supported by UMS ${esc(release(newId).version)}</h3><p class="env-summary"><span class="vchip"><em>new</em></span> first listed in the past year · <span class="vchip dropped"><s>struck</s></span> dropped in the past two years · hover a version for when it was first listed.</p>`;
+      host.innerHTML = `${title}<div class="env-grid">${sections || '<p>No differences in the listed environments.</p>'}</div>
+        <p class="quiet-note">From IGEL’s “Supported Environment” notes: ${[newId, oldId].filter(Boolean).map(id => `<a href="${esc(raw[id]?.url || release(id).url)}" target="_blank" rel="noopener">UMS ${esc(release(id).version)} ↗</a>`).join(' · ')}. A difference in the notes is not proof that support was added or removed.</p>`;
     }
     $('envFirst').onchange = $('envSecond').onchange = draw;
     $('envDiff').onclick = () => {

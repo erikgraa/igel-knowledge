@@ -26,7 +26,7 @@
 <link rel="alternate" type="application/rss+xml" title="IGEL Knowledge (RSS)" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="IGEL Knowledge (JSON Feed)" href="feed.json">
 <style>
-.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.gens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .gen{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--lc);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .gen.os{--lc:var(--os)}.gen.ums{--lc:var(--ums)}
 .gen.ended{opacity:.8}
@@ -82,12 +82,12 @@
   <h2 data-views="default" class="sect">Product generations</h2>
   <div data-views="default" class="gens" id="gens"></div>
   <section data-views="environments" id="environments">
-    <h2 class="sect">UMS supported environments</h2>
-    <p>Start with the latest UMS build, or choose a second build to compare. A difference in the notes is not proof that support was added or removed.</p>
+    <p class="env-intro">What IGEL lists as supported for running UMS: where the server and console can be installed, which databases it can use, and which browsers work with the Web App. Pick a build, or compare two to see what changed.</p>
     <div id="envPickers" class="product-ums" hidden>
-      <label class="env-picker"><span><span aria-hidden="true">▣</span> UMS build</span><select id="envFirst"></select></label>
-      <label class="env-picker"><span><span aria-hidden="true">⇄</span> Compare with <small>(optional)</small></span><select id="envSecond"><option value="">No comparison</option></select></label>
-      <button class="chip" id="envDiff" type="button" aria-pressed="false" hidden>Differences only</button></div>
+      <label class="env-picker"><span>UMS build</span><select id="envFirst"></select></label>
+      <label class="env-picker"><span>Compare with <small>(optional)</small></span><select id="envSecond"><option value="">No comparison</option></select></label>
+      <div class="kb-chips" id="envQuick"></div>
+      <button class="chip" id="envDiff" type="button" aria-pressed="false" hidden>Only changes</button></div>
     <div id="envMatrix" class="env-matrix">Loading environment data…</div>
   </section>
 

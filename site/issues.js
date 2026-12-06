@@ -91,19 +91,19 @@
       const boxes = $('detailBoxes');
       boxes.replaceChildren();
       function box(symbol, heading, ...contents) {
-        const section = node('section', '', 'panel');
+        const section = node('section', '', 'detail-section');
         const h = node('h3');
-        h.append(icon(symbol), ' ', heading);
+        h.append(heading);
         section.append(h, ...contents);
         boxes.append(section);
       }
-      $('detailBadge').replaceChildren(icon(badgeIcon(i)), ` ${badge(i)} · ${enrichmentLabel(i)}`);
-      $('detailBadge').className = `tag ${i.kind === 'known' ? 'known' : 'os'}`;
+      $('detailBadge').replaceChildren(node('span', badge(i), `tag kind-${i.kind}`), ` ${enrichmentLabel(i)}`);
+      $('detailBadge').className = 'detail-kicker';
       const headline = title(i);
       $('detailTitle').textContent = headline;
       const symptoms = i.enrichment?.symptoms?.trim();
       const normalize = text => text.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').toLowerCase();
-      if (!symptoms || normalize(symptoms) !== normalize(headline)) box('🔎', 'Documented symptoms', symptoms || 'N/A');
+      if (symptoms && normalize(symptoms) !== normalize(headline)) box('🔎', 'Documented symptoms', symptoms);
       if (i.enrichment?.remedy) box('🛠️', `From IGEL: ${i.enrichment.remedy.label}`, i.enrichment.remedy.text);
       if (!i.enrichment && i.text.replace(/^(?:fixed|resolved|corrected):\s*/i, '') !== title(i)) {
         box('📄', 'What IGEL documented', i.text);

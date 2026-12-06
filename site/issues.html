@@ -73,12 +73,12 @@
       <option value="title">Title · A–Z</option>
     </select></label>
   </div>
-  <div id="results" class="eps"></div>
+  <div id="results" class="eps"><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
   <button id="more" class="chip" hidden>Show more results</button>
   <aside class="issue-callout" aria-label="Keyboard shortcuts"><span aria-hidden="true">ⓘ</span><span><strong>Shortcuts:</strong> <kbd>/</kbd> or <kbd>Ctrl/⌘ K</kbd> search · <kbd>↓</kbd> <kbd>↑</kbd> browse results · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</span></aside>
   <noscript>Enable JavaScript to search or open the <a href="api/issues.json">issue index</a>.</noscript>
 </main>
-<dialog id="issueDetail" aria-labelledby="detailTitle">
+<dialog id="issueDetail" class="drawer" aria-labelledby="detailTitle">
   <div class="detail-top"><span id="detailBadge" class="tag"></span><form method="dialog"><button class="chip" autofocus>✕ Close</button></form></div>
   <h2 id="detailTitle"></h2>
   <div id="detailBoxes"></div>
@@ -92,6 +92,7 @@
 </footer>
 <script src="data.js"></script>
 <script src="result-count.js"></script>
+<script src="drawer.js"></script>
 <script src="issues.js"></script>
 </body>
 </html>
