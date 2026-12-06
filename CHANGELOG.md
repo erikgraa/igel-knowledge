@@ -5,6 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Timeline shows hotfix (PR) builds under their release by default (hide them under Options). When a newer build on the same line exists, the release panel links straight to it.
 - Timeline: a full-width chart that labels feature releases, a one-line summary instead of six stat tiles, and calm release rows. Each release line keeps one colour, its line number is set in bold, and an option groups rows by line. Selecting a release or dot opens a side panel with its verdict, fixes, CVEs, support line, highlights, hotfix builds and numbered sources.
 - CVE fixes per release: totals for CVE IDs, Critical, High and CISA known-exploited, stacked severity bars per build, the builds with the most Critical fixes, and every build that fixes a known-exploited CVE.
 - UMS environments: a matrix per area (server OS, console OS, database, Web App browser) with version chips, entries first listed in the past year and dropped in the past two, and a clear added/removed/changed-range diff between two builds, with shortcuts for the previous line and a year earlier. Entries are normalised across IGEL's varying formats.

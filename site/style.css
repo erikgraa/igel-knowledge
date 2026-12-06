@@ -1021,3 +1021,5 @@ header.topbar{view-transition-name:topbar}
 /* full-bleed bands use 100vw, which includes the scrollbar: never let that scroll sideways */
 html,body{overflow-x:clip}
 @media (max-width:1080px){.tl-page .cols{grid-template-columns:minmax(0,1fr)}}
+.btn.small{min-height:30px;padding:0 10px;margin-left:8px;font-size:13px;vertical-align:middle;cursor:pointer}
+.rd-urgency .urgency-pill{text-transform:none}

@@ -210,13 +210,17 @@ function openRelease(r){
     `<a class="fact" href="support.html?view=lines#${esc(line?.id || '')}"><b>${STATUS[r.support.status]}</b><span>${esc(r.support.line)} line${line?.eos ? ' · est. end '+fmt(line.eos) : ''}</span></a>`,
   ].join('');
   const urg = r.urgency;
+  // "Prefer 12.10.1 PR 2, a newer build on the same line." becomes a link to that build
+  const newerLabel = urg.level==='skip' && /^Prefer (.+?), a newer build/.exec(urg.reasons[0])?.[1];
+  const newer = newerLabel && releases.find(x => x.product===r.product && x.label===newerLabel);
   const highlights = (r.highlights || []).map(h => `<li>${esc(h)}</li>`).join('');
   const refs = window.IGELRefs();
   const lesser = window.IGELLesserList(r, refs);
   $('releaseBody').innerHTML = `
     <h2 id="releaseTitle">${esc(r.name)}</h2>
     <p class="rd-date">Released ${fmt(r.date)}${r.latest?' · latest':''}${r.latestLts?' · latest LTS':''}${parent?` · hotfix for <button type="button" class="linkish" data-open="${parent.id}">${esc(parent.label)}</button>`:''}</p>
-    <div class="rd-urgency ${urg.level}"><span class="urgency-pill urgency-${urg.level}">${urg.level==='optional'?'Routine':urg.level==='skip'?'Newer build available':URGENCY[urg.level]}</span>
+    <div class="rd-urgency ${urg.level}"><span class="urgency-pill urgency-${urg.level}">${urg.level==='optional'?'Routine':urg.level==='skip'?'Newer build available':URGENCY[urg.level]}</span>${
+      newer ? ` <button type="button" class="btn small" data-open="${newer.id}">Go to ${esc(newer.label)} →</button>` : ''}
       <ul>${urg.reasons.map(x => `<li>${esc(x)}</li>`).join('')}</ul><small>The guide's assessment, not IGEL's. <a href="api.html#update-urgency">How ratings work</a></small></div>
     <div class="facts">${facts}</div>
     ${highlights ? `<h3>Headline features</h3><ul class="rd-highlights">${highlights}</ul>` : ''}
