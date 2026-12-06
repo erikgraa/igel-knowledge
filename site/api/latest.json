@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-05T03:08:39Z",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "base": "https://igel.graa.dev/",
   "os": {
     "id": "os-12.11.0",

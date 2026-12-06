@@ -94,9 +94,19 @@
             li.append(el('em',t.label,`build-badge announced-build product-${key==='ums'?'ums':'os'}`));
           } else li.append(el('span',t.label));
         }
-      } else targets.append(el('li',`${labels[key]}: ${key==='lts'?'LTS base-system fix not specified':'Base build not specified'}`));
+      } else {
+        // Same shape as the other track rows, so "nothing named" reads as an answer for this track
+        const li=el('li','','notice-version-row');
+        li.append(el('strong',`${labels[key]} · No fix named:`),
+          el('span',key==='lts'?'IGEL does not name an LTS base-system build for this notice.':'IGEL does not name a base build for this notice.','notice-none'));
+        targets.append(li);
+      }
     }
-    if (row.components.length) targets.append(el('li',`App update: ${row.components.join(', ')}. See IGEL’s instructions for the app version.`));
+    if (row.components.length) {
+      const li=el('li','','notice-version-row');
+      li.append(el('strong','App update:'),el('span',`${row.components.join(', ')}. See IGEL’s instructions for the app version.`));
+      targets.append(li);
+    }
     if (!targets.children.length) targets.append(el('li','No OS 12 or UMS 12 target indexed.'));
     article.append(targets);
     if (row.fixStatements?.length) {

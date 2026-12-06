@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-06
+
+### Changed
+
+- Advisories: a track with no named fix (such as OS LTS) now gets the same bold "Track · No fix named:" row as tracks with a fix, and app updates get a bold label too.
+
 ## [0.8.0] - 2026-12-06
 
 ### Changed
@@ -82,7 +88,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `latest.os` is now the newest non-LTS IGEL OS build. The LTS build stays in `osLts`.
 - The footer version is a single link that opens the changelog.
 
-[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/erikgraa/igel-knowledge/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/erikgraa/igel-knowledge/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/erikgraa/igel-knowledge/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/erikgraa/igel-knowledge/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/igel-knowledge/releases/tag/v0.6.0
