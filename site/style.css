@@ -1051,3 +1051,19 @@ html,body{overflow-x:clip}
 .notes-rest{margin-top:22px}
 .notes-rest>summary{margin-bottom:12px;color:var(--muted);font-weight:600;cursor:pointer}
 @media (max-width:640px){#copyChecklist{margin-left:0}}
+
+/* "How to enable it": app, menu crumbs, setting, registry key — instead of numbered fragments */
+.howto{display:grid;gap:12px;padding:16px 18px}
+.code .howto{padding-right:70px}
+.howto p{margin:0;color:var(--text);font-size:14.5px;line-height:1.55}
+.where{display:grid;gap:8px}
+.where-app{color:var(--muted);font-size:13px;font-weight:600}
+.howto ol.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:0;list-style:none}
+.howto ol.crumbs li{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;font-size:14.5px;font-weight:500}
+.howto ol.crumbs li:not(:last-child)::after{content:"›";margin-left:4px;color:var(--muted);font-weight:400}
+.howto ol.crumbs li.target{padding:3px 10px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--accent) 9%,var(--card));font-weight:700}
+.howto ol:not(:first-child){margin-top:0}
+.keyrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.keylabel{color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.keynote{color:var(--muted);font-size:13.5px}
+.howto pre.cmd{margin:0;padding:8px 12px;border-radius:8px;background:var(--bg2);font:13px var(--mono);overflow:auto}

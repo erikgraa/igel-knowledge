@@ -24,7 +24,7 @@
         "title": "Choose what happens when a smartcard is removed",
         "what": "The smartcard removal setting now offers No action alongside log out and lock device.",
         "why": "Administrators can keep an existing session open on card removal. Logging out remains the default.",
-        "enable": [{"label": "Info", "code": "Security > Logon > Active Directory/Kerberos > Smartcard removal action"}]
+        "enable": [{"label": "Profile (UMS)", "code": "Security > Logon > Active Directory/Kerberos > Smartcard removal action\n# Options: Log out (default), Lock device, or No action (new in 12.8.4)"}, {"label": "IGEL OS shell", "code": "# Check the current removal action on a device\ngetparam auth.login.sc_removal_action"}]
       }
     ]
   },

@@ -111,7 +111,7 @@ $('groups').addEventListener('click', e => {
 const hl = code => code.split('\n').map(l => /^\s*#/.test(l) ? `<span class="c">${esc(l)}</span>` : esc(l)).join('\n');
 function snippet({label, code}){
   if (label === 'PowerShell' || (label === 'IMI API' && /\bInvoke-RestMethod\b/.test(code))) return window.IGELSnippets.terminal(hl(code));
-  return window.IGELSnippets.menuGuide({label, code})?.outerHTML ?? `<pre>${hl(code)}</pre>`;
+  return window.IGELSnippets.menuGuide({label, code}, cur.product)?.outerHTML ?? `<pre>${hl(code)}</pre>`;
 }
 function select(f, slide){
   cur = f; idx = 0;
@@ -130,7 +130,7 @@ function select(f, slide){
       const r = byId[h.release];
       return `<p><strong>${esc(h.change)}</strong> in <a href="${esc(r.url)}" target="_blank" rel="noopener">${NAME[r.product]} ${esc(r.version)} release notes</a>: ${esc(h.detail)}</p>`;
     }).join('') : '<p>No later change is cited here. Check the notes for your build before relying on this behavior.</p>'}</div>
-    <div class="tabs">${s.enable.map((e,j) => `<button class="tab${j?'':' on'}${e.label==='Warning'?' warning-tab':''}" data-j="${j}">${e.label==='Warning'?'<span aria-hidden="true">⚠️</span> ':''}${esc(e.label)}</button>`).join('')}</div>
+    <div class="tabs">${s.enable.map((e,j) => `<button class="tab${j?'':' on'}${e.label==='Warning'?' warning-tab':''}" data-j="${j}">${e.label==='Warning'?'<span aria-hidden="true">⚠️</span> ':''}${esc(window.IGELSnippets.tabLabel(e))}</button>`).join('')}</div>
     <div class="code"><button class="copy">Copy</button><div class="snippet">${snippet(s.enable[0])}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}</div>
   </article>`).join('');
   $('dots').innerHTML = Array.from({length:N}, (_,i) => `<button class="dot" data-i="${i}" aria-label="${i?'Slide '+(i+1):'Headlines'}"></button>`).join('');

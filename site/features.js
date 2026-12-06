@@ -133,12 +133,12 @@
     section('What changed', s.what);
     if (s.why) section('Why it matters', s.why);
     for (const e of s.enable || []) {
-      const guide = window.IGELSnippets.menuGuide(e);
+      const guide = window.IGELSnippets.menuGuide(e, f.product);
       if (guide) {
         const h = document.createElement('h3');
-        h.textContent = e.label;
+        h.textContent = window.IGELSnippets.tabLabel(e);
         body.append(h, guide);
-      } else section(e.label, e.code, 'pre');
+      } else section(window.IGELSnippets.tabLabel(e), e.code, 'pre');
     }
     if (s.note) section('Release note caveat', s.note);
     function link(text, href) {
