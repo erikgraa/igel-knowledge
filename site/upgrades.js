@@ -4,10 +4,6 @@
   const notes = new Map(featured.filter(f => f.upgradeNotes).map(f => [f.id, f.upgradeNotes]));
   const latestIds = new Set([latest.os, latest.osLts, latest.ums]);
   const $ = id => document.getElementById(id);
-  const products = [...$('upgradeProducts').querySelectorAll('button')], version = $('upgradeVersion'), notesOnly = $('upgradeNotesOnly');
-  const pressed = button => button.getAttribute('aria-pressed') === 'true';
-  const list = $('upgradeList'), more = $('moreUpgrades');
-  let expanded = false;
 
   function element(tag, text, cls) {
     const el = document.createElement(tag);
@@ -20,15 +16,6 @@
   let selectedBuild = '', track = 'os';
   const trackOf = r => r.product === 'ums' ? 'ums' : r.lts ? 'lts' : 'os';
   const TRACK = {os: 'IGEL OS', lts: 'IGEL OS LTS', ums: 'UMS'};
-  const matchesTrack = (r,picker) => r.product!=='os' || pressed($(picker).querySelector(`[value="${r.lts?'lts':'stable'}"]`));
-  function setTrack(picker,value) {
-    $(picker).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b.value===value)));
-  }
-  function bindTrack(picker,refresh) {
-    for (const b of $(picker).querySelectorAll('button')) b.onclick = () => {
-      if (!pressed(b)) { setTrack(picker,b.value); refresh(); }
-    };
-  }
   const matchesPicker = r => trackOf(r) === track;
   const compareVersion = (a,b) => a.label.localeCompare(b.label,'en',{numeric:true});
   const fmt = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -179,84 +166,102 @@
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   if (saved && builds.some(r => r.id===saved.id && trackOf(r)===saved.track)) { selectedBuild = saved.id; showTrack(saved.track); }
   else showTrack('os');
-  function badge(r) {
-    const card = document.createElement('details'), head = document.createElement('summary');
-    card.className = `upgrade-stop ${r.product}`;
-    card.name = 'upgrade-build'; card.id = r.id;
-    const tips = notes.get(r.id) || [];
-    const state = r.support?.status;
-    const label = element('span', state === 'lts' ? 'LTS line' : state ? `${state} line` : 'Support not assessed');
-    label.className = `pill ${state || ''}`;
-    head.append(label, element('strong', r.name), element('small',
-      tips.length ? `${tips.length} upgrade note${tips.length===1?'':'s'}` : 'Release notes only'));
-    card.append(head);
-    if (tips.length) {
-      const ul = document.createElement('ul');
-      tips.forEach(t => ul.append(element('li', t)));
-      card.append(ul);
-    } else card.append(element('p', 'No upgrade precaution is indexed for this build. Check the official notes before upgrading.'));
-    const source = element('a', 'Official release notes →');
-    source.href = r.url; source.target = '_blank'; source.rel = 'noopener'; card.append(source);
-    return card;
+  /* ---------- upgrade notes: one checklist ---------- */
+  // A note's kind is inferred from its wording, so each can be tagged at a glance
+  const KINDS = [
+    ['rollback', 'Rollback', /downgrad|roll(?:ing)? ?back/i],
+    ['backup', 'Back up first', /back ?up/i],
+    ['after', 'After updating', /\b(?:restart|after updating|after installation)\b/i],
+    ['compat', 'Check compatibility', /\bsupport|\brequires?\b|must be/i],
+  ];
+  const kindsOf = text => { const k = KINDS.filter(([, , re]) => re.test(text)); return k.length ? k : [['before', 'Before updating']]; };
+  const CHECKS = 'igel-note-checks';
+  const checks = (() => { try { return JSON.parse(localStorage.getItem(CHECKS) || '{}'); } catch (e) { return {}; } })();
+  const saveChecks = () => { try { localStorage.setItem(CHECKS, JSON.stringify(checks)); } catch (e) {} };
+  // General advice that applies to every UMS update, not to one build
+  const GENERAL = {product: 'ums', text: 'Back up the UMS database and certificates, including their private keys, and verify that you can restore them. If UMS runs in a virtual machine, a snapshot allows quick rollback, but it does not replace the backups or capture a database hosted on another server.'};
+  const allNotes = builds.filter(r => notes.has(r.id)).flatMap(r => notes.get(r.id).map((text, i) => ({r, text, key: `${r.id}#${i}`})));
+  let notesProduct = '';
+
+  for (const [key, label] of Object.entries(TRACK)) {
+    const group = document.createElement('optgroup'); group.label = label;
+    builds.filter(r => trackOf(r)===key).forEach(r => group.append(new Option(r.label, r.id)));
+    $('notesFrom').append(group);
   }
-  let eligible = [], noteBuild = '';
-  function chooseNoteBuild(id) {
-    noteBuild = id;
-    version.value = [...version.options].some(o => o.value===id) ? id : '';
-    $('notesBuildChoices').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed',String(b.value===id)));
-    expanded = false;
-    render();
-  }
-  function refreshNotes() {
-    const product = products.find(pressed).value;
-    $('umsBackup').hidden = product!=='ums';
-    $('notesTrackPicker').hidden = product!=='os';
-    eligible = builds.filter(r => r.product===product && matchesTrack(r,'notesTrackPicker') &&
-      (!pressed(notesOnly) || notes.has(r.id)));
-    fillBuildChoices(version,eligible,chooseNoteBuild);
-    chooseNoteBuild(eligible.some(r => r.id===noteBuild) ? noteBuild : '');
-  }
-  function render() {
-    const matches = noteBuild ? eligible.filter(r => r.id===noteBuild) : eligible;
-    let recent = matches;
-    if (!noteBuild) {
-      if (pressed(notesOnly)) {
-        recent = [matches.find(r => r.product === 'os' && !r.lts), matches.find(r => r.lts),
-          matches.find(r => r.product === 'ums')].filter(Boolean);
-      } else recent = matches.filter(r => latestIds.has(r.id));
-    }
-    const hidden = matches.length - recent.length;
-    const visible = expanded ? matches : recent;
-    const lts = visible.find(r => r.lts && notes.has(r.id)) || visible.find(r => r.lts);
-    if (lts && visible.indexOf(lts) > 1) {
-      visible.splice(visible.indexOf(lts), 1);
-      visible.splice(1, 0, lts);
-    }
-    more.hidden = !hidden;
-    more.textContent = expanded ? 'Show fewer' : `Show more (${hidden} older builds)`;
-    more.setAttribute('aria-expanded', String(expanded));
-    $('upgradeCount').textContent = visible.length ? `${visible.length} of ${matches.length} matching builds` :
-      hidden ? 'No latest build matches these filters. Show more to see other matches.' : 'No builds match these filters.';
-    list.replaceChildren(...visible.map(badge));
-    if (noteBuild) list.firstElementChild.open = true;
-  }
-  function openLinkedBuild() {
-    const target = builds.find(r => '#'+r.id === location.hash);
-    if (!target) return;
-    products.forEach(p => p.setAttribute('aria-pressed',String(p.value===target.product)));
-    if (target.product==='os') setTrack('notesTrackPicker',target.lts?'lts':'stable');
-    notesOnly.setAttribute('aria-pressed', String(notes.has(target.id)));
-    noteBuild = target.id; refreshNotes(); $(target.id).scrollIntoView();
-  }
-  more.onclick = () => { expanded = !expanded; render(); };
-  for (const button of products) button.onclick = () => {
-    products.forEach(p => p.setAttribute('aria-pressed',String(p===button)));
-    refreshNotes();
+  // Notes on builds after the installed one, up to the latest on its track, apply to this upgrade
+  const applies = (n, from) => {
+    if (!from || trackOf(n.r)!==trackOf(from)) return false;
+    const target = builds.find(r => trackOf(r)===trackOf(from) && latestIds.has(r.id));
+    return compareVersion(n.r, from) > 0 && (!target || compareVersion(n.r, target) <= 0);
   };
-  notesOnly.onclick = () => { notesOnly.setAttribute('aria-pressed',String(!pressed(notesOnly))); refreshNotes(); };
-  bindTrack('notesTrackPicker',refreshNotes);
-  $('allNoteBuilds').onclick = () => chooseNoteBuild('');
-  version.onchange = () => chooseNoteBuild(version.value);
-  window.addEventListener('hashchange', openLinkedBuild);
-  refreshNotes(); openLinkedBuild();
+  function noteItem(n, on) {
+    const tags = kindsOf(n.text).map(([kind, label]) => `<span class="ntag ${kind}">${label}</span>`).join('');
+    const r = n.r;
+    return `<li class="note-item${on ? ' applies' : ''}" data-build="${r ? esc(r.id) : ''}" id="${r ? esc(r.id) : 'general'}-note">
+      <input type="checkbox" data-key="${esc(n.key)}"${checks[n.key] ? ' checked' : ''} aria-label="Done">
+      <div><div class="note-meta">${tags}${r ? `<b>${esc(r.name)}</b><span>${fmt(r.date)}</span>` : '<b>Every UMS update</b>'}</div>
+      <p>${esc(n.text)}</p>
+      ${r ? `<div class="note-links"><a href="${esc(r.url)}" target="_blank" rel="noopener">Release notes ↗</a>${r.product!=='icg' ? `<a href="timeline.html#${esc(r.id)}">On the timeline →</a>` : ''}</div>` : ''}</div></li>`;
+  }
+  function renderNotes() {
+    const from = builds.find(r => r.id===$('notesFrom').value);
+    const product = from ? from.product : notesProduct;
+    $('notesProduct').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.value===product));
+    const shown = allNotes.filter(n => !product || n.r.product===product);
+    const general = (!product || product==='ums') ? [{...GENERAL, key: 'general-ums'}] : [];
+    if (!from) {
+      $('notesSummary').textContent = `${shown.length + general.length} notes across ${new Set(shown.map(n => n.r.id)).size} builds, newest first.`;
+      $('notesList').innerHTML = [...general, ...shown].map(n => noteItem(n, false)).join('');
+      $('notesOther').innerHTML = '';
+    } else {
+      const mine = shown.filter(n => applies(n, from)), rest = shown.filter(n => !applies(n, from));
+      const gen = from.product==='ums' ? general : [];
+      $('notesSummary').innerHTML = mine.length + gen.length
+        ? `<b>${mine.length + gen.length} note${mine.length + gen.length === 1 ? '' : 's'}</b> on your path from ${esc(from.label)} to the latest ${TRACK[trackOf(from)]} build.`
+        : `<b>No build-specific notes</b> on your path from ${esc(from.label)}. Still read the release notes of the target build.`;
+      $('notesList').innerHTML = [...gen, ...mine].map(n => noteItem(n, true)).join('');
+      $('notesOther').innerHTML = rest.length ? `<details class="notes-rest"><summary>Other notes (${rest.length})</summary><ol class="notes-list">${rest.map(n => noteItem(n, false)).join('')}</ol></details>` : '';
+    }
+    const hash = location.hash.slice(1);
+    const target = hash && document.querySelector(`.note-item[data-build="${CSS.escape(hash)}"]`);
+    if (target) { target.closest('details')?.setAttribute('open', ''); target.classList.add('flash'); target.scrollIntoView({block: 'center'}); }
+  }
+  $('notesProduct').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    notesProduct = b.value;
+    const from = builds.find(r => r.id===$('notesFrom').value);
+    if (from && b.value && from.product!==b.value) $('notesFrom').value = '';
+    if (b.value==='' ) $('notesFrom').value = '';
+    renderNotes();
+  };
+  $('notesFrom').onchange = renderNotes;
+  document.querySelector('.upgrade-notes').addEventListener('change', e => {
+    const box = e.target.closest('input[data-key]'); if (!box) return;
+    if (box.checked) checks[box.dataset.key] = true; else delete checks[box.dataset.key];
+    saveChecks();
+  });
+  // Plain-text checklist for a change ticket: the notes on the path, or all visible notes
+  $('copyChecklist').onclick = async () => {
+    const items = [...document.querySelectorAll('#notesList .note-item')];
+    const from = builds.find(r => r.id===$('notesFrom').value);
+    const head = from ? `Upgrade checklist: ${from.name} → latest ${TRACK[trackOf(from)]}` : 'IGEL upgrade notes';
+    const lines = items.map(li => `${li.querySelector('input').checked ? '[x]' : '[ ]'} ${li.querySelector('.note-meta b').textContent}: ${li.querySelector('p').textContent}`);
+    const button = $('copyChecklist');
+    try { await navigator.clipboard.writeText([head, '', ...lines, '', 'Source: IGEL Knowledge (unofficial)'].join('\n')); button.textContent = 'Copied ✓'; }
+    catch (e) { button.textContent = 'Copy failed'; }
+    setTimeout(() => button.textContent = 'Copy checklist', 1800);
+  };
+  // Start from a linked build (#id), else the build remembered on "My build → latest"
+  function followLink() {
+    const linked = builds.find(r => '#'+r.id === location.hash);
+    if (!linked) return false;
+    // A linked note must be visible: drop an "upgrading from" build of another track
+    const from = builds.find(r => r.id===$('notesFrom').value);
+    if (from && trackOf(from)!==trackOf(linked)) $('notesFrom').value = '';
+    notesProduct = linked.product;
+    return true;
+  }
+  if (!followLink() && saved && builds.some(r => r.id===saved.id)) $('notesFrom').value = saved.id;
+  renderNotes();
+  window.addEventListener('hashchange', () => { followLink(); renderNotes(); });
 })();

@@ -60,30 +60,21 @@
     </dialog>
     <p class="compare-note">Based on release notes, not a supported upgrade path or a device assessment. <a href="api.html#update-urgency">How ratings work</a></p>
   </section>
-  <section data-views="notes" class="panel upgrade-library" aria-label="Upgrade notes by release">
-    <fieldset class="compare-picker"><legend>Release build</legend>
-    <div id="upgradeProducts" class="kb-chips compare-products" role="group" aria-label="Product for release notes">
-      <button type="button" class="chip product-os" value="os" aria-pressed="true">IGEL OS</button>
-      <button type="button" class="chip product-ums" value="ums" aria-pressed="false">IGEL UMS</button>
+  <section data-views="notes" class="upgrade-notes" aria-label="Upgrade notes">
+    <p class="notes-intro">Everything IGEL specifically calls out before updating, after installing, or when rolling back. Pick the build you are upgrading from to see which notes are on your path.</p>
+    <div class="notes-bar">
+      <div class="seg" id="notesProduct" role="group" aria-label="Product">
+        <button type="button" class="chip active" value="">All</button>
+        <button type="button" class="chip" value="os">IGEL OS</button>
+        <button type="button" class="chip" value="ums">UMS</button>
+      </div>
+      <label class="notes-from"><span>Upgrading from</span><select id="notesFrom"><option value="">Any build</option></select></label>
+      <button type="button" class="chip" id="copyChecklist">Copy checklist</button>
     </div>
-    <div id="notesTrackPicker" class="kb-chips" role="group" aria-label="OS track">OS track
-      <button type="button" class="chip product-os" value="stable" aria-pressed="true">Stable</button>
-      <button type="button" class="chip product-os" value="lts" aria-pressed="false">LTS</button>
-    </div>
-  <div id="notesBuildChoices" class="upgrade-filters kb-chips" role="group" aria-label="Release version">
-    <button type="button" class="chip" id="allNoteBuilds" aria-pressed="true">All versions</button>
-    <select id="upgradeVersion" aria-label="Older builds for upgrade notes"><option value="">Older builds…</option></select>
-  </div>
-  </fieldset>
-  <div class="kb-chips"><button type="button" class="chip" id="upgradeNotesOnly" aria-pressed="false">With upgrade notes only</button></div>
-  <aside class="panel upgrade-backup" id="umsBackup" aria-label="General UMS upgrade advice">
-    <strong><span aria-hidden="true">⚠️</span> Before updating UMS</strong>
-    <p>Back up the UMS database and certificates, including their private keys, and verify that you can restore them. If UMS runs in a virtual machine and your platform supports it, take a snapshot for quick rollback. A snapshot does not replace the backups or capture a database hosted on another server.</p>
-  </aside>
-  <p id="upgradeCount" role="status"></p>
-  <button type="button" class="chip" id="moreUpgrades" aria-expanded="false" aria-controls="upgradeList" hidden>Show more</button>
-  <div id="upgradeList"></div>
-  <noscript>Enable JavaScript or open the <a href="api/featured.json">featured release data</a>.</noscript>
+    <p id="notesSummary" class="notes-summary" role="status"></p>
+    <ol id="notesList" class="notes-list"></ol>
+    <div id="notesOther"></div>
+    <noscript>Enable JavaScript or open the <a href="api/featured.json">featured release data</a>.</noscript>
   </section>
 </main>
 <footer class="site-footer">
