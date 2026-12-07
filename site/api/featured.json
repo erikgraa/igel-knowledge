@@ -1954,5 +1954,66 @@
         ]
       }
     ]
+  },
+  {
+    "id": "icg-12.11.100",
+    "product": "icg",
+    "version": "12.11.100",
+    "date": "2026-03-31",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-11-100",
+    "sourceLabel": "IGEL KB: IGEL Cloud Gateway 12.11.100 release notes",
+    "stack": [
+      "Spring Boot 3.5.10",
+      "Tomcat 10.1.50",
+      "Azul Zulu JRE 21.0.10"
+    ],
+    "tidbits": [
+      [
+        "🐧",
+        "The supported environment includes <b>Debian 11 and 12</b> and <b>Ubuntu 20.04, 22.04 and 24.04</b>."
+      ],
+      [
+        "☁️",
+        "The supported environment also includes <b>Amazon Linux v2</b>."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Platform",
+        "title": "Spring Boot and embedded Tomcat updated",
+        "what": "IGEL updated Spring Boot to 3.5.10, with embedded Tomcat 10.1.50.",
+        "why": "Administrators can use these versions when maintaining a Gateway component inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Spring Boot 3.5.10 includes embedded Tomcat 10.1.50."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Azul Zulu JRE updated",
+        "what": "IGEL updated Azul Zulu JRE from 21.0.8 to 21.0.10.",
+        "why": "Administrators can identify the runtime version included with this Gateway release.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Azul Zulu JRE: 21.0.8 → 21.0.10."
+          }
+        ]
+      },
+      {
+        "area": "Supported environment",
+        "title": "Ubuntu 20.04 support notice",
+        "what": "Ubuntu 20.04 is listed in the supported environment, but its regular support has expired. IGEL says support will end starting with ICG 12.12.100 in Q3 2026.",
+        "why": "Administrators using Ubuntu 20.04 can plan for the stated support change.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Ubuntu 20.04 is listed for this release; the notes announce the end of support starting with ICG 12.12.100 in Q3 2026."
+          }
+        ]
+      }
+    ]
   }
 ]
