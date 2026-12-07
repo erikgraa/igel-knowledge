@@ -1890,6 +1890,79 @@
     ]
   },
   {
+    "id": "icg-12.14.100",
+    "product": "icg",
+    "version": "12.14.100",
+    "date": "2026-09-09",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-14-100",
+    "sourceLabel": "IGEL KB: IGEL Cloud Gateway 12.14.100 release notes",
+    "stack": [
+      "Azul Zulu JRE 21.0.12+8",
+      "Tomcat 11.0.24"
+    ],
+    "tidbits": [
+      [
+        "🐧",
+        "The supported environment list includes <b>Ubuntu 22.04 and 24.04</b>."
+      ],
+      [
+        "☁️",
+        "The supported environment list includes <b>Debian 11, 12 and 13</b>."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Supported environment",
+        "title": "Ubuntu 20.04 support removed",
+        "compatibilityChange": "removed",
+        "what": "IGEL removed Ubuntu 20.04 from the supported environments.",
+        "why": "Administrators running ICG on Ubuntu 20.04 need to account for the support change.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Ubuntu 22.04 and 24.04 are listed as supported environments."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Updated Azul Zulu JRE",
+        "what": "IGEL updated Azul Zulu JRE from 21.0.11+10 to 21.0.12+8.",
+        "why": "The version matters when maintaining a Gateway component inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Bundled runtime: Azul Zulu JRE 21.0.12+8."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Updated embedded Tomcat",
+        "what": "IGEL updated embedded Tomcat from 11.0.22 to 11.0.24.",
+        "why": "Administrators can use the version when auditing Gateway components.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Embedded Tomcat version: 11.0.24."
+          }
+        ]
+      },
+      {
+        "area": "Maintenance",
+        "title": "Keystore update script fix",
+        "what": "IGEL fixed an issue where the keystore_update script could produce wrong entries in application_prod.yml.",
+        "why": "The fix addresses a source of incorrect Gateway configuration entries.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "The fix concerns keystore_update and application_prod.yml."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "icg-12.12.100",
     "product": "icg",
     "version": "12.12.100",
@@ -1929,6 +2002,13 @@
           {
             "label": "Info",
             "code": "The release also updates Azul Zulu JRE to 21.0.10+7."
+          }
+        ],
+        "history": [
+          {
+            "release": "icg-12.14.100",
+            "change": "Enhanced",
+            "detail": "The embedded Tomcat component was updated from 11.0.22 to 11.0.24."
           }
         ]
       }
