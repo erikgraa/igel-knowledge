@@ -1911,6 +1911,88 @@
     ]
   },
   {
+    "id": "icg-12.13.100",
+    "product": "icg",
+    "version": "12.13.100",
+    "date": "2026-07-31",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-13-100",
+    "sourceLabel": "IGEL KB: IGEL Cloud Gateway 12.13.100 release notes",
+    "stack": [
+      "Azul Zulu JRE 21.0.11+10",
+      "Apache Tomcat 11.0.22",
+      "kyro library 5.6.2"
+    ],
+    "tidbits": [
+      [
+        "☕",
+        "Azul Zulu JRE updated to <code>21.0.11+10</code>."
+      ],
+      [
+        "🐈",
+        "Apache Tomcat updated to <code>11.0.22</code>."
+      ],
+      [
+        "📦",
+        "The <code>kyro</code> library is version <code>5.6.2</code>."
+      ],
+      [
+        "⚠️",
+        "Ubuntu 20.04 was removed from supported environments."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Platform",
+        "title": "Updated Azul Zulu Java runtime",
+        "what": "IGEL updated Azul Zulu JRE from version 21.0.10+7 to 21.0.11+10.",
+        "why": "The exact runtime version helps administrators maintain an accurate ICG component inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Azul Zulu JRE 21.0.11+10."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Updated Apache Tomcat",
+        "what": "IGEL updated Apache Tomcat from version 11.0.21 to 11.0.22.",
+        "why": "Administrators can use the documented version when reviewing the ICG server's components.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Apache Tomcat 11.0.22."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Updated kyro library",
+        "what": "IGEL updated kryo-shaded 4.0.3 to the new kyro library 5.6.2.",
+        "why": "The release identifies the library change and version for ICG component inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "kyro library 5.6.2."
+          }
+        ]
+      },
+      {
+        "area": "Supported environment",
+        "title": "Ubuntu 20.04 is no longer supported",
+        "compatibilityChange": "removed",
+        "what": "IGEL removed Ubuntu 20.04 from the supported ICG host environments.",
+        "why": "Administrators running ICG on Ubuntu 20.04 should account for its removal from the supported environment.",
+        "enable": [
+          {
+            "label": "Warning",
+            "code": "Ubuntu 20.04 is no longer a supported ICG host operating system."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "icg-12.12.100",
     "product": "icg",
     "version": "12.12.100",
@@ -1944,6 +2026,13 @@
       {
         "area": "Platform",
         "title": "Spring Boot 4 and embedded Tomcat 11",
+        "history": [
+          {
+            "release": "icg-12.13.100",
+            "change": "Enhanced",
+            "detail": "Azul Zulu JRE updated from 21.0.10+7 to 21.0.11+10, and Apache Tomcat from 11.0.21 to 11.0.22."
+          }
+        ],
         "what": "The Gateway server updated to Spring Boot 4.0.5 with embedded Tomcat 11.0.20.",
         "why": "These are the server components to check when auditing this Gateway version.",
         "enable": [
