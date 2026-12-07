@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T03:08:39Z",
+  "generated": "2026-12-07T06:32:53Z",
   "version": "0.8.1",
   "base": "https://igel.graa.dev/",
   "asOf": "2026-12-07",
@@ -15,8 +15,8 @@
     "os11Eol": "2023-04-01",
     "ums6Eol": "2023-04-01",
     "pageHash": "ff859eacd2026201",
-    "checked": "2026-12-07",
-    "stale": false
+    "checked": null,
+    "stale": true
   },
   "maintainedDays": 120,
   "generations": [
