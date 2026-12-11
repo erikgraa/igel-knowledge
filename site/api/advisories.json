@@ -1,74 +1,10 @@
 [
   {
-    "id": "ISN 2026-49",
-    "title": "“NoisyTCP” Kernel Issue in IGEL OS",
-    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-49-noisytcp-kernel-issue-in-igel-os",
-    "published": "2026-11-18",
-    "updated": "2026-12-03",
-    "summaryExcerpt": "A security vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
-    "severity": "Medium",
-    "score": 5.9,
-    "cves": [
-      "CVE-2026-99288"
-    ],
-    "rceCves": [],
-    "tracks": [
-      "os"
-    ],
-    "products": [
-      "os"
-    ],
-    "affectedGroups": [],
-    "targets": [
-      {
-        "track": "os",
-        "label": "12.11.0",
-        "build": "os-12.11.0",
-        "announced": false
-      }
-    ],
-    "components": [],
-    "fixStatements": [],
-    "mitigation": true
-  },
-  {
-    "id": "ISN 2026-53",
-    "title": "USB2Shell IGEL OS Vulnerability",
-    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-53-usb2shell-igel-os-vulnerability",
-    "published": "2026-12-01",
-    "updated": "2026-12-01",
-    "summaryExcerpt": "A vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
-    "severity": "High",
-    "score": 7.6,
-    "cves": [
-      "CVE-2026-98232"
-    ],
-    "rceCves": [],
-    "tracks": [
-      "os"
-    ],
-    "products": [
-      "os"
-    ],
-    "affectedGroups": [],
-    "targets": [
-      {
-        "track": "os",
-        "label": "12.11.0",
-        "build": "os-12.11.0",
-        "announced": true
-      }
-    ],
-    "components": [],
-    "fixStatements": [],
-    "mitigation": false
-  },
-  {
     "id": "ISN 2026-52",
     "title": "Critical Webkit Vulnerability",
     "url": "https://kb.igel.com/en/security-safety/current/isn-2026-52-critical-webkit-vulnerability",
     "published": "2026-12-01",
-    "updated": "2026-12-01",
+    "updated": "2026-12-10",
     "summaryExcerpt": "Multiple vulnerabilities have been found in Webkit, a web content rendering library used in IGEL OS. This affects the following product versions.",
     "severity": "Critical",
     "score": 10.0,
@@ -92,6 +28,88 @@
         "track": "os",
         "label": "12.11.0 PR 1",
         "build": "os-12.11.0-pr1",
+        "announced": false
+      },
+      {
+        "track": "os",
+        "label": "12.8.4 PR 4",
+        "build": "os-12.8.4-pr4",
+        "announced": false
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": false
+  },
+  {
+    "id": "ISN 2026-49",
+    "title": "“NoisyTCP” Kernel Issue in IGEL OS",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-49-noisytcp-kernel-issue-in-igel-os",
+    "published": "2026-11-18",
+    "updated": "2026-12-10",
+    "summaryExcerpt": "A security vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "Medium",
+    "score": 5.9,
+    "cves": [
+      "CVE-2026-99288"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.11.0",
+        "build": "os-12.11.0",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.8.5 LTS",
+        "build": "os-12.8.5",
+        "announced": true
+      }
+    ],
+    "components": [],
+    "fixStatements": [],
+    "mitigation": true
+  },
+  {
+    "id": "ISN 2026-53",
+    "title": "USB2Shell IGEL OS Vulnerability",
+    "url": "https://kb.igel.com/en/security-safety/current/isn-2026-53-usb2shell-igel-os-vulnerability",
+    "published": "2026-12-01",
+    "updated": "2026-12-09",
+    "summaryExcerpt": "A vulnerability has been found in the Linux Kernel used in IGEL OS. This affects the following product versions:",
+    "severity": "High",
+    "score": 7.6,
+    "cves": [
+      "CVE-2026-98232"
+    ],
+    "rceCves": [],
+    "tracks": [
+      "os"
+    ],
+    "products": [
+      "os"
+    ],
+    "affectedGroups": [],
+    "targets": [
+      {
+        "track": "os",
+        "label": "12.11.0",
+        "build": "os-12.11.0",
+        "announced": true
+      },
+      {
+        "track": "lts",
+        "label": "12.8.5 LTS",
+        "build": "os-12.8.5",
         "announced": true
       }
     ],
