@@ -1,9 +1,69 @@
 {
-  "generated": "2026-12-05T03:08:39Z",
+  "generated": "2026-12-16T05:20:37Z",
   "version": "0.8.1",
   "base": "https://igel.graa.dev/",
-  "count": 94,
+  "count": 95,
   "releases": [
+    {
+      "id": "os-12.11.0-pr1",
+      "product": "os",
+      "name": "IGEL OS 12.11.0 PR 1",
+      "version": "12.11.0",
+      "label": "12.11.0 PR 1",
+      "date": "2026-12-15",
+      "kind": "hotfix",
+      "lts": false,
+      "url": "https://app.igel.com/app/base_system/12.11.0%2B1/history",
+      "lesserHighlights": [
+        {
+          "area": "IGEL Desktop",
+          "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+          "text": "Extended windowmanager.wm%.variables.tasklist_sort_order with new value \"Combine Horizon applications\" on page \"User Interface > Desktop > Taskbar Items\"."
+        },
+        {
+          "area": "IGEL Desktop",
+          "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+          "text": "Added periodic re-display of disclaimer dialog while the login screen is visible. The user has to acknowledge again before the endpoint can be accessed. The default timeout is 120 seconds."
+        },
+        {
+          "area": "SSO",
+          "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+          "text": "Added QR code-based passkey (FIDO2) support for IGEL Single Sign-On with Microsoft Entra ID, allowing users to sign in to and unlock their desktop with a smartphone (requires Bluetooth)."
+        },
+        {
+          "area": "IGEL Desktop",
+          "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+          "text": "Added option to group open Horizon windows of the same application under a single taskbar entry."
+        },
+        {
+          "area": "Setup Assistant",
+          "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+          "text": "Fixed unexpected reboot during onboarding with Setup Assistant."
+        }
+      ],
+      "security": {
+        "cves": [],
+        "severityCounts": {
+          "critical": 0,
+          "high": 0,
+          "belowHigh": 0,
+          "notIndexed": 0
+        }
+      },
+      "latest": true,
+      "latestLts": false,
+      "documentedFixCount": 0,
+      "support": {
+        "line": "12.11",
+        "status": "current"
+      },
+      "urgency": {
+        "level": "optional",
+        "reasons": [
+          "Targeted hotfix; check whether its fixes apply."
+        ]
+      }
+    },
     {
       "id": "os-12.11.0",
       "product": "os",
@@ -416,7 +476,7 @@
         "Onboard replaces the Florence on-screen keyboard",
         "USB FIDO2 keys for Entra ID sign-in"
       ],
-      "latest": true,
+      "latest": false,
       "latestLts": false,
       "documentedFixCount": 221,
       "support": {
@@ -424,8 +484,9 @@
         "status": "current"
       },
       "urgency": {
-        "level": "critical",
+        "level": "skip",
         "reasons": [
+          "Prefer 12.11.0 PR 1, a newer build on the same line.",
           "Fix notes name CVE-2026-111497, listed by CISA as known exploited.",
           "359 named CVEs; highest indexed CVSS 9.8 (CVE-2026-19773).",
           "Fix notes mention a crash, system freeze, data loss or corruption.",

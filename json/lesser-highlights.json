@@ -317,6 +317,33 @@
       "text": "Added a new setup parameter network.interfaces.mobile_broadband.lenovo_unlock_impl that can be used to switch between the two unlock tool implementations."
     }
   ],
+  "os-12.11.0-pr1": [
+    {
+      "area": "IGEL Desktop",
+      "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+      "text": "Extended windowmanager.wm%.variables.tasklist_sort_order with new value \"Combine Horizon applications\" on page \"User Interface > Desktop > Taskbar Items\"."
+    },
+    {
+      "area": "IGEL Desktop",
+      "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+      "text": "Added periodic re-display of disclaimer dialog while the login screen is visible. The user has to acknowledge again before the endpoint can be accessed. The default timeout is 120 seconds."
+    },
+    {
+      "area": "SSO",
+      "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+      "text": "Added QR code-based passkey (FIDO2) support for IGEL Single Sign-On with Microsoft Entra ID, allowing users to sign in to and unlock their desktop with a smartphone (requires Bluetooth)."
+    },
+    {
+      "area": "IGEL Desktop",
+      "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+      "text": "Added option to group open Horizon windows of the same application under a single taskbar entry."
+    },
+    {
+      "area": "Setup Assistant",
+      "source": "https://app.igel.com/api/application/base_system/12.11.0+1/app.json",
+      "text": "Fixed unexpected reboot during onboarding with Setup Assistant."
+    }
+  ],
   "os-12.2.0": [
     {
       "area": "New features",

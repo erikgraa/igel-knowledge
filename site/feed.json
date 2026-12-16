@@ -5,6 +5,18 @@
   "feed_url": "https://igel.graa.dev/feed.json",
   "items": [
     {
+      "id": "os-12.11.0-pr1",
+      "title": "IGEL OS 12.11.0 PR 1",
+      "url": "https://igel.graa.dev/timeline.html#os-12.11.0-pr1",
+      "external_url": "https://app.igel.com/app/base_system/12.11.0%2B1/history",
+      "content_text": "IGEL OS 12.11.0 PR 1 released 2026-12-15.",
+      "date_published": "2026-12-15T00:00:00Z",
+      "tags": [
+        "os",
+        "hotfix"
+      ]
+    },
+    {
       "id": "os-12.11.0",
       "title": "IGEL OS 12.11.0",
       "url": "https://igel.graa.dev/#os-12.11.0",
