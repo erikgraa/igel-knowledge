@@ -1,5 +1,65 @@
 [
   {
+    "id": "ums-12.16.100",
+    "product": "ums",
+    "name": "IGEL UMS 12.16.100",
+    "version": "12.16.100",
+    "label": "12.16.100",
+    "date": "2026-12-16",
+    "kind": "major",
+    "lts": false,
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-16-100",
+    "lesserHighlights": [
+      {
+        "area": "Device Service",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Template values with no value assigned are treated as parameter not set if the feature is configured."
+      },
+      {
+        "area": "Configuration",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Template Keys are now fully manageable in the UMS Web App."
+      },
+      {
+        "area": "Device Service",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Support for password template keys and pre-configurable credential sets, enabling secure password parameterization and simplified credential reuse across profiles."
+      },
+      {
+        "area": "Admin tasks",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Delete licenses option to the Delete devices administrative task."
+      },
+      {
+        "area": "Administrator application",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: UMS data source connection to an Oracle database using a TNS alias or service name. See, Oracle RAC Service."
+      }
+    ],
+    "security": {
+      "cves": [],
+      "severityCounts": {
+        "critical": 0,
+        "high": 0,
+        "belowHigh": 0,
+        "notIndexed": 0
+      }
+    },
+    "latest": true,
+    "latestLts": false,
+    "documentedFixCount": 0,
+    "support": {
+      "line": "12.16",
+      "status": "current"
+    },
+    "urgency": {
+      "level": "optional",
+      "reasons": [
+        "Feature release; update if the new capabilities apply."
+      ]
+    }
+  },
+  {
     "id": "ums-12.15.110",
     "product": "ums",
     "name": "IGEL UMS 12.15.110",
@@ -37,12 +97,12 @@
         "notIndexed": 0
       }
     },
-    "latest": true,
+    "latest": false,
     "latestLts": false,
     "documentedFixCount": 2,
     "support": {
       "line": "12.15",
-      "status": "current"
+      "status": "maintained"
     },
     "urgency": {
       "level": "optional",
@@ -110,7 +170,7 @@
     "documentedFixCount": 25,
     "support": {
       "line": "12.15",
-      "status": "current"
+      "status": "maintained"
     },
     "urgency": {
       "level": "skip",

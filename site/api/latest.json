@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T05:20:37Z",
+  "generated": "2026-12-18T05:20:30Z",
   "version": "0.8.1",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -132,32 +132,40 @@
     }
   },
   "ums": {
-    "id": "ums-12.15.110",
+    "id": "ums-12.16.100",
     "product": "ums",
-    "name": "IGEL UMS 12.15.110",
-    "version": "12.15.110",
-    "label": "12.15.110",
-    "date": "2026-11-27",
-    "kind": "patch",
+    "name": "IGEL UMS 12.16.100",
+    "version": "12.16.100",
+    "label": "12.16.100",
+    "date": "2026-12-16",
+    "kind": "major",
     "lts": false,
-    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-110",
+    "url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-16-100",
     "lesserHighlights": [
       {
-        "area": "Installer (Linux)",
-        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-15-110",
-        "text": "Updated: Azul Zulu JRE from version 21.0.12.1+1 to 21.0.13.1+2"
+        "area": "Device Service",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Template values with no value assigned are treated as parameter not set if the feature is configured."
       },
       {
-        "area": "Device Connector",
-        "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
-        "text": "Fixed: UMS permanently disconnecting and reconnecting to ICG.",
-        "documentedFix": true
+        "area": "Configuration",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Template Keys are now fully manageable in the UMS Web App."
       },
       {
-        "area": "Devices",
-        "source": "https://kb.igel.com/en/universal-management-suite/current/resolved-issues-igel-ums-12-15-110",
-        "text": "Fixed: Issue where device cards incorrectly displayed an \"Active Security Level false\" badge.",
-        "documentedFix": true
+        "area": "Device Service",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Support for password template keys and pre-configurable credential sets, enabling secure password parameterization and simplified credential reuse across profiles."
+      },
+      {
+        "area": "Admin tasks",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: Delete licenses option to the Delete devices administrative task."
+      },
+      {
+        "area": "Administrator application",
+        "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+        "text": "Added: UMS data source connection to an Oracle database using a TNS alias or service name. See, Oracle RAC Service."
       }
     ],
     "security": {
@@ -171,15 +179,15 @@
     },
     "latest": true,
     "latestLts": false,
-    "documentedFixCount": 2,
+    "documentedFixCount": 0,
     "support": {
-      "line": "12.15",
+      "line": "12.16",
       "status": "current"
     },
     "urgency": {
       "level": "optional",
       "reasons": [
-        "Maintenance release; review the fixes for your environment."
+        "Feature release; update if the new capabilities apply."
       ]
     }
   }
