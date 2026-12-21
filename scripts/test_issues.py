@@ -1,12 +1,44 @@
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
-from issues import INDEX, RELEASES, article_entries, assemble, enrich, load_json, os_entries, readme_entries
+from issues import INDEX, RELEASES, article_entries, assemble, enrich, icg_document, icg_slugs, load_json, os_entries, readme_entries
 from release_ids import os_release
 from security_highlights import fixed_by_release
 
 
 class IssuesTest(unittest.TestCase):
+    def test_icg_index_uses_published_base_for_current_and_legacy_releases(self):
+        base = "https://kb.igel.com/en/igel-cloud-gateway/12.15/"
+        page = """<a href="/en/igel-cloud-gateway/12.15/notes-for-release-icg-12-15-110">Latest</a>
+<a href="/en/igel-cloud-gateway/12.15/notes-for-release-2-05-110">Legacy</a>
+<a href="/en/igel-cloud-gateway/12.15/notes-for-release-icg-12-15-110">Duplicate</a>
+<a href="/en/igel-cloud-gateway/12x15/notes-for-release-1-01-100">Wrong base</a>"""
+        with patch("issues.get", return_value=page) as get:
+            self.assertEqual(icg_slugs(), ["notes-for-release-icg-12-15-110", "notes-for-release-2-05-110"])
+        get.assert_called_once_with(base + "icg-release-notes")
+
+    def test_icg_index_errors_remain_fatal(self):
+        with patch("issues.get", return_value="<article>No release links</article>"):
+            with self.assertRaisesRegex(ValueError, "no release links"):
+                icg_slugs()
+        with patch("issues.get", side_effect=HTTPError("index", 404, "Not Found", {}, None)):
+            with self.assertRaises(HTTPError):
+                icg_slugs()
+
+    def test_icg_document_follows_sections_under_published_base(self):
+        base = "https://kb.igel.com/en/igel-cloud-gateway/12.15/"
+        pages = {
+            base + "notes-for-release-icg-12-09-100": """<article><h1>Notes for Release ICG 12.09.100</h1>
+<section><a href="/en/igel-cloud-gateway/12.15/known-issues-icg-12-09-100">Known issues</a></section></article>""",
+            base + "known-issues-icg-12-09-100": """<article><h1>Known Issues ICG 12.09.100</h1>
+<section><p>Connection fails.</p></section></article>""",
+        }
+        with patch("issues.get", side_effect=pages.__getitem__):
+            release, docs = icg_document("notes-for-release-icg-12-09-100")
+        self.assertEqual(release["url"], base + "notes-for-release-icg-12-09-100")
+        self.assertEqual(docs, [(base + "known-issues-icg-12-09-100", [("known", "", "Connection fails.")])])
+
     def test_limitations_keep_their_source_kind_without_duplicate_known_records(self):
         notes = """## Limitations
 - Missing feature.

@@ -6,7 +6,7 @@ name: "Draft slideshows (Copilot)"
 # read/write actions, contents, issues and pull requests). Without it the issue is left for a human.
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 6 * * 5"
   workflow_dispatch:
     inputs:
       release:

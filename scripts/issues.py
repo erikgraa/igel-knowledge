@@ -14,7 +14,7 @@ from release_ids import os_release
 from update_data import UMS_PAGE
 
 INDEX = ROOT / "site" / "api" / "issues.json"
-ICG_BASE = "https://kb.igel.com/en/igel-cloud-gateway/current/"
+ICG_BASE = "https://kb.igel.com/en/igel-cloud-gateway/12.15/"
 ENRICHMENT = 3
 SECTIONS = {"known issues": "known", "resolved issues": "fixed", "fixed bugs": "fixed",
             "known limitations": "limitation", "limitations": "limitation",
@@ -185,6 +185,15 @@ def documents(release, apps):
     if not docs:
         raise ValueError(f"no version-specific issue articles: {release_url}")
     return docs
+
+
+def icg_slugs():
+    page = get(ICG_BASE + "icg-release-notes")
+    slugs = list(dict.fromkeys(re.findall(
+        r'href="' + re.escape(urlsplit(ICG_BASE).path) + r'(notes-for-release-(?:icg-)?\d+-\d+-\d+)"', page)))
+    if not slugs:
+        raise ValueError("no release links in ICG release-notes index")
+    return slugs
 
 
 def icg_document(slug):
@@ -362,10 +371,7 @@ def main():
             return []
         return fetch_or_retain(lambda release: documents(release, apps), r, [])
     with ThreadPoolExecutor(max_workers=5) as pool:
-        slugs = list(dict.fromkeys(re.findall(r'href="/en/igel-cloud-gateway/current/(notes-for-release-(?:icg-)?\d+-\d+-\d+)"',
-                                              get(ICG_BASE + "icg-release-notes"))))
-        if not slugs:
-            raise ValueError("no release links in ICG release-notes index")
+        slugs = icg_slugs()
         cloud_docs = [pair for pair in pool.map(lambda slug: fetch_or_retain(icg_document, slug, None), slugs) if pair]
         cloud = {r["id"]: r for r, _ in cloud_docs}
         for prior in old.get("cloudReleases", []):
