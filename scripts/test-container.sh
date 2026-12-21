@@ -18,6 +18,12 @@ check_type /api.html text/html
 check_type /support.html text/html
 check_type /issues.html text/html
 check_type /api/issues.json application/json
+check_type /api/featured.json application/json
+check_type /api/os.json application/json
+check_type /api/ums.json application/json
+check_type /api/advisories.json application/json
+check_type /api/security-highlights.json application/json
+check_type /api/ums-environments.json application/json
 check_type /healthz text/plain
 check_type /api/releases.json application/json
 check_type /api/latest.json application/json
@@ -25,6 +31,7 @@ check_type /api/support.json application/json
 check_type /feed.json application/feed+json
 check_type /feed.xml application/rss+xml
 check_type /search.js javascript
+check_type /data.js javascript
 
 code=$(curl -sS -o /dev/null -w '%{http_code}' "$base/does-not-exist")
 if [[ "$code" == "404" ]]; then echo "ok   /does-not-exist -> 404"; else echo "FAIL /does-not-exist -> $code"; fail=1; fi

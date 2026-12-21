@@ -1,0 +1,57 @@
+{
+  "id": "os-12.3.0",
+  "product": "os",
+  "version": "12.3.0",
+  "date": "2023-12-19",
+  "source": "https://app.igel.com/api/application/base_system/12.3.0/app.json",
+  "sourceLabel": "IGEL OS 12.3.0 release notes",
+  "stack": [
+    "Base System 12.3.0"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The default input driver changed to libinput."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Login",
+      "title": "OpenID Connect identity providers",
+      "what": "Single sign-on can use an OpenID Connect provider configured with an issuer URL, client ID and client secret.",
+      "why": "Organizations can configure an OIDC provider rather than relying only on a named provider integration.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "IGEL Setup > Security > Logon > Single Sign-On > Identity Providers > OpenID Connect"
+        }
+      ]
+    },
+    {
+      "area": "Desktop",
+      "title": "Mouse and touchpad controls in the tray",
+      "what": "A tray app exposes pointer speed, handedness, scrolling, tap-to-click and palm detection.",
+      "why": "Users can adjust input devices directly on the desktop.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "userinterface.system_tray.input.desktop controls the tray icon and defaults to enabled."
+        }
+      ]
+    }
+  ],
+  "historyUpdates": [
+    {
+      "deck": "os-12.2.0",
+      "slide": "Left-handed touchpad configuration",
+      "change": "Enhanced",
+      "detail": "Handedness and other input settings became available from the mouse and touchpad tray app."
+    },
+    {
+      "deck": "os-12.0.900",
+      "slide": "Cloud identity provider sign-in",
+      "change": "Enhanced",
+      "detail": "IGEL added configurable OpenID Connect identity providers."
+    }
+  ]
+}

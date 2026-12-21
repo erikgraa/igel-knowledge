@@ -1,0 +1,43 @@
+{
+  "id": "ums-12.03.100",
+  "product": "ums",
+  "version": "12.03.100",
+  "date": "2023-12-13",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-03-100",
+  "sourceLabel": "IGEL UMS 12.03.100 release notes",
+  "stack": [
+    "UMS 12.03.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Administrators can change a UMS administrator’s username."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Security",
+      "title": "Separate logs for security events",
+      "what": "UMS Console and Cloud Gateway record security-relevant events in a separate log file.",
+      "why": "Security events can be reviewed separately from ordinary activity.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Applies to the UMS Console and ICG."
+        }
+      ]
+    },
+    {
+      "area": "Automation",
+      "title": "Schedule OS 12 device commands as jobs",
+      "what": "OS 12-specific device commands can run through UMS Console jobs.",
+      "why": "Administrators can schedule supported commands instead of issuing them one device at a time.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Specific device commands require base system 12.3.0 or later."
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,10 @@ LABEL org.opencontainers.image.title="IGEL Knowledge" \
 COPY container/nginx.conf /etc/nginx/conf.d/default.conf
 COPY site/ /usr/share/nginx/html/
 
+RUN for asset in data.js feed.json feed.xml api/featured.json api/releases.json api/os.json api/ums.json api/latest.json api/support.json; do \
+      test -s "/usr/share/nginx/html/$asset" || { echo "Missing $asset: run python scripts/build.py --offline before docker build" >&2; exit 1; }; \
+    done
+
 EXPOSE 8080
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

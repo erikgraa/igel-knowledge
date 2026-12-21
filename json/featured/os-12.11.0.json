@@ -1,0 +1,59 @@
+{
+  "id": "os-12.11.0",
+  "upgradeNotes": [
+    "When moving to the Debian 13 base, an app for compatibility with existing app releases is installed automatically.",
+    "For TPM encryption on HP EliteBook 6 G2a 14-inch and 16-inch notebooks, Secure Boot must be enabled. Downgrades below 12.10.0 PR1 are not supported."
+  ],
+  "product": "os",
+  "version": "12.11.0",
+  "date": "2026-12-03",
+  "source": "https://app.igel.com/api/application/base_system/12.11.0/app.json",
+  "sourceLabel": "IGEL OS 12.11.0 release notes",
+  "stack": [
+    "Base System 12.11.0"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Custom boot animations can use animated GIF files."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Platform",
+      "title": "Debian 13 base with an app compatibility layer",
+      "what": "IGEL OS moved to Debian 13 (Trixie) LTS. A compatibility app is installed automatically for existing app releases.",
+      "why": "The platform upgrade includes a way to continue using earlier app releases.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The kernel was updated to 6.18.56."
+        }
+      ]
+    },
+    {
+      "area": "Accessibility",
+      "title": "Onboard replaces the Florence on-screen keyboard",
+      "what": "The base system now uses Onboard. New settings can hide it when a physical key is pressed.",
+      "why": "Shared touch and physical-keyboard setups can control when the on-screen keyboard gets out of the way.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "userinterface.softkeyboard.hide_on_physical_key_press (false by default)."
+        }
+      ]
+    },
+    {
+      "area": "Login",
+      "title": "USB FIDO2 keys for Entra ID sign-in",
+      "what": "IGEL Single Sign-On can use a USB FIDO2 security key with Microsoft Entra ID for sign-in and screen unlock.",
+      "why": "Users can authenticate with a hardware key according to their organization’s policy.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Applies to IGEL SSO with Microsoft Entra ID as the identity provider."
+        }
+      ]
+    }
+  ]
+}

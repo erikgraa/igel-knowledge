@@ -1,0 +1,47 @@
+{
+  "id": "os-12.5.0",
+  "product": "os",
+  "version": "12.5.0",
+  "date": "2024-09-20",
+  "source": "https://app.igel.com/api/application/base_system/12.5.0/app.json",
+  "sourceLabel": "IGEL OS 12.5.0 release notes",
+  "stack": [
+    "Base System 12.5.0"
+  ],
+  "tidbits": [
+    [
+      "📶",
+      "The Bluetooth tray app shows device-type icons for discovered and paired devices."
+    ],
+    [
+      "🖨️",
+      "The print-center tray icon can be shown on the lock screen, but it is off by default."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Bluetooth",
+      "title": "Pair input devices when no keyboard or mouse is detected",
+      "what": "After boot, the endpoint can automatically pair available Bluetooth input devices if it detects no keyboard or mouse.",
+      "why": "An endpoint without wired input can acquire a keyboard or mouse without manual pairing.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "devices.bluetooth.auto_pair_if_no_input (default: true)"
+        }
+      ]
+    },
+    {
+      "area": "Bluetooth",
+      "title": "Enter a custom pairing PIN from the tray",
+      "what": "The Bluetooth tray app accepts a custom PIN for older devices when default-PIN pairing fails.",
+      "why": "Users can retry with the PIN required by their peripheral.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Enter the device's pairing PIN in the Bluetooth tray app."
+        }
+      ]
+    }
+  ]
+}

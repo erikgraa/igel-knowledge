@@ -1,0 +1,43 @@
+{
+  "id": "os-12.0.900",
+  "product": "os",
+  "version": "12.0.900",
+  "date": "2022-11-23",
+  "source": "https://app.igel.com/api/application/base_system/12.0.900%2B3/app.json",
+  "sourceLabel": "IGEL OS 12.0.900 release notes",
+  "stack": [
+    "Base System 12.0.900"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Bluetooth was enabled by default; the utility was hidden when there was no device."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Login",
+      "title": "Cloud identity provider sign-in",
+      "what": "The base system gained cloud sign-in with Okta or Azure AD.",
+      "why": "Endpoints could use an organization’s existing identity provider.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Cloud login: auth.login.cloudidp (disabled by default)."
+        }
+      ]
+    },
+    {
+      "area": "Network",
+      "title": "Fallback configuration for extra Ethernet interfaces",
+      "what": "Ethernet interfaces without a configured device instance could receive a default configuration.",
+      "why": "Additional adapters no longer needed a separate instance just to get a default configuration.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "network.global.eth_enable_supernumerary defaults to 8."
+        }
+      ]
+    }
+  ]
+}

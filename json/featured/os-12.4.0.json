@@ -1,0 +1,43 @@
+{
+  "id": "os-12.4.0",
+  "product": "os",
+  "version": "12.4.0",
+  "date": "2024-04-24",
+  "source": "https://app.igel.com/api/application/base_system/12.4.0/app.json",
+  "sourceLabel": "IGEL OS 12.4.0 release notes",
+  "stack": [
+    "Base System 12.4.0"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The screensaver logo and boot animation were updated."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Desktop",
+      "title": "Automatic monitor detection in Xorg",
+      "what": "The generated Xorg configuration no longer contains Monitor sections; Xorg detects monitors automatically.",
+      "why": "Display troubleshooting should account for automatic detection rather than assuming an explicit monitor section.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The change applies to Xorg.conf."
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "title": "Kernel boot parameters for input troubleshooting",
+      "what": "New settings control i8042 driver diagnostics and options such as controller reset and multiplexing.",
+      "why": "Administrators can diagnose controller-specific input problems.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "system.kernel.bootparams.i8042.debug enables driver debug output."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "ums-12.15.100",
+  "upgradeNotes": [
+    "Check Windows Server 2019 support with IGEL before updating: the removal note and the supported-environment list for 12.15.100 disagree."
+  ],
+  "product": "ums",
+  "version": "12.15.100",
+  "date": "2026-11-16",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-15-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.15.100",
+  "stack": [
+    "Tomcat 11.0.26",
+    "Azul Zulu JRE 21.0.12.1",
+    "PostgreSQL 11–18",
+    "Edge 154+ / Chrome 155+"
+  ],
+  "tidbits": [
+    [
+      "⏱️",
+      "Fixed: admin tasks repeating every <i>n</i> minutes skipped runs between the top of the hour and their start minute."
+    ],
+    [
+      "🚫",
+      "Jobs can no longer be set to “Never”. Toggle them <b>Inactive</b> instead."
+    ],
+    [
+      "🔐",
+      "Devices now get a qualified HTTP 401 (<code>WWW-Authenticate</code>) to tell “unregistered” from “can’t authenticate right now”."
+    ],
+    [
+      "🦕",
+      "Apache Derby’s regular support has expired, and support will end in a later UMS version."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Web App · Devices",
+      "title": "Secure Terminal in the browser",
+      "what": "Open a secure remote terminal session to IGEL OS 12 devices straight from the UMS Web App.",
+      "why": "Help desk gets a shell in seconds, while access stays brokered by the UMS.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Devices > select device > Secure Terminal\n# Prerequisite: KB \"Configuring the Secure Terminal in IGEL UMS\""
+        }
+      ]
+    },
+    {
+      "area": "Web App · IMH",
+      "title": "IGEL Managed Hypervisor VM operations",
+      "what": "A dedicated IMH section with External Storages, an Exporter Image Inventory (Deploy → Publish → Retire) and VM actions: Start, Stop, Backup, Restore and Reimage, in bulk too.",
+      "why": "Windows VMs on IGEL endpoints can be lifecycle-managed from the same console as the OS.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "IGEL Managed Hypervisor > External Storages > Create\nIGEL Managed Hypervisor > Exporter Image Inventory > Deploy / Publish / Retire\nProfiles > IMH VM profile > External Storage + Image/Version"
+        }
+      ]
+    },
+    {
+      "area": "UMS common",
+      "title": "Admin settings as configuration",
+      "what": "Some administrator settings can be supplied by an external configuration file or environment variables.",
+      "why": "Infrastructure-as-code for the UMS: reproducible installs and HA nodes.",
+      "enable": [
+        {
+          "label": "PowerShell",
+          "code": "# Pattern only. Key names are in the KB article referenced by the release notes\n[Environment]::SetEnvironmentVariable('<UMS_SETTING>', '<value>', 'Machine')"
+        }
+      ],
+      "note": "⚠ The release notes don't name the keys, so verify them in the KB before use."
+    },
+    {
+      "area": "Web App",
+      "title": "Quick Search, FIPS badges & new navigation",
+      "what": "Quick Search across Devices, Profiles, Priority and Persona Profiles, CICs and Files. FIPS status shows on device cards, with warnings for BCrypt or app assignments that may affect FIPS compliance.",
+      "why": "Faster navigation in big trees, and compliance drift is visible at a glance.",
+      "enable": [
+        {
+          "label": "IMI API",
+          "code": "# Scripted device lookup via IMI REST (verify against the IMI reference)\n$ums = 'https://ums.contoso.local:8443'\n$s = New-Object Microsoft.PowerShell.Commands.WebRequestSession\nInvoke-RestMethod -Method Post \"$ums/umsapi/v3/login\" -Credential (Get-Credential) -Authentication Basic -WebSession $s\n(Invoke-RestMethod \"$ums/umsapi/v3/thinclients\" -WebSession $s) | Where-Object name -like '*kiosk*'"
+        }
+      ],
+      "note": "⚠ The IMI v3 endpoints still need checking against the IMI API reference."
+    },
+    {
+      "area": "Supported environment",
+      "title": "Conflicting Windows Server 2019 support notes",
+      "compatibilityChange": "conflicting",
+      "what": "IGEL's removal note names Windows Server 2019 (64-bit), but its supported-environment table for the same build still lists it for UMS Server and Client.",
+      "why": "If your UMS host runs Windows Server 2019, confirm support with IGEL before upgrading rather than relying on either statement alone.",
+      "enable": [
+        {
+          "label": "Warning",
+          "code": "Before upgrading: compare your UMS host OS with the supported environments in the 12.15.100 release notes."
+        }
+      ]
+    }
+  ],
+  "historyUpdates": [
+    {
+      "deck": "ums-12.07.100",
+      "slide": "Manage virtual machines on IGEL devices",
+      "change": "Enhanced",
+      "detail": "The Web App gained a dedicated IMH area and bulk VM operations."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "icg-12.12.100",
+  "product": "icg",
+  "version": "12.12.100",
+  "date": "2026-06-10",
+  "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-12-100",
+  "sourceLabel": "IGEL Cloud Gateway 12.12.100 release notes",
+  "stack": [
+    "Spring Boot 4.0.5",
+    "Tomcat 11.0.20"
+  ],
+  "tidbits": [
+    [
+      "☁️",
+      "Applies to the ICG host, not the managed endpoint."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Supported environment",
+      "title": "Debian 13 added as a Gateway host",
+      "compatibilityChange": "added",
+      "what": "IGEL added Debian 13 to the operating systems supported for the ICG server.",
+      "why": "Gateway administrators can consider Debian 13 when planning a host deployment.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Applies to the ICG host, not the managed endpoint."
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "title": "Spring Boot 4 and embedded Tomcat 11",
+      "what": "The Gateway server updated to Spring Boot 4.0.5 with embedded Tomcat 11.0.20.",
+      "why": "These are the server components to check when auditing this Gateway version.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The release also updates Azul Zulu JRE to 21.0.10+7."
+        }
+      ]
+    }
+  ]
+}

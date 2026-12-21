@@ -1,6 +1,6 @@
 """Build site data, feeds and the static JSON API from json/*.json.
 
-Inputs:  json/featured.json (hand-curated slides), json/os-dates.json, json/ums-dates.json, VERSION
+Inputs:  json/featured/*.json (hand-curated slides), json/os-dates.json, json/ums-dates.json, VERSION
 Outputs: site/data.js, site/feed.xml, site/feed.json, site/api/*.json, version stamp in site/*.html
 
 The base URL used in feeds is configurable: --base-url, or the SITE_URL environment variable.
@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
-from deck import validate as validate_deck
+from deck import load_featured
 from release_ids import os_release
 from security_highlights import fixed_by_release
 from update_urgency import rate_release
@@ -26,6 +26,7 @@ REPO = "https://github.com/erikgraa/igel-knowledge"
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--base-url", default=os.environ.get("SITE_URL") or DEFAULT_BASE)
+ap.add_argument("--offline", action="store_true", help="Use the committed lifecycle policy without fetching or changing it")
 args = ap.parse_args()
 BASE = args.base_url.rstrip("/") + "/"
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
@@ -35,10 +36,10 @@ def load(name):
     return json.loads((ROOT / "json" / name).read_text(encoding="utf-8-sig"))
 
 
-featured = load("featured.json")
-for f in featured:
-    if problems := validate_deck(f):
-        sys.exit(f"json/featured.json: {f.get('id')}: " + "; ".join(problems))
+try:
+    featured = load_featured()
+except ValueError as error:
+    sys.exit(str(error))
 
 
 def ums_release(row):
@@ -62,7 +63,9 @@ for r in releases:
     r["security"] = {"cves": sorted(fixed_cves.get(r["id"], ()))}
 by_id = {r["id"]: r for r in releases + cloud_releases}
 for f in featured:
-    r = by_id[f["id"]]
+    r = by_id.get(f["id"])
+    if not r or any(f[key] != r[key] for key in ("product", "version", "date")):
+        sys.exit(f"{f['id']}: deck must match a catalog release's product, version and date")
     for slide in f["slides"]:
         for h in slide.get("history", []):
             later = by_id.get(h["release"])
@@ -98,6 +101,10 @@ TODAY = datetime.now(timezone.utc).date()
 def fetch_lifecycle():
     """Parse IGEL's lifecycle page every build; fall back to the committed cache if offline or the layout changed."""
     cached = json.loads(LIFECYCLE_CACHE.read_text(encoding="utf-8")) if LIFECYCLE_CACHE.exists() else None
+    if args.offline:
+        if not cached:
+            raise ValueError("--offline requires json/lifecycle.json")
+        return {**cached, "checked": None, "stale": True}, False
     try:
         from urllib.request import Request, urlopen
         raw = urlopen(Request(LIFECYCLE_URL, headers={"User-Agent": "igel-knowledge (+" + REPO + ")"}), timeout=30).read().decode("utf-8", "replace")

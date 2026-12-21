@@ -1,0 +1,44 @@
+{
+  "id": "ums-12.02.100",
+  "product": "ums",
+  "version": "12.02.100",
+  "date": "2023-07-31",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-02-100",
+  "sourceLabel": "IGEL UMS 12.02.100 release notes",
+  "stack": [
+    "UMS 12.02.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The Linux installer gained a Distributed UMS installation option."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Configuration",
+      "title": "Move OS 12 profiles between UMS installations",
+      "what": "The Web App can export and import OS 12 profiles, including priority profiles, using .ipm files.",
+      "why": "Administrators can transfer profiles without recreating them individually.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Use .ipm for the profile; exported app metadata is not an endpoint installation package."
+        }
+      ]
+    },
+    {
+      "area": "Supported environment",
+      "title": "Older UMS hosts and databases dropped",
+      "compatibilityChange": "removed",
+      "what": "UMS dropped Windows Server 2012 and 2012 R2 and Ubuntu 16.04 and 18.04 for server and client. PostgreSQL 9.6 and 10.12 and Oracle 12c were removed from the database list.",
+      "why": "Check both the UMS host and the backing database before upgrading.",
+      "enable": [
+        {
+          "label": "Warning",
+          "code": "The separate client list also drops Windows 8.1."
+        }
+      ]
+    }
+  ]
+}

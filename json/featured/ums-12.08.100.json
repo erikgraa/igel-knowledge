@@ -1,0 +1,43 @@
+{
+  "id": "ums-12.08.100",
+  "product": "ums",
+  "version": "12.08.100",
+  "date": "2025-05-27",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-08-100",
+  "sourceLabel": "IGEL UMS 12.08.100 release notes",
+  "stack": [
+    "UMS 12.08.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Linux administrators can use a UMS Admin CLI shell script without a Qt dependency."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Login",
+      "title": "Cloud identity sign-in for UMS Console and Web App",
+      "what": "UMS centralized sign-in and added cloud identity provider support, including MFA, for Entra ID, Ping Identity and Okta.",
+      "why": "Administrators can use a common sign-in flow across UMS applications.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Applies to the UMS Console and Web App."
+        }
+      ]
+    },
+    {
+      "area": "Remote Management",
+      "title": "Asset Inventory Tracker for OS 12",
+      "what": "UMS added support for Asset Inventory Tracker on OS 12 endpoints.",
+      "why": "Administrators can include supported OS 12 devices in asset inventory.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Requires base system 12.6.1 or later."
+        }
+      ]
+    }
+  ]
+}

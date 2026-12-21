@@ -1,0 +1,109 @@
+{
+  "id": "ums-12.13.100",
+  "product": "ums",
+  "version": "12.13.100",
+  "date": "2026-07-31",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-13-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.13.100",
+  "stack": [
+    "Tomcat 11.0.22",
+    "Azul Zulu 21.0.11+10",
+    "Spring Boot 4.0.5",
+    "Spring Security 7.0.5"
+  ],
+  "tidbits": [
+    [
+      "📸",
+      "Fixed: pressing <b>Print Screen</b> in a profile editor toggled settings to enabled."
+    ],
+    [
+      "🔑",
+      "Fixed: users could not change their own password in the Web App."
+    ],
+    [
+      "🧾",
+      "Fixed: some devices received both an <b>ISL</b> and a <b>WE</b> license."
+    ],
+    [
+      "🧩",
+      "Rolled in from 12.12.110: the static template key <code>${DEVICENAME}</code> for OS 12 profiles, holding the device’s UMS name."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Emergency Mode",
+      "title": "Business Continuity and Disaster Recovery (BC&DR)",
+      "what": "UMS now supports BC&DR. Device cards show a BC&DR Windows badge for BC&DR-capable devices that are currently running Windows.",
+      "why": "Admins can see at a glance which devices have fallen back to Windows and manage the switch from UMS.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Available after upgrading to 12.13.100\n# Look for the BC&DR Windows badge on Device Cards"
+        }
+      ]
+    },
+    {
+      "area": "Automation",
+      "title": "BC&DR criteria in Default Directory Rules",
+      "what": "Four new rule criteria: Is BC&DR Device, Current Active OS, Emergency-Mode (intended) and Emergency-Mode (reported). “Reported” means the last switch to Emergency Mode succeeded.",
+      "why": "Devices sort themselves into folders by BC&DR state, so profiles and jobs can target them automatically.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Automation > Default Directory Rules\n  Criteria: Is BC&DR Device / Current Active OS /\n            Emergency-Mode (intended) / Emergency-Mode (reported)"
+        }
+      ]
+    },
+    {
+      "area": "Devices",
+      "title": "Manage IGEL Managed Containers remotely",
+      "what": "Device Details lists every IGEL Managed Container (IMC) on a device with its status, and lets you start, stop or update containers.",
+      "why": "Container workloads can be checked and fixed from the Web App without touching the device.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Devices > select device > Device Details > containers: Start / Stop / Update"
+        }
+      ],
+      "note": "⚠ The notes say “Device Details”; the exact tab or section name for containers is not given."
+    },
+    {
+      "area": "App Proxy",
+      "title": "A proxy per Distributed App Repository",
+      "what": "Each App Repository in a Distributed App Repository (DAR) setup can have its own proxy.",
+      "why": "Action required: if DAR traffic needs a proxy today (via the Cloud Services proxy or a workaround), configure the new setting after upgrading, or DAR communication may stop.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Apps > Settings > UMS > Update Proxy > Manage Binary App Repositories"
+        }
+      ]
+    },
+    {
+      "area": "Cloud IdP / SSO",
+      "title": "Optional offline_access scope",
+      "what": "A new “Use offline_access scope” checkbox in the IdP Configuration sidebar controls whether the scope is sent in OpenID Connect authentication requests. It is enabled by default.",
+      "why": "Some IdPs restrict or don’t allow offline_access. Now you can turn it off without breaking SSO.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "IdP Configuration sidebar > Use offline_access scope (default: on)"
+        }
+      ],
+      "note": "⚠ The notes name only the “IdP Configuration sidebar”; the full menu path to it is not given."
+    },
+    {
+      "area": "Supported environment",
+      "title": "Older platforms dropped",
+      "compatibilityChange": "mixed",
+      "what": "Support for Windows Server 2016, Ubuntu 20.04 and Microsoft SQL Server 2016 is removed. PostgreSQL and Aurora PostgreSQL are now supported up to version 18.",
+      "why": "Check your UMS servers, consoles and database before upgrading. Apache Derby is also past regular support and will be dropped in a later release.",
+      "enable": [
+        {
+          "label": "Warning",
+          "code": "# Check before upgrading to 12.13.100:\n#   UMS server/client OS: not Windows Server 2016 / Ubuntu 20.04\n#   Database: not SQL Server 2016"
+        }
+      ]
+    }
+  ]
+}

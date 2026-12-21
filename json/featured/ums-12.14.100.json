@@ -1,0 +1,64 @@
+{
+  "id": "ums-12.14.100",
+  "product": "ums",
+  "version": "12.14.100",
+  "date": "2026-09-09",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-14-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.14.100",
+  "stack": [
+    "Tomcat 11.0.24",
+    "Azul Zulu 21.0.12+8"
+  ],
+  "tidbits": [
+    [
+      "🙃",
+      "Fixed: the <b>Active</b> toggle for jobs was inverted, so creating an “active” job gave you an inactive one."
+    ],
+    [
+      "🏷️",
+      "The device badge now reads “New settings available” instead of “Update available”."
+    ],
+    [
+      "🖥️",
+      "The Shadow button is disabled while a dual-boot device is running Windows."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Web App · Devices",
+      "title": "Update on Shutdown",
+      "what": "The “Update on Shutdown” command is available for IGEL OS 12 devices.",
+      "why": "Updates roll out when users log off, with no mid-shift reboots.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Devices > select device(s) > Update on Shutdown"
+        }
+      ]
+    },
+    {
+      "area": "UMS common",
+      "title": "Calmer App Portal sync",
+      "what": "Burst refreshes are merged into one run, sync jobs are coordinated across multi-node UMS, and read requests retry automatically on HTTP 429/502/503/504.",
+      "why": "Fewer failed app syncs and less database load in HA deployments.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# On by default after upgrading to 12.14.100"
+        }
+      ]
+    },
+    {
+      "area": "Unified Logging",
+      "title": "BC&DR Emergency Mode is fully logged",
+      "what": "Every action performed in BC&DR Emergency Mode is written to Unified Logging.",
+      "why": "Break-glass actions stay auditable.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Logging > Unified Logging > filter on Emergency Mode actions"
+        }
+      ]
+    }
+  ]
+}

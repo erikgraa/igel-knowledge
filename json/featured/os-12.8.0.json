@@ -1,0 +1,128 @@
+{
+  "id": "os-12.8.0",
+  "product": "os",
+  "version": "12.8.0",
+  "date": "2026-04-08",
+  "source": "https://app.igel.com/api/application/base_system/12.8.0/app.json",
+  "sourceLabel": "IGEL App Portal changelog (Base System 12.8.0)",
+  "stack": [
+    "Kernel 6.18.6 LTS",
+    "Mutter window manager",
+    "FFmpeg-based codecs",
+    "Elo Multi-Touch 4.5.0.11",
+    "fwupd 2.0.7"
+  ],
+  "tidbits": [
+    [
+      "🛡️",
+      "12.8.x later became the <b>LTS</b> line (12.8.2 LTS and onwards), so this release's feature set is the long-term baseline."
+    ],
+    [
+      "⌨️",
+      "All SysRq key combos are now <i>disabled by default</i>, with one registry key per combo, e.g. <code>system.sysctl.sysrq.reboot_poweroff</code>."
+    ],
+    [
+      "🌍",
+      "New Swedish and Portuguese UI languages, plus a Hebrew keyboard layout."
+    ],
+    [
+      "🔌",
+      "EU ErP Lot 6: new installs default to suspend/shutdown after <b>20 minutes</b> of inactivity, with a warning if you set it longer."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "IGEL Desktop",
+      "title": "Mutter replaces xfwm4",
+      "what": "The xfwm4 window manager is replaced with Mutter. New windows open centered, Shift+drag snaps windows to edges or other windows, and title bar double-click actions are configurable.",
+      "why": "A modern compositor underpins the new accessibility features, but many old windowmanager.* parameters were removed, so check profiles that set them.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# No configuration. Removed parameters include:\n# windowmanager.wm%.variables.snaptowindows / snaptoborder / titlealign / opaquemove\n# placement_mode value \"mouse\" is now \"default\""
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# % = window manager slot\nsetparam windowmanager.wm%.variables.dblclickaction shade"
+        }
+      ]
+    },
+    {
+      "area": "Accessibility",
+      "title": "Full accessibility suite",
+      "what": "Color filters, high-contrast themes, adjustable pointer size, Sticky/Slow/Bounce/Repeat keys, numpad mouse, a Screen Magnifier and an accessibility tray app.",
+      "why": "Makes IGEL OS usable for visually and motor-impaired staff without third-party tools.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "User Interface > Accessibility > Color Filter\n  Use color filter = enabled\n  Color filter mode = Deuteranopia"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "setparam windowmanager.a11y.usecolorfilter true\nsetparam windowmanager.a11y.keyboard.stickykeys true\nsetparam windowmanager.a11y.mouse.pointersize 48"
+        }
+      ]
+    },
+    {
+      "area": "App Management",
+      "title": "Automatic peer discovery for updates",
+      "what": "Devices in the same subnet now find each other automatically for Distributed Peer Updates. One device downloads an app while the others wait and then fetch it from that peer.",
+      "why": "Cuts WAN and UMS/App Portal traffic at branch sites when many devices update at once.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "System > Update > Distributed Peer Update Server = on\nSystem > Update > IGEL Discovery = on"
+        }
+      ]
+    },
+    {
+      "area": "Remote Management",
+      "title": "UMS-as-CA-Proxy certificates",
+      "what": "Devices can enroll TLS certificates via the UMS from an external CA, with configurable subject, SANs, key type and automatic renewal.",
+      "why": "Gives devices client certificates without SCEP/NDES on every endpoint, and renews them before they expire.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Security > Certificates > Certificate\n  Enrollment Protocol = igelums\n  Automatic Renewal = enabled"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# % = certificate slot\nsetparam system.security.certs.cert%.enrollment.proto igelums\nsetparam system.security.certs.cert%.enrollment.auto_renewal true"
+        }
+      ],
+      "note": "⚠ Requires a UMS version with the UMS-as-CA-Proxy feature (not specified in the changelog)."
+    },
+    {
+      "area": "WiFi / 802.1X",
+      "title": "WPA3 Enterprise 192-bit & server cert checks",
+      "what": "Adds WPA3 Enterprise B192 (GCMP-256, required PMF) and 802.1X server certificate matching by domain, domain suffix, subject or altSubjectName, including phase 2.",
+      "why": "Meets high-security Wi-Fi requirements and stops devices from handing credentials to rogue RADIUS servers.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Network > Wireless > Wi-Fi networks\n  Network authentication = WPA3 Enterprise B192"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "setparam network.interfaces.wirelesslan.device0.alt_ssid%.wpa.domain_match radius.example.com\n# Wired: network.interfaces.ethernet.device%.ieee8021x.*"
+        }
+      ]
+    },
+    {
+      "area": "Power",
+      "title": "EU ErP Lot 6 power defaults",
+      "what": "Implements EU Directive (EU) 2023/826. With \"Default\", new installs and factory preloads suspend or shut down after 20 minutes of inactivity.",
+      "why": "Saves energy and keeps devices compliant, but kiosk and always-on devices may need an explicit override.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "System > Power Options > System\n  System suspend/shutdown on inactivity = Default | After ... | Never\n  System suspend on inactivity (battery mode) = Default | ..."
+        },
+        {
+          "label": "Info",
+          "code": "# Registry: system.power_management.system_standby.ac / .dc\n# Warning shown if .ac is outside 1-20 minutes"
+        }
+      ]
+    }
+  ]
+}

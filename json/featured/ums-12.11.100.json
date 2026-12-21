@@ -1,0 +1,106 @@
+{
+  "id": "ums-12.11.100",
+  "product": "ums",
+  "version": "12.11.100",
+  "date": "2026-03-31",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-11-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.11.100",
+  "stack": [
+    "Tomcat 10.1.52",
+    "Azul Zulu 21.0.10+7"
+  ],
+  "tidbits": [
+    [
+      "🔍",
+      "Shadowing no longer locks the zoom level. Browser zoom works, and on multi-monitor devices you can scroll to every screen."
+    ],
+    [
+      "🪟",
+      "Fixed: the <b>JDBC Parameters</b> dialog in UMS Administrator hid behind other windows when you added a SQL Server data source."
+    ],
+    [
+      "📝",
+      "Fixed: the job wizard let you go to the next step without filling in the name and command fields."
+    ],
+    [
+      "⏳",
+      "Deprecation notice: support for Windows Server 2016, Ubuntu 20.04 and SQL Server 2016 ends with UMS <b>12.12.100</b> (Q3 2026)."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Security",
+      "title": "Unauthenticated file disclosure fixed",
+      "what": "An HTTPS endpoint in UMS disclosed multiple files without authentication. This release fixes it.",
+      "why": "This is the main reason to upgrade. Anyone who could reach the UMS port could read those files without logging in.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Fixed after upgrading to 12.11.100. No configuration needed."
+        }
+      ]
+    },
+    {
+      "area": "Web App · Automation",
+      "title": "Run jobs immediately",
+      "what": "Jobs can now be run immediately from the Web App, using a new button in the Job details header.",
+      "why": "You no longer need to wait for a schedule or use the Java console to run a one-off job.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Automation > select job > Job details header > execute button"
+        }
+      ],
+      "note": "⚠ The notes do not give the button's exact label or the full menu path."
+    },
+    {
+      "area": "UMS common",
+      "title": "PostgreSQL 16, 17 and 18",
+      "what": "UMS now supports PostgreSQL 16, 17 and 18 as its backend database. The supported range is now PostgreSQL 11 to 18.",
+      "why": "You can run UMS on current PostgreSQL releases instead of staying on 15.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Supported DBMS: PostgreSQL 11 - 18\n# Amazon Aurora PostgreSQL remains compatible with 11 - 15 only"
+        }
+      ]
+    },
+    {
+      "area": "App Proxy",
+      "title": "UMS is the App update proxy by default",
+      "what": "On new installations, UMS is used as the App update proxy by default.",
+      "why": "New installs cache app updates on UMS, so devices do not each download them from the App Portal and less WAN bandwidth is used.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Default on new installations of 12.11.100\n# Existing installations: the notes do not mention a change"
+        }
+      ]
+    },
+    {
+      "area": "Web App · Login",
+      "title": "Turn off “Stay logged in for 30 days”",
+      "what": "A new option disables the “Stay logged in for 30 days” feature.",
+      "why": "This helps when security policy does not allow long-lived Web App sessions, for example on shared admin workstations.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "User Management > Settings > Login Options"
+        }
+      ]
+    },
+    {
+      "area": "Web App · User Management",
+      "title": "Administrative permissions in the Web App",
+      "what": "Administrative permissions (the Administration tree in the UMS Console) can now be set for users and groups in the UMS Web App.",
+      "why": "You can manage more permissions in the Web App without opening the Java console.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "User Management > select user or group > administrative permissions"
+        }
+      ],
+      "note": "⚠ The notes do not give the exact path beyond User Management."
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "ums-12.10.100",
+  "product": "ums",
+  "version": "12.10.100",
+  "date": "2026-01-15",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-10-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.10.100",
+  "stack": [
+    "Tomcat 10.1.48",
+    "Azul Zulu 21.0.8+9",
+    "Elasticsearch 8.19.5"
+  ],
+  "tidbits": [
+    [
+      "🏷️",
+      "The Web App section <b>Network</b> is now called <b>System</b>, with two parts: Infrastructure and Licenses."
+    ],
+    [
+      "📅",
+      "Fixed: a UMS license already showed as expired on its expiration date."
+    ],
+    [
+      "🔠",
+      "AD logon is now case-insensitive. Before, users who logged on with a different letter case saw no permissions."
+    ],
+    [
+      "👥",
+      "Search does not support users who are members of more than 50 AD groups."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Web App · Automation",
+      "title": "Jobs in the Web App",
+      "what": "Jobs are now available in the UMS Web App.",
+      "why": "Scheduled device commands are one more task you no longer need the Java console for.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Automation > Jobs"
+        }
+      ],
+      "note": "⚠ The notes give the Automation area only. The 'Jobs' sub-entry is assumed."
+    },
+    {
+      "area": "Web App · System",
+      "title": "License management in the Web App",
+      "what": "You can now manage UMS licenses, device packs and Automatic Deployment in the Web App. You can also check and export the main UMS ID.",
+      "why": "Licensing can be done in the browser, and exporting the UMS ID makes license requests easier.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "System > Licenses"
+        }
+      ]
+    },
+    {
+      "area": "Web App · User Management",
+      "title": "Permissions on object directories",
+      "what": "Permissions can now be managed for object directories, including devices, profiles, priority profiles, CICs, files and jobs.",
+      "why": "Folder-level delegation, for example per site or team, can be set up in the Web App.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "User Management > permissions for object directories"
+        }
+      ],
+      "note": "⚠ The notes do not give the exact menu path beyond User Management."
+    },
+    {
+      "area": "Installer",
+      "title": "Java 21 and Elasticsearch 8",
+      "what": "Both installers update Azul Zulu JDK from 17.0.15+6 to 21.0.8+9, Elasticsearch from 7.17.27 to 8.19.5, and Tomcat to 10.1.48.",
+      "why": "This is a major update to the bundled platform. Plan for re-indexing time, because the notes say search may take some time to become available after server startup or a re-index.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Bundled with the 12.10.100 installer (Windows and Linux)"
+        }
+      ]
+    },
+    {
+      "area": "Administrator application",
+      "title": "Admin CLI: encrypt and encode",
+      "what": "New UMS Admin CLI commands: <code>enc encrypt -p</code> to encrypt a value and <code>enc encode -f</code> to encode a file, for example a .ksbak keystore backup.",
+      "why": "These are useful for scripting and automation that need encrypted or encoded values.",
+      "enable": [
+        {
+          "label": "Tool",
+          "code": "enc encrypt -p \"testExample\"\nenc encode -f \"/home/IGEL/test.user/Downloads/test/test.ksbak\""
+        }
+      ],
+      "note": "⚠ The notes do not name the CLI executable or its path. The examples are copied from the notes."
+    },
+    {
+      "area": "Admin tasks · ICG",
+      "title": "License deployment task and ED25519 for ICG",
+      "what": "A new administrative task deploys or exchanges device licenses. ICG remote installations now support ED25519 keys.",
+      "why": "License rollouts can be scheduled, and ICG hosts that only accept modern SSH keys can now be installed remotely.",
+      "enable": [
+        {
+          "label": "UMS",
+          "code": "Administrative tasks > device license deployment / exchange"
+        }
+      ],
+      "note": "⚠ The notes do not give the task's exact name or menu path."
+    }
+  ]
+}

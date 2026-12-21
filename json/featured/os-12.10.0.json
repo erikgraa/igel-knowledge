@@ -1,0 +1,124 @@
+{
+  "id": "os-12.10.0",
+  "product": "os",
+  "version": "12.10.0",
+  "date": "2026-07-31",
+  "source": "https://app.igel.com/api/application/base_system/12.10.0/app.json",
+  "sourceLabel": "IGEL App Portal changelog (Base System 12.10.0)",
+  "stack": [
+    "Base System 12.10.0",
+    "OpenSSL 1.1 removed",
+    "Surface Pro 10 supported"
+  ],
+  "tidbits": [
+    [
+      "🔗",
+      "Pairs with UMS 12.14: OS 12.10.0 adds <b>BC&amp;DR Emergency Mode</b>, and UMS 12.14.100 logs every Emergency Mode action in Unified Logging."
+    ],
+    [
+      "🧯",
+      "Legacy, unused OpenSSL 1.1 binaries and obsolete certs in <code>/wfs/client-certs</code> are gone."
+    ],
+    [
+      "💻",
+      "Microsoft Surface Pro 10 is now officially supported. 12.9.0 quietly shipped its kernel modules ahead of time."
+    ],
+    [
+      "⌨️",
+      "On the Lenovo L13 2-in-1 Gen 6, <kbd>Ctrl</kbd>+<kbd>F12</kbd> jumps to the browser URL bar."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Audio",
+      "title": "Rule-based default audio device",
+      "what": "Define prioritized rules by class (HDMI/DisplayPort, Speakers, Headphones, Microphone…) or by specific card/port. The highest-priority rule matching a connected device wins, and rules re-apply whenever devices are added or removed.",
+      "why": "Hot-desking users plug into different docks and headsets all day. The right speaker and mic are now picked automatically, which cuts “I can’t hear you” tickets.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Devices > Audio > Options > default output/input rules\n  Priority, Type [Class|Device], Class, Card, Port, Profile"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# List available input/output devices\nigel-default-sound-setter --list\n\n# Registry keys (% = rule instance)\nuserinterface.sound.default_output.rules%.priority\nuserinterface.sound.default_output.rules%.class\nuserinterface.sound.default_input.rules%.class"
+        }
+      ]
+    },
+    {
+      "area": "Network",
+      "title": "Network bonding in the setup",
+      "what": "New setup panels for bonding groups: mode, LACP rate, MII/ARP link monitoring, ARP targets, up/down delays and transmit hash policy, with Ethernet interfaces assigned to a bond and an optional primary.",
+      "why": "Redundant uplinks for kiosks, control rooms and trading floors, where a single cable pull must not drop the session.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Network > LAN Interfaces > Bonding groups > Group N\n  Bond mode, LACP rate, Bond link monitoring, ARP targets\nNetwork > LAN Interfaces > Ethernet > Interface N\n  Bonding group, This is the primary device in the bond"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# Registry keys (% = instance)\nnetwork.interfaces.bonding.bond%.mode\nnetwork.interfaces.bonding.bond%.lacp_rate\nnetwork.interfaces.ethernet.device%.bond_index\nnetwork.interfaces.ethernet.device%.bond_primary"
+        }
+      ]
+    },
+    {
+      "area": "App Management",
+      "title": "Disable default repositories",
+      "what": "One switch disables all repositories with priority 110 or lower, the built-in repositories, and repositories provided by the UMS acting as update proxy.",
+      "why": "This gives you strict control of where apps and updates come from, which suits air-gapped and regulated fleets.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "System > Update > Disable default repositories = enabled"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# registry key, bool (default: disabled)\nsetparam update.disable_default_repos true"
+        }
+      ],
+      "note": "Settings changed locally are overwritten by UMS-assigned profiles on managed devices."
+    },
+    {
+      "area": "Smartcard",
+      "title": "Windows Server 2025 PKINIT & GPG smartcards",
+      "what": "A parameter for the Kerberos PKINIT PAChecksum2 extension, which must be on for Windows Server 2025 and later domain controllers. Also new: the components to use smartcards with GPG (scdaemon, pinentry).",
+      "why": "Smartcard logon keeps working as domain controllers move to Windows Server 2025.",
+      "enable": [
+        {
+          "label": "IGEL OS shell",
+          "code": "# default: true\nsetparam auth.krb5.realms.pkinit.pkinit_send_pachecksum2 true\n\n# GPG smartcard\nsystem.security.gpg.pinentry-program   # /bin/pinentry-qt (default)\nsystem.security.gpg.scdaemon.pcsc-shared  # true (default)"
+        }
+      ]
+    },
+    {
+      "area": "Bluetooth",
+      "title": "Bluetooth allow list by Manufacturer ID or Service UUID",
+      "what": "Bluetooth Access Control filters can now match a Manufacturer ID (e.g. 0x004c) or 128-bit Service UUIDs, on top of Class-of-Device rules from 12.9.0.",
+      "why": "Allow the exact headset model your org bought and block everything else.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Devices > Bluetooth > Access Control > Manufacturer ID / Service UUIDs"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "devices.bluetooth.access_control.cod_filter%.manufacturer_key\ndevices.bluetooth.access_control.cod_filter%.service_uuids"
+        }
+      ]
+    }
+  ],
+  "historyUpdates": [
+    {
+      "deck": "os-12.9.0",
+      "slide": "Bluetooth Access Control",
+      "change": "Enhanced",
+      "detail": "Rules gained Manufacturer ID and Service UUID filters in addition to device class."
+    },
+    {
+      "deck": "os-12.5.0",
+      "slide": "Pair input devices when no keyboard or mouse is detected",
+      "change": "Enhanced",
+      "detail": "The allow list also accepts Manufacturer ID or Service UUID criteria."
+    }
+  ]
+}

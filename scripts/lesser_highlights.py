@@ -8,6 +8,7 @@ from urllib.error import URLError
 from urllib.parse import urljoin
 
 from curate_slides import APPS, ROOT, get, load_json
+from deck import load_featured
 from issues import Article
 from release_ids import os_release
 from update_data import UMS_PAGE
@@ -190,7 +191,7 @@ def ums_highlights(version, slides):
 
 def main():
     apps = {a["version"]: a["package"]["app"] for a in json.loads(get(APPS)) if a.get("name") == "base_system"}
-    decks = {f["id"]: f["slides"] for f in load_json(ROOT / "json" / "featured.json")}
+    decks = {f["id"]: f["slides"] for f in load_featured()}
     targets = [(os_release(r)["id"], r["v"]) for r in load_json(ROOT / "json" / "os-dates.json")]
     builds = [version for _, version in targets]
     targets += [("ums-" + r["v"], r["v"]) for r in load_json(ROOT / "json" / "ums-dates.json")]

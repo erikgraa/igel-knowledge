@@ -1,0 +1,123 @@
+{
+  "id": "os-12.9.0",
+  "upgradeNotes": [
+    "Check boot compatibility before rolling back. With Secure Boot enabled, a device may not boot if the older shim signature in 12.6.1 PR1 or earlier has been revoked."
+  ],
+  "product": "os",
+  "version": "12.9.0",
+  "date": "2026-06-08",
+  "source": "https://app.igel.com/api/application/base_system/12.9.0/app.json",
+  "sourceLabel": "IGEL App Portal changelog (Base System 12.9.0)",
+  "stack": [
+    "Base System 12.9.0",
+    "shim signed MS 2011 + 2023"
+  ],
+  "tidbits": [
+    [
+      "📅",
+      "12.9.0 landed three days before 12.8.2 <b>LTS</b>. From here the 12.8.x line continues as the long-term-support track (12.8.3, 12.8.4 LTS)."
+    ],
+    [
+      "⠿",
+      "Braille displays now work with the Orca screen reader."
+    ],
+    [
+      "🪪",
+      "Smartcard removal can now do <i>nothing</i>, in addition to log out and lock."
+    ],
+    [
+      "🔢",
+      "Version naming trivia: OS 12 started as <code>12.01.100</code>-style and switched to <code>12.2.0</code> semver in Sep 2023, while UMS kept <code>12.xx.yyy</code>."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Secure Boot",
+      "title": "Dual-signed shim bootloader",
+      "what": "The shim is now signed with both the Microsoft 2011 and 2023 UEFI CA certificates.",
+      "why": "The Microsoft 2011 Secure Boot certificates start expiring in June 2026. Dual signing keeps devices booting on old and new firmware alike, which makes this the most important upgrade reason in the release.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# No configuration. Update the Base System to 12.9.0 or later.\n# Watch for: downgrades below 12.7.0 and revoked older shims (see Known Issues)."
+        }
+      ]
+    },
+    {
+      "area": "Bluetooth",
+      "title": "Bluetooth Access Control",
+      "what": "Allow-list rules by Major/Minor Class of Device. Only matching devices can pair and connect, and previously paired devices that no longer match are unpaired automatically.",
+      "why": "Stops data-exfiltration and keystroke-injection risks from random Bluetooth peripherals.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Devices > Bluetooth > Access Control\n  Enable Bluetooth Access Control = enabled\n  Class of Device Whitelist = <rules>"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "setparam devices.bluetooth.access_control.enabled true"
+        }
+      ]
+    },
+    {
+      "area": "WiFi",
+      "title": "Only managed Wi-Fi networks",
+      "what": "The Wi-Fi tray app can show only managed SSIDs, so users can’t join unmanaged networks.",
+      "why": "Keeps endpoints off hotel/café Wi-Fi and rogue hotspots in kiosk and frontline scenarios.",
+      "enable": [
+        {
+          "label": "IGEL OS shell",
+          "code": "setparam network.interfaces.wirelesslan.device0.show_only_managed_ssids true"
+        }
+      ]
+    },
+    {
+      "area": "OSC Installer",
+      "title": "modify_osc_image: build your own installer",
+      "what": "A new tool to customize OSC installation images by preinstalling apps, certificates and settings, enabling unattended installs, and choosing reboot or shutdown afterwards.",
+      "why": "Zero-touch mass rollouts: image a pallet of devices that come up already configured.",
+      "enable": [
+        {
+          "label": "Tool",
+          "code": "modify_osc_image   # see the tool's help for options\n# Caution: an OSC install overwrites existing OS and data partitions"
+        }
+      ]
+    },
+    {
+      "area": "Smartcard",
+      "title": "Smartcard username hint",
+      "what": "AD/Kerberos smartcard logon can take a username hint, so one card can log in to accounts other than the one in its certificate.",
+      "why": "Admins with separate privileged accounts can use one smartcard.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Security > Logon > Active Directory/Kerberos > Enable smartcard username hint"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "setparam auth.login.smartcard_userhint true\n# Removal action: log out (default) / lock device / no action\ngetparam auth.login.sc_removal_action"
+        }
+      ]
+    },
+    {
+      "area": "Remote Management",
+      "title": "Persona Profiles & HTTPS peer updates",
+      "what": "Initial support for UMS Persona Profiles, a SCEP “Challenge Password” for certificate enrollment via UMS as CA proxy, and HTTPS for Distributed Peer Update.",
+      "why": "Persona Profiles bring user-centric configuration, and peer-to-peer updates are now encrypted in transit.",
+      "enable": [
+        {
+          "label": "UMS",
+          "code": "Assign a Persona Profile in the UMS Web App (requires a UMS version with Persona Profiles)"
+        }
+      ]
+    }
+  ],
+  "historyUpdates": [
+    {
+      "deck": "os-12.5.0",
+      "slide": "Pair input devices when no keyboard or mouse is detected",
+      "change": "Enhanced",
+      "detail": "Optional Bluetooth Access Control restricts which devices may pair or connect, using device-class rules."
+    }
+  ]
+}

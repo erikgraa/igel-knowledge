@@ -1,0 +1,120 @@
+{
+  "id": "ums-12.12.100",
+  "upgradeNotes": [
+    "Back up the UMS database before updating to 12.12.100."
+  ],
+  "product": "ums",
+  "version": "12.12.100",
+  "date": "2026-06-10",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-12-100",
+  "sourceLabel": "IGEL KB: Notes for Release IGEL UMS 12.12.100",
+  "stack": [
+    "Tomcat 11.0.21",
+    "Azul Zulu 21.0.10+7",
+    "Spring Boot 4.0.5",
+    "Angular 21"
+  ],
+  "tidbits": [
+    [
+      "🚫",
+      "Fixed: folders protected by a veto showed up as deletable, and could actually be deleted."
+    ],
+    [
+      "🗑️",
+      "The “Used Mass-Deployment Keys” option was removed from the First Authentication Key filter because it is no longer used."
+    ],
+    [
+      "👥",
+      "A login notification now appears when a user’s resolved groups exceed <b>50</b>."
+    ],
+    [
+      "🔍",
+      "Shadowing can switch between automatic window fit and browser-controlled zoom/navigation."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Configuration",
+      "title": "Persona Profiles",
+      "what": "New Persona Profiles are mapped to IdP roles and let administrators configure a granular desktop for each persona.",
+      "why": "Configuration follows the user’s role, not only the device or folder.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "System > Settings > UMS Features > enable Persona Profiles"
+        }
+      ]
+    },
+    {
+      "area": "Security",
+      "title": "Stronger password hashing",
+      "what": "Passwords of local UMS users are hashed with a more secure algorithm and re-hashed at each user’s next successful login. A new flag can also force BCrypt instead of SHA512 for OS 12 device settings.",
+      "why": "Stored credentials are harder to crack. IGEL says to back up the database before updating.",
+      "enable": [
+        {
+          "label": "Warning",
+          "code": "# Back up the UMS database before updating to 12.12.100\n# Local user passwords are re-hashed on next login"
+        }
+      ],
+      "note": "⚠ The notes don’t name the BCrypt configuration flag or where to set it."
+    },
+    {
+      "area": "Automation",
+      "title": "Administrative Tasks & Default Directory Rules in the Web App",
+      "what": "Administrative Tasks and Default Directory Rules can now be configured in the Web App, in the new Automation section.",
+      "why": "Two more jobs that no longer need the Java console.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Automation > Administrative Tasks\nAutomation > Default Directory Rules"
+        }
+      ]
+    },
+    {
+      "area": "Certificates",
+      "title": "SCEP for UMS as CA Proxy",
+      "what": "UMS as CA Proxy supports SCEP certificate authorities. Devices need base_system 12.9.0 or later.",
+      "why": "Devices can enroll certificates from an existing SCEP-based PKI through UMS.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "Devices > CA Proxy > SCEP"
+        }
+      ],
+      "note": "⚠ The notes list this under Devices but give no exact menu path to CA Proxy."
+    },
+    {
+      "area": "Cloud IdP / SSO",
+      "title": "Configurable “Stay logged in”",
+      "what": "The “Remember Me” option can be turned on or off, and the “Stay logged in” session can last 1–90 days.",
+      "why": "Admins can match session length to their security policy.",
+      "enable": [
+        {
+          "label": "Web App",
+          "code": "User Management Settings > “Stay logged in” duration (1–90 days)"
+        }
+      ],
+      "note": "⚠ The notes say “User Management Settings” without a full menu path."
+    },
+    {
+      "area": "Platform",
+      "title": "Tomcat 11 and Oracle 19c",
+      "what": "The installers move Apache Tomcat from 10.1.52 to 11.0.21. Oracle 19c (with Cluster Support) is now a supported backend database.",
+      "why": "A major Tomcat version jump, so test any customized Tomcat setup before upgrading.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "# Bundled by the Windows and Linux installers in 12.12.100"
+        }
+      ]
+    }
+  ],
+  "historyUpdates": [
+    {
+      "deck": "ums-12.09.100",
+      "slide": "UMS proxies client certificate requests over EST",
+      "change": "Enhanced",
+      "detail": "UMS also supports SCEP certificate authorities. For SCEP, devices require IGEL OS base system 12.9.0 or later."
+    }
+  ]
+}

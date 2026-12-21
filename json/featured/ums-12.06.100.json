@@ -1,0 +1,43 @@
+{
+  "id": "ums-12.06.100",
+  "product": "ums",
+  "version": "12.06.100",
+  "date": "2024-10-24",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-06-100",
+  "sourceLabel": "IGEL UMS 12.06.100 release notes",
+  "stack": [
+    "UMS 12.06.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The release added support for Oracle Database 21."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Automation",
+      "title": "Clean up expired or duplicate licenses",
+      "what": "A new administrative task cleans up expired licenses, duplicates, or both.",
+      "why": "Administrators can target stale registrations without manually reviewing every license.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "UMS Administration > Global Configuration > Administrative Tasks"
+        }
+      ]
+    },
+    {
+      "area": "Security",
+      "title": "SSH key authentication for Cloud Gateway maintenance",
+      "what": "UMS can authenticate with an SSH key for ICG installation, updates, restarts and other maintenance.",
+      "why": "Administrators can use key-based authentication for these remote operations.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Also supported for uninstall and keystore updates."
+        }
+      ]
+    }
+  ]
+}
