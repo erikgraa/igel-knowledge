@@ -38,7 +38,7 @@ The [refresh workflow](.github/workflows/pages.yml) checks OS and UMS releases a
 
 Daily refresh also selects up to five lesser highlights per OS/UMS build from its own App Portal changelog or version-specific KB notes. If IGEL lists no change bullets, a **Bundled component** entry can report a package version changed since IGEL's named baseline; it does not imply a fix. The release API exposes these as `lesserHighlights: [{text, area, source}]`, separate from curated slideshow titles in `highlights`.
 
-On Mondays at 05:17 UTC, the workflow revisits version-specific [OS](https://app.igel.com/), [UMS](https://kb.igel.com/en/universal-management-suite/current/ums-release-notes) and [Gateway](https://kb.igel.com/en/igel-cloud-gateway/current/icg-release-notes) notes. It reuses unchanged enrichment, retains earlier observations and refreshes CVE ratings and UMS compatibility. **First seen** means first observed by the index, not when a bug began. The separate [slide workflow](.github/workflows/draft-slides.yml) requests drafts for review at 06:00 UTC on Mondays.
+Every day at 05:17 UTC, the workflow also revisits version-specific [OS](https://app.igel.com/), [UMS](https://kb.igel.com/en/universal-management-suite/current/ums-release-notes) and [Gateway](https://kb.igel.com/en/igel-cloud-gateway/12.15/icg-release-notes) notes. It reuses unchanged enrichment, retains earlier observations and refreshes NVD CVE ratings, CISA known-exploited CVE matches and UMS compatibility. Manual dispatch runs the same refresh; push and pull-request builds do not fetch this enrichment. **First seen** means first observed by the index, not when a bug began. The separate [slide workflow](.github/workflows/draft-slides.yml) requests drafts for review at 06:00 UTC on Fridays.
 
 <details>
 <summary>Maintainer setup and releases</summary>
@@ -64,7 +64,7 @@ Before committing, run `python scripts/build.py --offline` and `python -m unitte
 
 `site/data.js`, `site/feed.json`, `site/feed.xml`, and `site/api/{featured,releases,os,ums,latest,support}.json` are ignored build outputs, not committed snapshots. Consumers of the old repository-only `json/featured.json` should use `deck.load_featured()` or build and read `site/api/featured.json`; deployed API URLs and shapes remain unchanged. Local serving and automation must build first.
 
-The four `site/api/` files `issues.json`, `advisories.json`, `security-highlights.json` and `ums-environments.json` remain tracked: they are durable enrichment inputs, not derived slideshow assets. Refresh jobs commit these and `json/` inputs only. Pages and the `latest` container receive the same complete built-site artifact; tagged images rebuild from committed sources with the cached lifecycle policy.
+The four `site/api/` files `issues.json`, `advisories.json`, `security-highlights.json` and `ums-environments.json` remain tracked: they are durable enrichment inputs, not derived slideshow assets. Refresh jobs commit these and `json/` inputs directly to `main` and deploy automatically, without daily PRs or review steps. Weekly curated slideshow PRs remain separate. Pages and the `latest` container receive the same complete built-site artifact; tagged images rebuild from committed sources with the cached lifecycle policy.
 
 Use **GitHub Actions** as the Pages source and allow workflows to write contents and issues. Point the custom domain at `erikgraa.github.io` and enable HTTPS. For another host, set `SITE_URL` when building. Make the GHCR package public after its first push.
 
