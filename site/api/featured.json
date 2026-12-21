@@ -851,6 +851,128 @@
     ]
   },
   {
+    "id": "ums-12.16.100",
+    "upgradeNotes": [
+      "Before upgrading UMS, ensure your reverse proxy uses HTTP/1.1 for WebSocket connections to UMS. HTTP/1.0 WebSocket upgrades are no longer supported and device connectivity may be affected.",
+      "The new local PostgreSQL database does not support Windows Server 2019 or Red Hat Linux 7. Upgrades keep the existing embedded Derby database."
+    ],
+    "product": "ums",
+    "version": "12.16.100",
+    "date": "2026-12-16",
+    "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-16-100",
+    "sourceLabel": "IGEL KB: IGEL UMS 12.16.100 release notes",
+    "stack": [
+      "Apache Tomcat 11.0.29",
+      "Elasticsearch 8.19.23",
+      "Azul Zulu JRE 21.0.13.1+2",
+      "Microsoft Visual C++ Redistributable (x64) 14.52"
+    ],
+    "tidbits": [
+      [
+        "☁️",
+        "The Linux installer adds support for <b>Amazon Linux 2023</b>."
+      ],
+      [
+        "🔑",
+        "SSO login adds support for <b>ADFS</b> as an identity provider."
+      ],
+      [
+        "🗄️",
+        "UMS data sources can connect to Oracle using a <b>TNS alias or service name</b>."
+      ],
+      [
+        "🔎",
+        "Advanced Search can assign or detach apps and filter by <b>device online state</b>."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "UMS common",
+        "title": "Local PostgreSQL replaces embedded Derby",
+        "what": "A new local PostgreSQL database replaces the legacy embedded Derby database for new installations when selected. Upgrades keep the embedded database; administrators can set up the local database through the UMS administrator application.",
+        "why": "Administrators can plan a move from Derby, whose regular support has expired, using IGEL's migration guide.",
+        "enable": [
+          {
+            "label": "Warning",
+            "code": "The new local database does not support Windows Server 2019 or Red Hat Linux 7."
+          },
+          {
+            "label": "Warning",
+            "code": "Before upgrading, ensure the reverse proxy uses HTTP/1.1 for WebSocket connections to UMS; HTTP/1.0 WebSocket upgrades are no longer supported."
+          },
+          {
+            "label": "Info",
+            "code": "Select the local database for a new installation, or set it up through the UMS administrator application after upgrading."
+          }
+        ]
+      },
+      {
+        "area": "IMI",
+        "title": "New management interface with personal access tokens",
+        "what": "A new IMI interface uses personal access tokens for authentication at a new endpoint.",
+        "why": "Administrators can use the new authentication method for management integrations.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "See the IGEL knowledge base for API documentation."
+          }
+        ]
+      },
+      {
+        "area": "Automation",
+        "title": "Schedule reboots and shutdowns for idle devices",
+        "what": "Reboot and shutdown jobs can run when targeted devices are idle. In the Web App, administrators can schedule idle reboots with an execution window; devices without idle reboot support restart immediately.",
+        "why": "Administrators can schedule restarts around idle periods while accounting for devices that cannot wait.",
+        "enable": [
+          {
+            "label": "Warning",
+            "code": "Idle reboot and shutdown jobs require IGEL OS 12.11.0 PR1 or newer."
+          }
+        ]
+      },
+      {
+        "area": "Apps",
+        "title": "Control app cleanup and track binary availability",
+        "what": "Administrative tasks can configure app binary retention and cleanup schedules, and binary availability is displayed per UMS server, including local cache and Distributed App Repository WebDAV servers. The Web App can also show and manually synchronize app versions across connected servers and repositories.",
+        "why": "Administrators can manage stored binaries and spot replication inconsistencies across instances.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Set a minimum retention period, cleanup frequency or time window, or temporarily disable cleanup."
+          },
+          {
+            "label": "Web App",
+            "code": "View and manually synchronize app versions across connected servers and app repositories."
+          }
+        ]
+      },
+      {
+        "area": "Configuration",
+        "title": "Password template keys and credential sets",
+        "what": "Password template keys and pre-configurable credential sets support password parameterization and credential reuse across profiles. Template keys are now fully manageable in the UMS Web App.",
+        "why": "Administrators can reuse credentials across profiles and manage template keys in the browser.",
+        "enable": [
+          {
+            "label": "Web App",
+            "code": "Manage template keys in the UMS Web App."
+          }
+        ]
+      },
+      {
+        "area": "UMS common",
+        "title": "Use a managed service account for SQL Server",
+        "what": "UMS Server can authenticate to Microsoft SQL Server and SQL Server clusters on Windows using a group Managed Service Account (gMSA).",
+        "why": "Active Directory manages the account password, so separate SQL credentials need not be stored in UMS.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Use a group Managed Service Account for Microsoft SQL Server authentication on Windows."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ums-12.15.100",
     "upgradeNotes": [
       "Check Windows Server 2019 support with IGEL before updating: the removal note and the supported-environment list for 12.15.100 disagree."
@@ -1193,6 +1315,13 @@
             "label": "Web App",
             "code": "Automation > Administrative Tasks\nAutomation > Default Directory Rules"
           }
+        ],
+        "history": [
+          {
+            "release": "ums-12.16.100",
+            "change": "Enhanced",
+            "detail": "The Web App adds App Cleanup tasks and automatic reboot after administrative tasks that assign or detach objects."
+          }
         ]
       },
       {
@@ -1383,7 +1512,14 @@
             "code": "Automation > Jobs"
           }
         ],
-        "note": "⚠ The notes give the Automation area only. The 'Jobs' sub-entry is assumed."
+        "note": "⚠ The notes give the Automation area only. The 'Jobs' sub-entry is assumed.",
+        "history": [
+          {
+            "release": "ums-12.16.100",
+            "change": "Enhanced",
+            "detail": "Reboots can be scheduled for idle periods with an execution window; devices without idle reboot support restart immediately."
+          }
+        ]
       },
       {
         "area": "Web App · System",
@@ -1535,6 +1671,13 @@
             "label": "Info",
             "code": "Applies to the UMS Console and Web App."
           }
+        ],
+        "history": [
+          {
+            "release": "ums-12.16.100",
+            "change": "Enhanced",
+            "detail": "SSO login adds support for ADFS as an identity provider."
+          }
         ]
       },
       {
@@ -1685,6 +1828,13 @@
           {
             "label": "Info",
             "code": "See the IMI reference for endpoint syntax."
+          }
+        ],
+        "history": [
+          {
+            "release": "ums-12.16.100",
+            "change": "Enhanced",
+            "detail": "Template keys are fully manageable in the UMS Web App, and password template keys and pre-configurable credential sets are supported."
           }
         ]
       }
@@ -2039,6 +2189,88 @@
           {
             "label": "Info",
             "code": "The release also updates Azul Zulu JRE to 21.0.10+7."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "icg-12.11.100",
+    "product": "icg",
+    "version": "12.11.100",
+    "date": "2026-03-31",
+    "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-11-100",
+    "sourceLabel": "IGEL KB: IGEL Cloud Gateway 12.11.100 release notes",
+    "stack": [
+      "Spring Boot 3.5.10",
+      "Tomcat 10.1.50",
+      "Azul Zulu JRE 21.0.10"
+    ],
+    "tidbits": [
+      [
+        "🐧",
+        "The supported environment includes <b>Debian 11 and 12</b> and <b>Ubuntu 20.04, 22.04 and 24.04</b>."
+      ],
+      [
+        "☁️",
+        "The supported environment also includes <b>Amazon Linux v2</b>."
+      ]
+    ],
+    "slides": [
+      {
+        "area": "Platform",
+        "title": "Spring Boot and embedded Tomcat updated",
+        "history": [
+          {
+            "release": "icg-12.13.100",
+            "change": "Enhanced",
+            "detail": "Apache Tomcat updated to 11.0.22 in ICG 12.13.100."
+          }
+        ],
+        "what": "IGEL updated Spring Boot to 3.5.10, with embedded Tomcat 10.1.50.",
+        "why": "Administrators can use these versions when maintaining a Gateway component inventory.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Spring Boot 3.5.10 includes embedded Tomcat 10.1.50."
+          }
+        ]
+      },
+      {
+        "area": "Platform",
+        "title": "Azul Zulu JRE updated",
+        "history": [
+          {
+            "release": "icg-12.13.100",
+            "change": "Enhanced",
+            "detail": "Azul Zulu JRE updated to 21.0.11+10 in ICG 12.13.100."
+          }
+        ],
+        "what": "IGEL updated Azul Zulu JRE from 21.0.8 to 21.0.10.",
+        "why": "Administrators can identify the runtime version included with this Gateway release.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Azul Zulu JRE: 21.0.8 → 21.0.10."
+          }
+        ]
+      },
+      {
+        "area": "Supported environment",
+        "title": "Ubuntu 20.04 support notice",
+        "history": [
+          {
+            "release": "icg-12.13.100",
+            "change": "Removed",
+            "detail": "ICG 12.13.100 explicitly removes Ubuntu 20.04 from supported host environments."
+          }
+        ],
+        "what": "Ubuntu 20.04 is listed in the supported environment, but its regular support has expired. IGEL says support will end starting with ICG 12.12.100 in Q3 2026.",
+        "why": "Administrators using Ubuntu 20.04 can plan for the stated support change.",
+        "enable": [
+          {
+            "label": "Info",
+            "code": "Ubuntu 20.04 is listed for this release; the notes announce the end of support starting with ICG 12.12.100 in Q3 2026."
           }
         ]
       }
