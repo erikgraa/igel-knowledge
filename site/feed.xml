@@ -6,7 +6,23 @@
   <atom:link href="https://igel.graa.dev/feed.xml" rel="self" type="application/rss+xml"/>
   <description>New IGEL OS 12 and UMS 12 releases with feature highlights.</description>
   <generator>IGEL Knowledge 0.8.1</generator>
-  <lastBuildDate>Mon, 07 Dec 2026 06:32:53 +0000</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 15:24:12 +0000</lastBuildDate>
+  <item>
+    <title>IGEL UMS 12.16.100</title>
+    <link>https://igel.graa.dev/#ums-12.16.100</link>
+    <guid isPermaLink="false">ums-12.16.100</guid>
+    <category>IGEL UMS</category>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Highlights: Local PostgreSQL replaces embedded Derby; New management interface with personal access tokens; Schedule reboots and shutdowns for idle devices; Control app cleanup and track binary availability; Password template keys and credential sets; Use a managed service account for SQL Server</description>
+  </item>
+  <item>
+    <title>IGEL OS 12.11.0 PR 1</title>
+    <link>https://igel.graa.dev/timeline.html#os-12.11.0-pr1</link>
+    <guid isPermaLink="false">os-12.11.0-pr1</guid>
+    <category>IGEL OS</category>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    <description>IGEL OS 12.11.0 PR 1 released 2026-12-15.</description>
+  </item>
   <item>
     <title>IGEL OS 12.11.0</title>
     <link>https://igel.graa.dev/#os-12.11.0</link>
