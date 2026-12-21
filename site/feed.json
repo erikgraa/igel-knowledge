@@ -7,9 +7,9 @@
     {
       "id": "ums-12.16.100",
       "title": "IGEL UMS 12.16.100",
-      "url": "https://igel.graa.dev/timeline.html#ums-12.16.100",
+      "url": "https://igel.graa.dev/#ums-12.16.100",
       "external_url": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-16-100",
-      "content_text": "IGEL UMS 12.16.100 released 2026-12-16.",
+      "content_text": "Highlights: Local PostgreSQL replaces embedded Derby; New management interface with personal access tokens; Schedule reboots and shutdowns for idle devices; Control app cleanup and track binary availability; Password template keys and credential sets; Use a managed service account for SQL Server",
       "date_published": "2026-12-16T00:00:00Z",
       "tags": [
         "ums",
