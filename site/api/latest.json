@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T05:20:30Z",
+  "generated": "2026-12-21T06:29:06Z",
   "version": "0.8.1",
   "base": "https://igel.graa.dev/",
   "os": {
@@ -177,6 +177,15 @@
         "notIndexed": 0
       }
     },
+    "featured": true,
+    "highlights": [
+      "Local PostgreSQL replaces embedded Derby",
+      "New management interface with personal access tokens",
+      "Schedule reboots and shutdowns for idle devices",
+      "Control app cleanup and track binary availability",
+      "Password template keys and credential sets",
+      "Use a managed service account for SQL Server"
+    ],
     "latest": true,
     "latestLts": false,
     "documentedFixCount": 0,
@@ -187,7 +196,8 @@
     "urgency": {
       "level": "optional",
       "reasons": [
-        "Feature release; update if the new capabilities apply."
+        "Feature release; update if the new capabilities apply.",
+        "Review the build-specific upgrade and compatibility precautions."
       ]
     }
   }
