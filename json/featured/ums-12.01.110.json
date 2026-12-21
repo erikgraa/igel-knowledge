@@ -1,0 +1,47 @@
+{
+  "id": "ums-12.01.110",
+  "product": "ums",
+  "version": "12.01.110",
+  "date": "2023-04-18",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-01-110",
+  "sourceLabel": "IGEL UMS 12.01.110 release notes",
+  "stack": [
+    "UMS 12.01.110"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "In Windows HA server installations, installing the UMS Console became optional."
+    ],
+    [
+      "📜",
+      "The same IGEL article separately documents 12.01.100: OS 12 profiles were created and edited in the Web App, while assignment remained possible in the Console."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Remote Management",
+      "title": "Identify the connector serving an OS 12 device",
+      "what": "Advanced System Information and the Web App’s Connected to property identify the device connector. OS 12 devices also appear in the ICG connected devices list.",
+      "why": "Operators can tell how an endpoint reaches UMS.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Check the Connected to property on the OS 12 device."
+        }
+      ]
+    },
+    {
+      "area": "App Management",
+      "title": "Assign third-party apps through profiles",
+      "what": "Apps from external developers can be added to profiles and appear as implicit assignments.",
+      "why": "Administrators can see which apps a device receives through its profile.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Add the external app to a profile in the UMS Web App."
+        }
+      ]
+    }
+  ]
+}

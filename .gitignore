@@ -1,1 +1,12 @@
 __pycache__/
+
+# Aggregated by scripts/build.py; enrichment snapshots in site/api remain tracked.
+/site/data.js
+/site/feed.json
+/site/feed.xml
+/site/api/featured.json
+/site/api/releases.json
+/site/api/os.json
+/site/api/ums.json
+/site/api/latest.json
+/site/api/support.json

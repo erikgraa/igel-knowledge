@@ -1,0 +1,51 @@
+{
+  "id": "os-12.6.0",
+  "product": "os",
+  "version": "12.6.0",
+  "date": "2025-02-10",
+  "source": "https://app.igel.com/api/application/base_system/12.6.0/app.json",
+  "sourceLabel": "IGEL OS 12.6.0 release notes",
+  "stack": [
+    "Base System 12.6.0"
+  ],
+  "tidbits": [
+    [
+      "📦",
+      "IGEL added fwupd as the foundation for BIOS-related apps."
+    ],
+    [
+      "🖼️",
+      "A custom data partition can hold the images for a screensaver slideshow. Its size is configured with <code>custom_data_partition.size</code>."
+    ],
+    [
+      "📦",
+      "Removing an app also removes dependency apps when the apps that need them are gone."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "App management",
+      "title": "VNC Viewer moved out of the base system",
+      "what": "IGEL removed the bundled VNC Viewer accessory and offered Tiger VNC Viewer as a replacement app.",
+      "why": "An upgraded endpoint no longer gets the viewer from the base image. This was a packaging change, not the removal of VNC viewing altogether.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Replacement app: Tiger VNC Viewer"
+        }
+      ]
+    },
+    {
+      "area": "Login",
+      "title": "Zoom SSO without a full browser",
+      "what": "A secure mini browser handles URLs by default when no full browser is installed.",
+      "why": "The local Zoom app can complete its single sign-on flow on those endpoints.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Applies to the local Zoom app's SSO flow."
+        }
+      ]
+    }
+  ]
+}

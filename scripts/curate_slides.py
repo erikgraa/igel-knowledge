@@ -4,7 +4,8 @@
   python scripts/curate_slides.py --issue ums-12.13.100 > body.md       # issue body with the release notes
 
 Candidates are feature releases (kind "major") from site/api/releases.json without a deck in
-json/featured.json, newest first. The issue body embeds IGEL's release notes (IGEL OS: App Portal
+json/featured/<release-id>.json, newest first. Build the catalog with scripts/build.py first.
+The issue body embeds IGEL's release notes (IGEL OS: App Portal
 app.json changelog; UMS: the Readme attached to the KB release page), so the coding agent does not
 need network access to IGEL's sites, plus the deck rules. draft-slides.yml opens the issue and
 assigns it to Copilot, which writes the deck and opens a pull request.
@@ -13,10 +14,10 @@ import argparse, html, json, os, re, sys, urllib.error, urllib.parse, urllib.req
 from datetime import date, timedelta
 from pathlib import Path
 
-from deck import LABELS
+from deck import LABELS, load_featured
 
 ROOT = Path(__file__).resolve().parent.parent
-FEATURED = ROOT / "json" / "featured.json"
+FEATURED = ROOT / "json" / "featured"
 RELEASES = ROOT / "site" / "api" / "releases.json"
 APPS = "https://app.igel.com/api/applications"
 # GitHub caps issue bodies at 65,536 characters
@@ -39,7 +40,7 @@ def catalog():
 
 
 def candidates(since_days, limit):
-    featured = {d["id"] for d in load_json(FEATURED)}
+    featured = {d["id"] for d in load_featured(FEATURED)}
     cutoff = (date.today() - timedelta(days=since_days)).isoformat()
     rel = [r for r in catalog()
            if r["kind"] == "major" and r["id"] not in featured and r.get("date", "") >= cutoff]
@@ -88,7 +89,7 @@ def issue_body(r):
         source, label = r["url"], "release notes"
         notes_md = f"> ⚠ The release notes could not be fetched automatically ({e}). Use {r['url']}."
     example = "os-12.9.0" if r["product"] == "os" else "ums-12.14.100"
-    return f"""Write the featured slideshow for **{r['name']}** ({r['date']}) in `json/featured.json`.
+    return f"""Write the featured slideshow for **{r['name']}** ({r['date']}) as one object in `json/featured/{r['id']}.json`.
 
 **Fixed fields**
 ```json
@@ -97,9 +98,9 @@ def issue_body(r):
 ```
 
 **Rules**
-- Follow the format of the existing decks (e.g. `{example}`); `scripts/deck.py` is the schema. Keep the file order: IGEL OS first, newest first within a product.
+- Follow the format of the existing decks (e.g. `json/featured/{example}.json`); `scripts/deck.py` is the schema. The build orders decks by product and newest date.
 - Use **only** facts from the release notes below. Never invent settings, registry keys, menu paths, commands or API endpoints.
-- If these notes explicitly enhance, remove or replace an earlier highlight, append a `history` entry to that earlier slide with `release` (this release id), `change` (`Enhanced`, `Removed` or `Replaced`), and `detail` explaining the scope. Never infer removal or continued availability from silence.
+- If these notes explicitly enhance, remove or replace an earlier highlight, add a top-level `historyUpdates` entry in THIS release's file with `deck` (the earlier release id), `slide` (its exact slide title), `change` (`Enhanced`, `Removed` or `Replaced`), and `detail` explaining the scope. The build adds the public `history` entry to the earlier slide. Do not edit earlier decks. Never infer removal or continued availability from silence.
 - When the notes explicitly drop a supported host OS or database, include a highlight with area `Supported environment` naming the platform and version. Do not leave upgrade blockers only in tidbits.
 - Use the `Warning` snippet label for a required compatibility check or pre-upgrade precaution; keep general information labeled `Info`.
 - Add `upgradeNotes` only for upgrade, rollback or compatibility precautions explicitly documented for this release. Preserve the affected versions, hardware and other conditions. Do not infer a supported upgrade path.
@@ -108,7 +109,7 @@ def issue_body(r):
 - Add `"note": "⚠ …"` to any slide with a detail the notes don't state (e.g. an exact menu path).
 - `tidbits`: 2–4 `[emoji, html]` pairs with notable facts; only `<b>`, `<i>`, `<code>`, `<kbd>` tags. `stack`: bundled component versions named in the notes.
 - Write "IGEL" in uppercase; plain, concise English.
-- Run `python3 scripts/build.py` (it validates the deck) and commit `json/featured.json` and `site/`. If the build could not reach IGEL's lifecycle page, discard the change to `json/lifecycle.json`.
+- Run `python3 scripts/build.py --offline` and `python3 -m unittest discover -s scripts`. Commit only `json/featured/{r['id']}.json`, including any history updates. Do not commit generated `site/` assets, a shared deck list, or unrelated cache changes; CI builds the complete site for Pages and containers.
 
 {notes_md}
 """

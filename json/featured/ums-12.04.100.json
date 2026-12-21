@@ -1,0 +1,43 @@
+{
+  "id": "ums-12.04.100",
+  "product": "ums",
+  "version": "12.04.100",
+  "date": "2024-04-09",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-04-100",
+  "sourceLabel": "IGEL UMS 12.04.100 release notes",
+  "stack": [
+    "UMS 12.04.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "UMS gained support for Azure SQL Managed Instance with SQL login."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Certificates",
+      "title": "Manage web certificates from the CLI",
+      "what": "UMS Administrator CLI can import, renew, assign and export web certificates and certificate chains.",
+      "why": "Routine certificate maintenance does not require the graphical administrator application.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The CLI can assign a certificate to one server or to all UMS servers."
+        }
+      ]
+    },
+    {
+      "area": "Automation",
+      "title": "Use Advanced Searches as job targets",
+      "what": "Advanced Searches created in the Web App can be assigned to jobs and administrative tasks.",
+      "why": "An administrator can reuse an existing search when choosing targets.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Create the Advanced Search in the UMS Web App."
+        }
+      ]
+    }
+  ]
+}

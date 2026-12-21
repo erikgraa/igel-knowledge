@@ -1,0 +1,50 @@
+{
+  "id": "os-12.8.4",
+  "upgradeNotes": [
+    "Check boot compatibility before downgrading with Secure Boot enabled. If the shim signature in 12.6.1 PR1 or earlier has been revoked, the device may not boot."
+  ],
+  "product": "os",
+  "version": "12.8.4",
+  "date": "2026-09-29",
+  "source": "https://app.igel.com/api/application/base_system/12.8.4/app.json",
+  "sourceLabel": "IGEL OS 12.8.4 LTS release notes",
+  "stack": [
+    "Base System 12.8.4 LTS"
+  ],
+  "tidbits": [
+    [
+      "🖥️",
+      "This LTS build added device detection for the ClearCube CD7042/44."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Display",
+      "title": "Wake daisy-chained DisplayPort monitors",
+      "what": "A new setting can reinitialize a DisplayPort MST chain after resume.",
+      "why": "On affected LG monitors, the display can otherwise stay black after the device wakes.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "x.drivers.intel.dp_mst_teardown_quirk = True (default: Auto)"
+        }
+      ]
+    },
+    {
+      "area": "Smartcard",
+      "title": "Choose what happens when a smartcard is removed",
+      "what": "The smartcard removal setting now offers No action alongside log out and lock device.",
+      "why": "Administrators can keep an existing session open on card removal. Logging out remains the default.",
+      "enable": [
+        {
+          "label": "Profile (UMS)",
+          "code": "Security > Logon > Active Directory/Kerberos > Smartcard removal action\n# Options: Log out (default), Lock device, or No action (new in 12.8.4)"
+        },
+        {
+          "label": "IGEL OS shell",
+          "code": "# Check the current removal action on a device\ngetparam auth.login.sc_removal_action"
+        }
+      ]
+    }
+  ]
+}

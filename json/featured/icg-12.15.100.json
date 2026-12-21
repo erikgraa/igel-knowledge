@@ -1,0 +1,43 @@
+{
+  "id": "icg-12.15.100",
+  "product": "icg",
+  "version": "12.15.100",
+  "date": "2026-11-16",
+  "source": "https://kb.igel.com/en/igel-cloud-gateway/current/notes-for-release-icg-12-15-100",
+  "sourceLabel": "IGEL Cloud Gateway 12.15.100 release notes",
+  "stack": [
+    "Azul Zulu JRE 21.0.12.1+1"
+  ],
+  "tidbits": [
+    [
+      "☁️",
+      "The reason is conveyed in the WWW-Authenticate header."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Security",
+      "title": "Devices can distinguish two authentication failures",
+      "what": "ICG now includes a reason with HTTP 401 responses to device connection attempts.",
+      "why": "A device can distinguish lost registration from a temporary inability to authenticate, without unnecessarily releasing UMS information.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The reason is conveyed in the WWW-Authenticate header."
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "title": "Updated Gateway Java runtime",
+      "what": "IGEL updated the bundled Azul Zulu runtime from 21.0.12+8 to 21.0.12.1+1.",
+      "why": "The release notes identify the exact runtime for operators maintaining a Gateway software inventory.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Bundled runtime: Azul Zulu JRE 21.0.12.1+1."
+        }
+      ]
+    }
+  ]
+}

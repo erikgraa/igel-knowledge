@@ -1,0 +1,46 @@
+{
+  "id": "ums-12.05.100",
+  "upgradeNotes": [
+    "Restart existing Cloud Gateways after updating UMS from 12.4 or earlier to 12.5 or later. IGEL calls this out for both the Windows and Linux installers."
+  ],
+  "product": "ums",
+  "version": "12.05.100",
+  "date": "2024-07-15",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-05-100",
+  "sourceLabel": "IGEL UMS 12.05.100 release notes",
+  "stack": [
+    "UMS 12.05.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "SERIALNUMBER became a static template key for the device serial number."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Remote Management",
+      "title": "Restart a Cloud Gateway service from UMS",
+      "what": "A restart action was added to the ICG overview toolbar.",
+      "why": "The installer also flags a required ICG restart when moving from UMS 12.4 or lower to 12.5 or higher.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Use Restart ICG Service on the ICG overview toolbar."
+        }
+      ]
+    },
+    {
+      "area": "Automation",
+      "title": "Manage template keys through IMI",
+      "what": "The management interface added REST calls to read template keys and values, create keys and assign values.",
+      "why": "Template-key maintenance can be automated for devices and directories.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "See the IMI reference for endpoint syntax."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ums-12.09.100",
+  "product": "ums",
+  "version": "12.09.100",
+  "date": "2025-08-26",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-09-100",
+  "sourceLabel": "IGEL UMS 12.09.100 release notes",
+  "stack": [
+    "Apache Tomcat 10.1.43"
+  ],
+  "tidbits": [
+    [
+      "📂",
+      "Default Directory Rules gained a <b>Connected via Reverse Proxy</b> condition."
+    ],
+    [
+      "🌐",
+      "The UMS Console gained translations for the Cloud IdP “Authorization failed” message."
+    ],
+    [
+      "🧰",
+      "The license CLI takes a <code>.lic</code> file for registration; a separate <code>ums-license state</code> command reports license status."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Certificates",
+      "title": "UMS proxies client certificate requests over EST",
+      "what": "Devices can request client certificates through UMS. An external certificate authority signs them using EST.",
+      "why": "Devices can enroll through their management server rather than contacting the external authority directly.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Certificate request path: device → UMS CA proxy → external CA (EST)"
+        }
+      ]
+    },
+    {
+      "area": "Admin CLI",
+      "title": "Inspect and register licenses from the CLI",
+      "what": "UMS Admin CLI gained commands for license state and registration.",
+      "why": "Administrators can check licensing or register a license file without using the graphical interface.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "ums-license state\nums-license register -f=<path to .lic file>"
+        }
+      ]
+    }
+  ]
+}

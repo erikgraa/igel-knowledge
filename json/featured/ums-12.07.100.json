@@ -1,0 +1,43 @@
+{
+  "id": "ums-12.07.100",
+  "product": "ums",
+  "version": "12.07.100",
+  "date": "2025-03-06",
+  "source": "https://kb.igel.com/en/universal-management-suite/current/notes-for-release-igel-ums-12-07-100",
+  "sourceLabel": "IGEL UMS 12.07.100 release notes",
+  "stack": [
+    "UMS 12.07.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The UMS installer added a choice of service user for new installations."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Login",
+      "title": "Use UMS as an identity broker for OS 12",
+      "what": "Devices can log in to the company Active Directory via UMS even outside the corporate network.",
+      "why": "Remote endpoints can use the company directory without being on the internal network.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Requires IGEL OS 12.6.1 or later."
+        }
+      ]
+    },
+    {
+      "area": "Remote Management",
+      "title": "Manage virtual machines on IGEL devices",
+      "what": "UMS gained IGEL Managed Hypervisor support, including VM status and actions such as start, stop and reimage.",
+      "why": "Operators can manage VMs from the device management environment.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The notes also list a wipe action; distinguish it from start and stop."
+        }
+      ]
+    }
+  ]
+}

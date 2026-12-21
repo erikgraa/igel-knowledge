@@ -1,0 +1,43 @@
+{
+  "id": "os-12.1.100",
+  "product": "os",
+  "version": "12.1.100",
+  "date": "2023-02-28",
+  "source": "https://app.igel.com/api/application/base_system/12.1.100%2B1/app.json",
+  "sourceLabel": "IGEL OS 12.1.100 release notes",
+  "stack": [
+    "Base System 12.1.100"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Setup Assistant gained mobile broadband support."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Remote Management",
+      "title": "See UMS connection status in the tray",
+      "what": "A tray app shows the endpoint’s UMS connection status.",
+      "why": "Users can check the management connection locally.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Look for the UMS connection status tray app."
+        }
+      ]
+    },
+    {
+      "area": "Power",
+      "title": "Battery status and CPU power plan controls",
+      "what": "A battery tray app combines status reporting and CPU power plan adjustment.",
+      "why": "Power settings are accessible without leaving the desktop.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Use the battery tray app."
+        }
+      ]
+    }
+  ]
+}

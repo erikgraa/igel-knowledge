@@ -1,0 +1,43 @@
+{
+  "id": "os-12.7.0",
+  "product": "os",
+  "version": "12.7.0",
+  "date": "2025-06-04",
+  "source": "https://app.igel.com/api/application/base_system/12.7.0/app.json",
+  "sourceLabel": "IGEL OS 12.7.0 release notes",
+  "stack": [
+    "Base System 12.7.0"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "The boot chain includes GRUB 2.12 and a Microsoft-signed shim 15.8."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "App Management",
+      "title": "Evince moves out of the base system",
+      "what": "The Evince PDF and document viewer became a standalone app instead of a bundled component.",
+      "why": "Endpoints that need the viewer can obtain the app separately.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Use the standalone Evince app."
+        }
+      ]
+    },
+    {
+      "area": "Secure Boot",
+      "title": "Kernel modules must be signed",
+      "what": "The updated secure boot chain includes kernel lockdown patches and requires signed modules.",
+      "why": "Check module signing when planning a rollout with additional drivers.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The new chain uses shim 15.8 and GRUB 2.12."
+        }
+      ]
+    }
+  ]
+}

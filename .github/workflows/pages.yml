@@ -65,7 +65,7 @@ jobs:
         id: build
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python3 scripts/build.py
+        run: python3 scripts/build.py ${{ github.event_name == 'pull_request' && '--offline' || '' }}
 
       - name: Refresh and enrich version-specific IGEL issues
         if: github.event.schedule == '17 5 * * 1' || github.event_name == 'workflow_dispatch'
@@ -90,6 +90,13 @@ jobs:
           assert len(json.loads((s / "feed.json").read_text())["items"]) == rel["count"], "feed.json mismatch"
           assert len(ET.parse(s / "feed.xml").getroot().findall("./channel/item")) == rel["count"], "feed.xml mismatch"
           assert (s / "data.js").read_text().startswith("window.IGEL="), "data.js broken"
+          import sys
+          sys.path.insert(0, "scripts")
+          from deck import load_featured
+          featured = json.loads((s / "api/featured.json").read_text())
+          assert featured == load_featured(), "featured API differs from slideshow sources"
+          data = json.loads((s / "data.js").read_text().removeprefix("window.IGEL=").removesuffix(";\n"))
+          assert data["featured"] == featured and data["releases"] == rel["releases"], "data.js mismatch"
           version = pathlib.Path("VERSION").read_text().strip()
           for page in s.glob("*.html"):
               assert f">IGEL Knowledge v{version}</a>" in page.read_text(), f"{page} lacks the version stamp"
@@ -122,13 +129,11 @@ jobs:
           print(f"ok: {rel['count']} releases, {len(sup['lines'])} support lines, version {version}, lifecycle {pol['pageHash']}" + (" (stale cache)" if pol.get("stale") else ""))
           EOF
 
-      # Only commit material changes: a rebuild that only moves the support "asOf"/"checked" dates is deployed, not committed
+      # Only durable inputs are committed. Aggregated API, feeds and data.js are deployment artifacts.
       - name: Detect changes
         id: changes
-        env:
-          MATERIAL: ${{ steps.build.outputs.material }}
         run: |
-          if [ "$MATERIAL" = "true" ] || [ -n "$(git status --porcelain -- json site/api/issues.json site/api/security-highlights.json site/api/ums-environments.json site/api/advisories.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -n "$(git status --porcelain -- json site/api/issues.json site/api/security-highlights.json site/api/ums-environments.json site/api/advisories.json)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           git status --short -- json site
 
       - name: Commit updated data
@@ -138,7 +143,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add json site
+          git add json site/api/issues.json site/api/security-highlights.json site/api/ums-environments.json site/api/advisories.json
           summary=$(python3 -c 'import json,os; n=json.loads(os.environ.get("NEW") or "[]"); print(", ".join(n) if n else "rebuild")')
           git commit -m "Update IGEL release data: ${summary}"
           git push

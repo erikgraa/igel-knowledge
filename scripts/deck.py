@@ -1,10 +1,12 @@
-"""Schema check for one featured-release deck (an entry in json/featured.json).
+"""Load and validate release-owned decks from json/featured/<release-id>.json.
 
 Used by build.py for every curated deck and by Copilot when it drafts decks from curate issues.
 validate(deck) returns a list of problems; an empty list means the deck is valid.
 """
+import json
 import re
 from datetime import date
+from pathlib import Path
 
 LABELS = {"Web App", "UMS", "Profile (UMS)", "IMI API", "PowerShell", "IGEL OS shell", "Tool", "Info", "Warning"}
 KEYS = {"id", "product", "version", "date", "source", "sourceLabel", "stack", "tidbits", "slides"}
@@ -23,8 +25,17 @@ def validate(d):
         return ["deck is not an object"]
     if missing := KEYS - d.keys():
         p.append(f"missing keys: {sorted(missing)}")
-    if extra := d.keys() - KEYS - {"upgradeNotes"}:
+    if extra := d.keys() - KEYS - {"upgradeNotes", "historyUpdates"}:
         p.append(f"unknown keys: {sorted(extra)}")
+    if "historyUpdates" in d and not (
+        isinstance(d["historyUpdates"], list) and all(
+            isinstance(h, dict) and set(h) == {"deck", "slide", "change", "detail"}
+            and all(_text(h[k]) for k in ("deck", "slide", "detail"))
+            and h["change"] in ("Enhanced", "Removed", "Replaced")
+            for h in d["historyUpdates"]
+        )
+    ):
+        p.append("historyUpdates must contain {deck, slide, change, detail} entries")
     if d.get("product") not in ("os", "ums", "icg"):
         p.append("product must be os, ums or icg")
     if "upgradeNotes" in d and not (isinstance(d["upgradeNotes"], list) and d["upgradeNotes"] and all(_text(n) for n in d["upgradeNotes"])):
@@ -90,3 +101,41 @@ def validate(d):
             elif e["label"] not in LABELS:
                 p.append(f"slide {i} enable {j}: label must be one of {sorted(LABELS)}")
     return p
+
+
+def load_featured(directory=None):
+    """Resolve release-owned history updates into the existing public deck format."""
+    directory = directory if directory is not None else Path(__file__).resolve().parent.parent / "json" / "featured"
+    paths = sorted(directory.glob("*.json"))
+    if not paths:
+        raise ValueError(f"{directory}: no slideshow sources")
+    decks = []
+    for path in paths:
+        try:
+            deck = json.loads(path.read_text(encoding="utf-8-sig"))
+        except json.JSONDecodeError as error:
+            raise ValueError(f"{path}: {error}") from error
+        problems = validate(deck)
+        if isinstance(deck, dict) and deck.get("id") != path.stem:
+            problems.append("filename must match deck id")
+        if not problems and any("history" in slide for slide in deck["slides"]):
+            problems.append("store history in the later release's historyUpdates, not in earlier slides")
+        if problems:
+            raise ValueError(f"{path}: " + "; ".join(problems))
+        decks.append(deck)
+    by_id = {d["id"]: d for d in decks}
+    for owner in sorted(decks, key=lambda d: (d["date"], d["id"])):
+        for update in owner.pop("historyUpdates", []):
+            target = by_id.get(update["deck"])
+            if not target or target["product"] != owner["product"] or target["date"] >= owner["date"]:
+                raise ValueError(f"{owner['id']}: history target must be an earlier {owner['product']} deck: {update['deck']}")
+            slides = [s for s in target["slides"] if s["title"] == update["slide"]]
+            if len(slides) != 1:
+                raise ValueError(f"{owner['id']}: history target slide must match exactly once: {update['slide']}")
+            history = slides[0].setdefault("history", [])
+            if any(h["release"] == owner["id"] for h in history):
+                raise ValueError(f"{owner['id']}: duplicate history for {update['deck']}: {update['slide']}")
+            history.append({"release": owner["id"], "change": update["change"], "detail": update["detail"]})
+    decks.sort(key=lambda d: (d["date"], d["id"]), reverse=True)
+    decks.sort(key=lambda d: ("os", "ums", "icg").index(d["product"]))
+    return decks

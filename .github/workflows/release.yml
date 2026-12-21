@@ -33,7 +33,9 @@ jobs:
       - name: Build site
         env:
           SITE_URL: ${{ vars.SITE_URL }}
-        run: python3 scripts/build.py
+        run: |
+          python3 scripts/build.py --offline
+          python3 -m unittest discover -s scripts
 
       - uses: docker/setup-qemu-action@v4
 

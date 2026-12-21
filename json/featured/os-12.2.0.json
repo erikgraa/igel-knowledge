@@ -1,0 +1,43 @@
+{
+  "id": "os-12.2.0",
+  "product": "os",
+  "version": "12.2.0",
+  "date": "2023-09-11",
+  "source": "https://app.igel.com/api/application/base_system/12.2.0/app.json",
+  "sourceLabel": "IGEL OS 12.2.0 release notes",
+  "stack": [
+    "Base System 12.2.0"
+  ],
+  "tidbits": [
+    [
+      "💡",
+      "Setup Assistant can set the Wi-Fi regulatory domain."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "Accessibility",
+      "title": "Left-handed touchpad configuration",
+      "what": "A new registry setting enables left-handed touchpad operation.",
+      "why": "Touchpad users can adapt input to their preferred hand.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "userinterface.touchpad.general.LeftHand (disabled by default)."
+        }
+      ]
+    },
+    {
+      "area": "Login",
+      "title": "Debug logging for single sign-on",
+      "what": "IGEL added a switch for debugging SSO services and programs.",
+      "why": "Administrators can turn on diagnostic output when investigating login problems.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "debug.auth.cloudidp_debug (disabled by default)."
+        }
+      ]
+    }
+  ]
+}

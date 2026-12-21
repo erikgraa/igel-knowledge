@@ -21,13 +21,16 @@ Coverage is not exhaustive. A build listed in a result is one where IGEL **docum
 
 ## Run locally
 
-Serve the checked-in snapshot with Python 3.10+ (no dependencies), then open <http://localhost:8000>:
+Build from the checked-in sources with Python 3.10+ (no dependencies), then serve and open <http://localhost:8000>:
 
 ```sh
+python scripts/build.py --offline
 python -m http.server 8000 --directory site
 ```
 
 For Docker, run `docker run --rm -p 8080:8080 ghcr.io/erikgraa/igel-knowledge:stable` and open <http://localhost:8080>. `stable` tracks tagged releases; `latest` tracks `main`.
+
+When building your own image, run `python scripts/build.py --offline` before `docker build -t igel-knowledge .`. The Dockerfile packages the built `site/`; it does not fetch data. Omit `--offline` to refresh the lifecycle policy from IGEL instead of using its committed cache.
 
 ## Data and maintenance
 
@@ -39,6 +42,29 @@ On Mondays at 05:17 UTC, the workflow revisits version-specific [OS](https://app
 
 <details>
 <summary>Maintainer setup and releases</summary>
+
+### Slideshow sources and generated assets
+
+Each `json/featured/<release-id>.json` contains one deck object. Add or edit only that release's file; there is no shared source list. `scripts/deck.py` validates sources, and the build orders them by product (OS, UMS, ICG), newest first. Existing deck fields and the published API format are unchanged.
+
+When a release explicitly changes an earlier highlight, put the update in the **newer release's** top-level `historyUpdates` list, not in the earlier deck:
+
+```json
+{
+  "deck": "os-12.9.0",
+  "slide": "Bluetooth Access Control",
+  "change": "Enhanced",
+  "detail": "Rules gained Manufacturer ID and Service UUID filters in addition to device class."
+}
+```
+
+Here `deck` identifies the earlier release, `slide` matches its exact title, and `change` is `Enhanced`, `Removed` or `Replaced`. The build attaches each update to the public slide's `history`, using the owning release's id. Renaming a referenced slide requires updating its references. Never infer changes from silence in release notes.
+
+Before committing, run `python scripts/build.py --offline` and `python -m unittest discover -s scripts`. Slideshow PRs commit only their release-owned source file, including history updates. CI validates sources and generated output, including a regression test that builds and merges two independent slideshow branches.
+
+`site/data.js`, `site/feed.json`, `site/feed.xml`, and `site/api/{featured,releases,os,ums,latest,support}.json` are ignored build outputs, not committed snapshots. Consumers of the old repository-only `json/featured.json` should use `deck.load_featured()` or build and read `site/api/featured.json`; deployed API URLs and shapes remain unchanged. Local serving and automation must build first.
+
+The four `site/api/` files `issues.json`, `advisories.json`, `security-highlights.json` and `ums-environments.json` remain tracked: they are durable enrichment inputs, not derived slideshow assets. Refresh jobs commit these and `json/` inputs only. Pages and the `latest` container receive the same complete built-site artifact; tagged images rebuild from committed sources with the cached lifecycle policy.
 
 Use **GitHub Actions** as the Pages source and allow workflows to write contents and issues. Point the custom domain at `erikgraa.github.io` and enable HTTPS. For another host, set `SITE_URL` when building. Make the GHCR package public after its first push.
 

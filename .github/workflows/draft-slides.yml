@@ -36,6 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Build the release catalog from committed sources
+        run: python3 scripts/build.py --offline
+
       - name: Find releases without a slideshow
         id: list
         env:
@@ -68,7 +71,7 @@ jobs:
         run: |
           gh label create curate-slides --color ff8a3d --description "A feature release needs featured slides" --force
           [ -n "$ASSIGN_TOKEN" ] || echo "::warning::COPILOT_ASSIGN_TOKEN is not set; issues are opened but not assigned to Copilot"
-          instructions="Write the deck exactly as the issue describes: only facts from the embedded release notes, ⚠ notes for anything unverified, then run python3 scripts/build.py and commit json/featured.json and site/. Do not change other files."
+          instructions="Write the deck exactly as the issue describes: only facts from the embedded release notes, ⚠ notes for anything unverified. Store the deck and any historyUpdates in json/featured/<release-id>.json. Run python3 scripts/build.py --offline and python3 -m unittest discover -s scripts. Commit only that release's source file, never shared lists, other decks, generated site assets or caches."
           while IFS=$'\t' read -r id name; do
             title="Curate slides for $name"
             # Dedupe on the title: an open issue is never duplicated; a closed one is only reopened on explicit request
@@ -84,6 +87,7 @@ jobs:
               number=$(jq -r .number <<<"$existing"); state=$(jq -r .state <<<"$existing")
               if [ "$state" = "OPEN" ]; then echo "::notice::#$number is already open for $name"; continue; fi
               if [ "$EXPLICIT" != "true" ]; then echo "::notice::#$number for $name was closed; dispatch with release=$id to redo it"; continue; fi
+              gh issue edit "$number" --body-file "$body"
               gh issue reopen "$number" --comment "Requested again from ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
             fi
             [ -n "$ASSIGN_TOKEN" ] || continue
