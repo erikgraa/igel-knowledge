@@ -2201,16 +2201,6 @@
       "text": "Added: Template values with no value assigned are treated as parameter not set if the feature is configured."
     },
     {
-      "area": "Configuration",
-      "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
-      "text": "Added: Template Keys are now fully manageable in the UMS Web App."
-    },
-    {
-      "area": "Device Service",
-      "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
-      "text": "Added: Support for password template keys and pre-configurable credential sets, enabling secure password parameterization and simplified credential reuse across profiles."
-    },
-    {
       "area": "Admin tasks",
       "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
       "text": "Added: Delete licenses option to the Delete devices administrative task."
@@ -2219,6 +2209,16 @@
       "area": "Administrator application",
       "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
       "text": "Added: UMS data source connection to an Oracle database using a TNS alias or service name. See, Oracle RAC Service."
+    },
+    {
+      "area": "App Proxy",
+      "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+      "text": "Added: Improved scheduler configuration to reduce scheduling contention."
+    },
+    {
+      "area": "Cloud IdP / SSO",
+      "source": "https://kb.igel.com/en/universal-management-suite/current/new-features-igel-ums-12-16-100",
+      "text": "Added: New ADFS IDP support for SSO Login."
     }
   ]
 }
