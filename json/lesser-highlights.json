@@ -1231,6 +1231,33 @@
       "text": "Fixed wrong calibration results for ELO Touchscreens which expose a secondary HID mouse interface."
     }
   ],
+  "os-12.8.4-pr4": [
+    {
+      "area": "App Management",
+      "source": "https://app.igel.com/api/application/base_system/12.8.4+4/app.json",
+      "text": "Fixed potential app installation failures caused by UMS authentication tokens expiring during downloads. The token is now refreshed before the download if its remaining validity is below the configured threshold (configurable via update.auth_token_min_validity, default: 3600 seconds)."
+    },
+    {
+      "area": "App Management",
+      "source": "https://app.igel.com/api/application/base_system/12.8.4+4/app.json",
+      "text": "Fixed download failures of apps assigned via UMS during initial startup when the connection to UMS was not yet fully established."
+    },
+    {
+      "area": "Security fixes",
+      "source": "https://app.igel.com/api/application/base_system/12.8.4+4/app.json",
+      "text": "Fixed webkit2gtk security issues CVE-2026-79275, CVE-2026-79149, CVE-2026-79130, CVE-2026-79043, CVE-2026-20676, CVE-2026-20652, CVE-2026-20644, CVE-2026-20636, CVE-2026-20635, CVE-2026-20608, CVE-2026-113897, CVE-2026-11065, CVE-2026-11061, CVE-2026-10974, CVE-2025-43511, CVE-2025-43457 and CVE-2025-43214."
+    },
+    {
+      "area": "Security fixes",
+      "source": "https://app.igel.com/api/application/base_system/12.8.4+4/app.json",
+      "text": "Fixed libwebsockets security issue CVE-2026-19773."
+    },
+    {
+      "area": "Security fixes",
+      "source": "https://app.igel.com/api/application/base_system/12.8.4+4/app.json",
+      "text": "Fixed kernel vulnerability CVE-2026-145930 (\"DirtyWrap\")."
+    }
+  ],
   "os-12.9.0": [
     {
       "area": "Hardware",
