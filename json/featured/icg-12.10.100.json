@@ -1,0 +1,65 @@
+{
+  "id": "icg-12.10.100",
+  "product": "icg",
+  "version": "12.10.100",
+  "date": "2026-01-15",
+  "source": "https://kb.igel.com/en/igel-cloud-gateway/12.15/notes-for-release-icg-12-10-100",
+  "sourceLabel": "IGEL KB: IGEL Cloud Gateway 12.10.100 release notes",
+  "stack": [
+    "Azul Zulu JRE 21.0.8+9",
+    "Spring Boot 3.5.6",
+    "Tomcat 10.1.46"
+  ],
+  "tidbits": [
+    [
+      "📦",
+      "A fix increased the allowed file size for ICG to <b>2 GB</b>."
+    ],
+    [
+      "🐧",
+      "The supported environment lists <b>Debian 11 and 12</b> and <b>Ubuntu 20.04, 22.04 and 24.04</b>."
+    ],
+    [
+      "☁️",
+      "The supported environment also lists <b>Oracle Linux 7 and 8</b>, <b>RHEL 7, 8 and 9</b>, <b>SUSE Enterprise Server 12 and 15</b>, and <b>Amazon Linux v2</b>."
+    ]
+  ],
+  "slides": [
+    {
+      "area": "ICG Server",
+      "title": "HTTP security browser headers",
+      "what": "IGEL added HTTP security browser headers to the ICG Server.",
+      "why": "Administrators can account for the added headers when managing browser access to ICG.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "The release notes do not specify individual headers or configuration steps."
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "title": "Azul Zulu JRE updated",
+      "what": "IGEL updated Azul Zulu JRE from 17.0.15+6 to 21.0.8+9.",
+      "why": "Administrators can update their inventory of the Gateway runtime.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Azul Zulu JRE: 17.0.15+6 → 21.0.8+9."
+        }
+      ]
+    },
+    {
+      "area": "Platform",
+      "title": "Spring Boot and embedded Tomcat updated",
+      "what": "IGEL updated Spring Boot to 3.5.6, with embedded Tomcat 10.1.46.",
+      "why": "Administrators can update their Gateway component inventory.",
+      "enable": [
+        {
+          "label": "Info",
+          "code": "Spring Boot 3.5.6 includes embedded Tomcat 10.1.46."
+        }
+      ]
+    }
+  ]
+}
